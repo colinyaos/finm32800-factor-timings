@@ -90,28 +90,36 @@ def task_config():
 def task_pull():
     """Pull data from external sources"""
     yield {
-        "name": "crsp_stock",
-        "doc": "Pull CRSP stock data from WRDS",
+        "name": "crsp",
+        "doc": "Pull CRSP monthly and daily stock files and the indexes from WRDS",
         "actions": [
             "python ./src/settings.py",
-            "python ./src/pull_CRSP_stock.py",
+            "python ./src/pull_crsp.py",
         ],
-        "targets": [DATA_DIR / "CRSP_monthly_stock.parquet", DATA_DIR / "CRSP_MSIX.parquet"],
-        "file_dep": ["./src/settings.py", "./src/pull_CRSP_stock.py"],
+        "targets": [
+            DATA_DIR / "CRSP_monthly_stock.parquet",
+            DATA_DIR / "CRSP_daily_index.parquet",
+            DATA_DIR / "CRSP_MSIX.parquet",
+            # Written only once every daily year file is saved
+            DATA_DIR / "crsp_daily" / "_complete.txt",
+        ],
+        "file_dep": ["./src/settings.py", "./src/pull_crsp.py"],
         "clean": [],
     }
     yield {
-        "name": "crsp_compustat",
-        "doc": "Pull CRSP Compustat data from WRDS",
+        "name": "fama_french",
+        "doc": "Pull the Fama-French factors from WRDS and the FF49 SIC codes",
         "actions": [
             "python ./src/settings.py",
-            "python ./src/pull_CRSP_Compustat.py",
+            "python ./src/pull_fama_french.py",
         ],
         "targets": [
-            DATA_DIR / "CRSP_stock_ciz.parquet",
             DATA_DIR / "FF_FACTORS.parquet",
+            DATA_DIR / "FF_FACTORS_daily.parquet",
+            DATA_DIR / "Siccodes49.txt",
+            DATA_DIR / "FF49_SIC.parquet",
         ],
-        "file_dep": ["./src/settings.py", "./src/pull_CRSP_Compustat.py"],
+        "file_dep": ["./src/settings.py", "./src/pull_fama_french.py"],
         "clean": [],
     }
     yield {

@@ -12,6 +12,8 @@ from pathlib import Path
 import pytest
 
 import pull_compustat
+import pull_crsp
+import pull_fama_french
 import pull_kozak
 from settings import config
 
@@ -39,6 +41,30 @@ REQUIRED_DATA = {
     "test_pull_compustat.py::test_link_table_data": (
         [DATA_DIR / pull_compustat.LINK_PARQUET],
         "doit pull:compustat",
+    ),
+    "test_pull_crsp.py::test_monthly_data": (
+        [DATA_DIR / pull_crsp.MONTHLY_PARQUET],
+        "doit pull:crsp",
+    ),
+    "test_pull_crsp.py::test_daily_data": (
+        [DATA_DIR / pull_crsp.DAILY_DIRNAME / pull_crsp.DAILY_COMPLETE],
+        "doit pull:crsp",
+    ),
+    "test_pull_crsp.py::test_daily_index_data": (
+        [DATA_DIR / pull_crsp.DAILY_INDEX_PARQUET],
+        "doit pull:crsp",
+    ),
+    "test_pull_crsp.py::test_msix_data": (
+        [DATA_DIR / pull_crsp.MSIX_PARQUET],
+        "doit pull:crsp",
+    ),
+    "test_pull_fama_french.py::test_ff_factors_data": (
+        [DATA_DIR / name for name in pull_fama_french.FF_PARQUETS.values()],
+        "doit pull:fama_french",
+    ),
+    "test_pull_fama_french.py::test_ff49_data": (
+        [DATA_DIR / pull_fama_french.FF49_PARQUET],
+        "doit pull:fama_french",
     ),
 }
 

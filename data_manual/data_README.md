@@ -39,10 +39,10 @@ Sources named in `inputs`:
 - `comp_annual`, `comp_quarterly`: Compustat fundamentals. Every row that uses
   them also needs the CRSP-Compustat link table, which is not repeated per row.
 - `short_interest`: the Compustat supplemental short interest file.
-- `ff_daily`: the daily Fama-French factors. This needs its own pull; the
-  current `pull_CRSP_Compustat.py` pulls only the monthly factors.
-- `ff49`: the Fama-French 49 industries. This needs an SIC to FF49 mapping
-  (Kenneth French's `Siccodes49`), applied to CRSP `siccd`.
+- `ff_daily`: the daily Fama-French factors, pulled by `pull_fama_french.py`.
+- `ff49`: the Fama-French 49 industries: Kenneth French's `Siccodes49`, pulled
+  by `pull_fama_french.py` into `_data/FF49_SIC.parquet` (`sic_low, sic_high,
+  ff49`), applied to CRSP `siccd`.
 
 Kozak's data has 55 anomalies. These 5 are not in the paper:
 
