@@ -1,0 +1,57 @@
+# TODO: Factor Timing replication (Haddad, Kozak, Santosh 2020)
+
+Scope: everything up to and including the replication. Update, extension, report and site come later.
+
+How to use this list:
+- Work top to bottom. Each step is one branch and one PR, reviewed by a teammate before merging.
+- Each step builds only on steps above it. When a step is merged, start the next from a fresh `main`.
+- Steps 15-24 (analysis) only need the tidy panel format from step 10, so a teammate can develop them on Kozak's data in parallel, then switch the input to our own build.
+
+Fixed conventions:
+- Replication sample 1974-01 to 2017-12. Estimation half 1974-01 to 1995-12, out-of-sample half 1996-01 to 2017-12 (`REPLICATION_START`, `SPLIT_DATE`, `REPLICATION_END` in `settings.py`).
+- Pull code follows the hw skeleton: `build_*_query` (SQLite-tested), `pull_*(..., db=None)`, `load_*`, `__main__`, data tests skipped through `conftest.py`.
+- Cleaning code and analysis code live in separate files.
+- Tidy portfolio panel, the input to all analysis: `date | anomaly | decile | ret | bm | me | n_firms`.
+
+---
+
+## Phase A: Setup 
+
+- [x] 1. Clean git history (no raw data or third-party code). (Colin)
+- [x] 2. `pull_kozak.py`: Kozak SCS repo + Factor Timing monthly data into `_data/`, for validation. (Sverrir, PR #1)
+- [x] 3. Repo cleanup: template examples removed, replication constants, `requirements.txt`, CI on `uv sync --locked`, pyarrow fix. (Sverrir, PR #2)
+- [x] 4. `data_manual/anomaly_map.csv`: paper's 50 anomalies to Kozak's files, definitions, raw inputs, long leg. (Sverrir, PR #4)
+
+## Phase B: Raw data pulls
+
+- [ ] 5. Compustat-side pulls: annual (`comp.funda`, every item in the map + book-equity items), quarterly (`comp.fundq`), short interest (`comp.sec_shortint`), CCM link table with date-valid link fields. Move all data-test skips into `conftest.py`.
+- [ ] 6. CRSP-side pulls: monthly (check fields: ret, prc, shrout, vol, exchange, share type, SIC, share adjustment factor, delisting handling), daily stock returns (from 1963, by year, only needed columns), daily index (`ewretd`), daily Fama-French factors. Add the SIC to Fama-French 49 industry map to `data_manual/`.
+
+## Phase C: Cleaning (stock level)
+
+- [ ] 7. `clean_crsp.py`: common shares on NYSE/AMEX/NASDAQ, market equity (aggregated per company), lagged ME for weights, NYSE flag for breakpoints, delisting returns. Log how many rows each filter removes.
+- [ ] 8. `clean_compustat.py` + merge: Fama-French book equity, CCM link (date-valid), annual data lagged so it is public (fiscal year t-1 used July t to June t+1), quarterly data from `rdq`. Log filter counts.
+
+## Phase D: Anomaly portfolios (the data-cleaning deliverable)
+
+- [ ] 9. Decile builder: each month, NYSE-breakpoint deciles per characteristic, value-weighted returns with lagged ME, decile BE/ME (total BE / total ME), firm counts. Handles discrete characteristics (only some deciles filled). Unit tests on a tiny hand-made panel.
+- [ ] 10. First three anomalies end to end: size, value (A), momentum (6m). Output the tidy panel. Validate against Kozak's `ret10` / `bmc10` (per-decile and long-short correlations). Milestone: proves the whole pipeline.
+- [ ] 11. Characteristics group A (annual accounting, about 25), validated against Kozak, `long_leg` settled.
+- [ ] 12. Characteristics group B (price/return based, about 15), validated against Kozak.
+- [ ] 13. Characteristics group C (quarterly, daily, short interest, the rest), validated against Kozak.
+- [ ] 14. Data validation suite (rubric): our market vs Fama-French, our size/value/momentum vs French's decile portfolios, identities (weights sum to one, about 10% of NYSE firms per decile, portfolio bm = ME-weighted stock bm), filter counts, coverage over time. One table and one figure with takeaway captions. Summary table of the 50 anomalies + coverage figure.
+
+## Phase E: Replication
+
+- [ ] 15. Replication tolerances: agree as a group and commit BEFORE any step below produces results (e.g. Table 1 PC shares, Table 2 signs and significance, Table 3 total R2, Table 6 Sharpe ranking, Table 7 SDF variance ordering).
+- [ ] 16. Preprocessing + Table 1: long-short returns and log bm spreads, market-adjust (betas on the first half), rescale to equal variance, PCA on the first half. Table 1: variance explained by PC1-PC10 (target 25.8, 12.4, 10.3, 6.7, 4.8; cumulative 60.0 at PC5). Test against tolerances.
+- [ ] 17. Table 2: predict MKT and PC1-PC5 with own bm. Coefficient, Newey-West t (24 lags), in-sample R2, out-of-sample R2 (fit on first half, apply to second). Test against tolerances.
+- [ ] 18. Table 2 inference: bootstrap (restricted VAR(1), 10,000 simulations, bias and p-values) and placebo predictors (1,000 runs, 90/95/99 percentiles).
+- [ ] 19. Figure 1: in- and out-of-sample R2 for all 50 PCs, each with own bm, plus variance share.
+- [ ] 20. Table 3: implied forecasts of the 50 anomalies from the 5 PC forecasts; IS and OOS R2 per anomaly, plus mean, median, SD, total (target 1.03% IS, 0.93% OOS).
+- [ ] 21. Table 5: OOS R2 of alternative forecasting methods. Must: rows 1, 2, 10, 11. Should: ridge / Lasso / Lasso-OLS rows. Could: 3PRF, characteristic spread, sentiment, factor momentum.
+- [ ] 22. Table 6: portfolio strategies (factor investing, market timing, factor timing, anomaly timing, pure anomaly timing): IS/OOS Sharpe, information ratio, expected utility.
+- [ ] 23. Macro data pulls for Figure 2 and Table 8: D/P, CAPE E/P, term spread, BAA-AAA spread, GDP growth, inflation, cay, sentiment, common idiosyncratic volatility, NBER recessions. Pull scripts where possible, otherwise `data_manual/` with source notes.
+- [ ] 24. Table 7 + Figure 2: conditional SDF variance (factor investing, market timing, factor timing), averages and SD; time series plot with recessions shaded.
+- [ ] 25. Table 8: univariate regressions of SDF variance on the macro variables.
+- [ ] 26. Final replication check: run steps 16-25 on both our build and Kozak's data, compare side by side, confirm all tolerance tests pass.

@@ -47,8 +47,7 @@ pull_method = "WRDS via Python"
 path = "./_data/FF_FACTORS.parquet"
 date_col = "date"
 docs = """
-`ff.factors_monthly`, pulled by `src/pull_CRSP_Compustat.py` with Compustat, CRSP and the link table
-beside it. Returns are decimals: 0.01 is one percent. WRDS's terms apply to sharing it.
+`ff.factors_monthly`, pulled by `src/pull_CRSP_Compustat.py` with CRSP beside it. Returns are decimals: 0.01 is one percent. WRDS's terms apply to sharing it.
 """
 
 

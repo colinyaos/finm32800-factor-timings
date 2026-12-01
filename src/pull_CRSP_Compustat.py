@@ -1,16 +1,13 @@
 """
-This module pulls and saves data on fundamentals from CRSP and Compustat.
-It pulls fundamentals data from Compustat needed to calculate
-book equity, and the data needed from CRSP to calculate market equity.
+This module pulls and saves the CRSP monthly stock file (CIZ format) and the
+monthly Fama-French factors. The Compustat fundamentals and the CRSP-Compustat
+link table are pulled by pull_compustat.py.
 
 Note: This code uses the new CRSP CIZ format. Information
 about the differences between the SIZ and CIZ format can be found here:
 
  - Transition FAQ: https://wrds-www.wharton.upenn.edu/pages/support/manuals-and-overviews/crsp/stocks-and-indices/crsp-stock-and-indexes-version-2/crsp-ciz-faq/
  - CRSP Metadata Guide: https://wrds-www.wharton.upenn.edu/documents/1941/CRSP_METADATA_GUIDE_STOCK_INDEXES_FLAT_FILE_FORMAT_2_0_CIZ_09232022v.pdf
-
-For information about Compustat variables, see:
-https://wrds-www.wharton.upenn.edu/documents/1583/Compustat_Data_Guide.pdf
 
 For more information about variables in CRSP, see:
 https://wrds-www.wharton.upenn.edu/documents/396/CRSP_US_Stock_Indices_Data_Descriptions.pdf
@@ -39,56 +36,6 @@ DATA_DIR = Path(config("DATA_DIR"))
 WRDS_USERNAME = config("WRDS_USERNAME")
 # The data window, if a pull needs it, is committed in settings.py:
 # from settings import END_DATE, START_DATE
-
-
-description_compustat = {
-    "gvkey": "Global Company Key",
-    "datadate": "Data Date",
-    "at": "Assets - Total",
-    "sale": "Sales/Revenue",
-    "cogs": "Cost of Goods Sold",
-    "xsga": "Selling, General and Administrative Expense",
-    "xint": "Interest Expense, Net",
-    "pstkl": "Preferred Stock - Liquidating Value",
-    "txditc": "Deferred Taxes and Investment Tax Credit",
-    "pstkrv": "Preferred Stock - Redemption Value",
-    # This item represents the total dollar value of the net number of
-    # preferred shares outstanding multiplied by the voluntary
-    # liquidation or redemption value per share.
-    "seq": "Stockholders' Equity - Parent",
-    "pstk": "Preferred/Preference Stock (Capital) - Total",
-    "indfmt": "Industry Format",
-    "datafmt": "Data Format",
-    "popsrc": "Population Source",
-    "consol": "Consolidation",
-}
-
-
-def pull_compustat(wrds_username=WRDS_USERNAME):
-    """
-    See description_compustat for a description of the variables.
-    """
-    sql_query = """
-        SELECT 
-            gvkey, datadate, at, sale, cogs, xsga, xint, pstkl, txditc,
-            pstkrv, seq, pstk, ni, sich, dp, ebit
-        FROM 
-            comp.funda
-        WHERE 
-            indfmt='INDL' AND -- industrial companies
-            datafmt='STD' AND -- only standardized records
-            popsrc='D' AND -- only from primary sources
-            consol='C' AND -- consolidated financial statements
-            datadate >= '01/01/1959'
-        """
-    # with wrds.Connection(wrds_username=wrds_username) as db:
-    #     comp = db.raw_sql(sql_query, date_cols=["datadate"])
-    db = wrds.Connection(wrds_username=wrds_username)
-    comp = db.raw_sql(sql_query, date_cols=["datadate"])
-    db.close()
-
-    comp["year"] = comp["datadate"].dt.year
-    return comp
 
 
 description_crsp = {
@@ -182,32 +129,6 @@ def pull_CRSP_stock_ciz(wrds_username=WRDS_USERNAME):
     return crsp_m
 
 
-description_crsp_comp_link = {
-    "gvkey": "Global Company Key - A unique identifier for companies in the Compustat database.",
-    "permno": "Permanent Number - A unique stock identifier assigned by CRSP to each security.",
-    "linktype": "Link Type - Indicates the type of linkage between CRSP and Compustat records. 'L' types refer to links considered official by CRSP.",
-    "linkprim": "Primary Link Indicator - Specifies whether the link is a primary ('P') or secondary ('C') connection between the databases. Primary links are direct matches between CRSP and Compustat entities, while secondary links may represent subsidiary relationships or other less direct connections.",
-    "linkdt": "Link Date Start - The starting date for which the linkage between CRSP and Compustat data is considered valid.",
-    "linkenddt": "Link Date End - The ending date for which the linkage is considered valid. A blank or high value (e.g., '2099-12-31') indicates that the link is still valid as of the last update.",
-}
-
-
-def pull_CRSP_Comp_Link_Table(wrds_username=WRDS_USERNAME):
-    sql_query = """
-        SELECT 
-            gvkey, lpermno AS permno, linktype, linkprim, linkdt, linkenddt
-        FROM 
-            crsp.ccmxpf_linktable
-        WHERE 
-            substr(linktype,1,1)='L' AND 
-            (linkprim ='C' OR linkprim='P')
-        """
-    db = wrds.Connection(wrds_username=wrds_username)
-    ccm = db.raw_sql(sql_query, date_cols=["linkdt", "linkenddt"])
-    db.close()
-    return ccm
-
-
 def pull_Fama_French_factors(wrds_username=WRDS_USERNAME):
     conn = wrds.Connection(wrds_username=wrds_username)
     ff = conn.get_table(library="ff", table="factors_monthly")
@@ -220,22 +141,10 @@ def pull_Fama_French_factors(wrds_username=WRDS_USERNAME):
     return ff
 
 
-def load_compustat(data_dir=DATA_DIR):
-    path = Path(data_dir) / "Compustat.parquet"
-    comp = pd.read_parquet(path)
-    return comp
-
-
 def load_CRSP_stock_ciz(data_dir=DATA_DIR):
     path = Path(data_dir) / "CRSP_stock_ciz.parquet"
     crsp = pd.read_parquet(path)
     return crsp
-
-
-def load_CRSP_Comp_Link_Table(data_dir=DATA_DIR):
-    path = Path(data_dir) / "CRSP_Comp_Link_Table.parquet"
-    ccm = pd.read_parquet(path)
-    return ccm
 
 
 def load_Fama_French_factors(data_dir=DATA_DIR):
@@ -245,21 +154,13 @@ def load_Fama_French_factors(data_dir=DATA_DIR):
 
 
 def _demo():
-    comp = load_compustat(data_dir=DATA_DIR)
     crsp = load_CRSP_stock_ciz(data_dir=DATA_DIR)
-    ccm = load_CRSP_Comp_Link_Table(data_dir=DATA_DIR)
     ff = load_Fama_French_factors(data_dir=DATA_DIR)
 
 
 if __name__ == "__main__":
-    comp = pull_compustat(wrds_username=WRDS_USERNAME)
-    comp.to_parquet(DATA_DIR / "Compustat.parquet")
-
     crsp = pull_CRSP_stock_ciz(wrds_username=WRDS_USERNAME)
     crsp.to_parquet(DATA_DIR / "CRSP_stock_ciz.parquet")
-
-    ccm = pull_CRSP_Comp_Link_Table(wrds_username=WRDS_USERNAME)
-    ccm.to_parquet(DATA_DIR / "CRSP_Comp_Link_Table.parquet")
 
     ff = pull_Fama_French_factors(wrds_username=WRDS_USERNAME)
     ff.to_parquet(DATA_DIR / "FF_FACTORS.parquet")

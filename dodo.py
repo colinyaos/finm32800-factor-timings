@@ -108,12 +108,26 @@ def task_pull():
             "python ./src/pull_CRSP_Compustat.py",
         ],
         "targets": [
-            DATA_DIR / "Compustat.parquet",
             DATA_DIR / "CRSP_stock_ciz.parquet",
-            DATA_DIR / "CRSP_Comp_Link_Table.parquet",
             DATA_DIR / "FF_FACTORS.parquet",
         ],
         "file_dep": ["./src/settings.py", "./src/pull_CRSP_Compustat.py"],
+        "clean": [],
+    }
+    yield {
+        "name": "compustat",
+        "doc": "Pull Compustat fundamentals, short interest and CCM links from WRDS",
+        "actions": [
+            "python ./src/settings.py",
+            "python ./src/pull_compustat.py",
+        ],
+        "targets": [
+            DATA_DIR / "Compustat.parquet",
+            DATA_DIR / "Compustat_quarterly.parquet",
+            DATA_DIR / "Compustat_short_interest.parquet",
+            DATA_DIR / "CRSP_Comp_Link_Table.parquet",
+        ],
+        "file_dep": ["./src/settings.py", "./src/pull_compustat.py"],
         "clean": [],
     }
 

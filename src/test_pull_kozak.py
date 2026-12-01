@@ -1,24 +1,17 @@
 """Tests for the cached Factor Timing data pulled by ``pull_kozak.py``.
 
-They read files in DATA_DIR, so they are skipped until `doit pull_kozak`
+They read files in DATA_DIR, so conftest.py skips them until `doit pull_kozak`
 has run (as in GitHub Actions, where there is no data).
 """
 
 from pathlib import Path
 
 import pandas as pd
-import pytest
 
 import pull_kozak
 from settings import config
 
 DATA_DIR = Path(config("DATA_DIR"))
-FT_FOLDER = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR
-
-pytestmark = pytest.mark.skipif(
-    not (FT_FOLDER / "ret10_size.csv").exists(),
-    reason="needs the Factor Timing data: run `doit pull_kozak` first",
-)
 
 DECILES = [f"p{i}" for i in range(1, 11)]
 
