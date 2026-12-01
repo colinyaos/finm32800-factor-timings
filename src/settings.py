@@ -280,7 +280,8 @@ def config(
 
     # 4. Use the default value provided in the local file. Error if not found
     try:
-        return _config(var_name, default=default, cast=cast)
+        value = _config(var_name, default=default)
+        return cast(value) if cast is not None else value
     except Exception as e:
         raise ValueError(
             f"Configuration variable '{var_name}' is not defined. "
