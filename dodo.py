@@ -160,6 +160,48 @@ def task_pull_kozak():
     }
 
 
+def task_clean_crsp():
+    """Clean CRSP monthly: common-stock universe, firm ME, lagged ME, NYSE flag"""
+    return {
+        "actions": ["python ./src/clean_crsp.py"],
+        "targets": [
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+            OUTPUT_DIR / "filter_log_crsp.csv",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/pull_crsp.py",
+            "./src/clean_crsp.py",
+            DATA_DIR / "CRSP_monthly_stock.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_clean_compustat():
+    """Clean Compustat, link it to CRSP and build the permno-month stock panel"""
+    return {
+        "actions": ["python ./src/clean_compustat.py"],
+        "targets": [
+            DATA_DIR / "Compustat_annual_clean.parquet",
+            DATA_DIR / "Compustat_quarterly_clean.parquet",
+            DATA_DIR / "CRSP_Compustat_monthly.parquet",
+            OUTPUT_DIR / "filter_log_compustat.csv",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/pull_compustat.py",
+            "./src/clean_crsp.py",
+            "./src/clean_compustat.py",
+            DATA_DIR / "Compustat.parquet",
+            DATA_DIR / "Compustat_quarterly.parquet",
+            DATA_DIR / "CRSP_Comp_Link_Table.parquet",
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+        ],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################

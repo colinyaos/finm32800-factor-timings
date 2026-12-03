@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+import clean_compustat
+import clean_crsp
 import pull_compustat
 import pull_crsp
 import pull_fama_french
@@ -65,6 +67,21 @@ REQUIRED_DATA = {
     "test_pull_fama_french.py::test_ff49_data": (
         [DATA_DIR / pull_fama_french.FF49_PARQUET],
         "doit pull:fama_french",
+    ),
+    "test_clean_crsp.py::test_clean_crsp_data": (
+        [DATA_DIR / clean_crsp.CLEAN_PARQUET],
+        "doit clean_crsp",
+    ),
+    "test_clean_compustat.py::test_panel_data": (
+        [DATA_DIR / clean_compustat.PANEL_PARQUET],
+        "doit clean_compustat",
+    ),
+    "test_clean_compustat.py::test_clean_records_data": (
+        [
+            DATA_DIR / clean_compustat.ANNUAL_CLEAN_PARQUET,
+            DATA_DIR / clean_compustat.QUARTERLY_CLEAN_PARQUET,
+        ],
+        "doit clean_compustat",
     ),
 }
 
