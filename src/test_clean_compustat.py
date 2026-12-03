@@ -206,6 +206,22 @@ def test_quarterly_no_look_ahead_and_staleness():
     assert _visible(panel, 1, "datadate_qtr") == _months("2000-06", "2000-09")
 
 
+def test_same_month_reports_take_the_later_quarter():
+    crsp = _crsp([1], "2000-07", "2000-12")
+    fundq = _fundq(
+        [
+            # Q2 listed first, so only the sort, not the input order, picks it
+            {"gvkey": "A", "datadate": "2000-06-30", "rdq": "2000-08-20"},
+            {"gvkey": "A", "datadate": "2000-03-31", "rdq": "2000-08-05"},
+        ]
+    )
+    link = _links([{"gvkey": "A", "permno": 1}])
+    panel, *_ = ccs.build_panel(crsp, _funda([]), fundq, link)
+    used = panel.set_index("month")["datadate_qtr"]
+    assert pd.isna(used[TS("2000-08-01")])
+    assert used[TS("2000-09-01") :].tolist() == [TS("2000-06-30")] * 4
+
+
 def test_unlinked_rows_kept():
     crsp = _crsp([1, 2], "2001-01", "2001-12")
     link = _links([{"gvkey": "A", "permno": 1}])

@@ -208,7 +208,7 @@ def _latest_public(keys, records, suffix):
     """For each permno-month in ``keys``, the gvkey's latest public record."""
     records = records.rename(
         columns={"datadate": f"datadate_{suffix}", "avail_month": f"avail_{suffix}"}
-    ).sort_values(f"avail_{suffix}")
+    ).sort_values([f"avail_{suffix}", f"datadate_{suffix}"])  # ties: newest last
     merged = pd.merge_asof(
         keys.sort_values("month"),
         records,
