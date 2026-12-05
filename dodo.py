@@ -204,6 +204,46 @@ def task_clean_compustat():
     }
 
 
+def task_daily_characteristics():
+    """Estimate idiosyncratic volatility and beta from daily CRSP returns"""
+    return {
+        "actions": ["python ./src/daily_characteristics.py"],
+        "targets": [DATA_DIR / "daily_characteristics.parquet"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/daily_characteristics.py",
+            DATA_DIR / "crsp_daily" / "_complete.txt",
+            DATA_DIR / "CRSP_daily_index.parquet",
+            DATA_DIR / "FF_FACTORS_daily.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_build_anomaly_portfolios():
+    """Build the anomaly decile portfolios (the tidy panel) from the stock panel"""
+    return {
+        "actions": ["python ./src/build_anomaly_portfolios.py"],
+        "targets": [DATA_DIR / "anomaly_portfolios.parquet"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/portfolios.py",
+            "./src/characteristics.py",
+            "./src/daily_characteristics.py",
+            "./src/build_anomaly_portfolios.py",
+            "./data_manual/anomaly_map.csv",
+            DATA_DIR / "CRSP_Compustat_monthly.parquet",
+            DATA_DIR / "Compustat_annual_clean.parquet",
+            DATA_DIR / "Compustat_quarterly_clean.parquet",
+            DATA_DIR / "Compustat_short_interest.parquet",
+            DATA_DIR / "CRSP_Comp_Link_Table.parquet",
+            DATA_DIR / "FF49_SIC.parquet",
+            DATA_DIR / "daily_characteristics.parquet",
+        ],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################

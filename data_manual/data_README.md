@@ -23,8 +23,14 @@ Columns:
   the long decile, or `check` where it is not established. `anom_doc.pdf`
   gives the direction for none of the 50. Size (`low`), Value (A) and Value (M)
   (`high`) are set from Kozak's own files, which measure the sort variable
-  directly (`totalme10_size`, `bmc10_value`, `bmc10_valuem`); the evidence is
-  in `notes`. All other rows are `check`.
+  directly (`totalme10_size`, `bmc10_value`, `bmc10_valuem`). Every other
+  anomaly is set by building it both ways and comparing its long-short return
+  with Kozak's (`src/compare_kozak.py`): the two directions give correlations
+  of opposite sign, and `notes` quotes the one kept. Where the doc is silent on
+  financial firms (SIC 6000-6999), `notes` also gives the match with and
+  without them; the choice is `EXCLUDE_FINANCIALS` in `src/characteristics.py`.
+  The value `check` (not established) is allowed, but no row uses it now:
+  building an anomaly whose row says `check` raises an error.
 - `definition`: a one-line summary of the characteristic.
 - `inputs`: the raw data needed, as `source: fields`, with sources separated by
   `; `. `BE items` is the Compustat book-equity set (seq, ceq, pstk, pstkrv,
