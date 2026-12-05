@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+import build_anomaly_portfolios
 import clean_compustat
 import clean_crsp
 import pull_compustat
@@ -82,6 +83,14 @@ REQUIRED_DATA = {
             DATA_DIR / clean_compustat.QUARTERLY_CLEAN_PARQUET,
         ],
         "doit clean_compustat",
+    ),
+    "test_compare_kozak.py::test_anomaly_matches_kozak_data": (
+        [DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET, FT_SIZE],
+        "doit build_anomaly_portfolios pull_kozak",
+    ),
+    "test_compare_kozak.py::test_bm_is_measured_at_formation_data": (
+        [DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET, FT_SIZE],
+        "doit build_anomaly_portfolios pull_kozak",
     ),
     "test_pull_fama_french.py::test_french_data": (
         [

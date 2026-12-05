@@ -244,6 +244,28 @@ def task_build_anomaly_portfolios():
     }
 
 
+def task_compare_kozak():
+    """Compare our anomaly deciles with Kozak's posted deciles (validation)"""
+    ft_dir = DATA_DIR / "kozak_ft_monthly" / "FT-17APR19-monthly"
+    return {
+        "actions": ["python ./src/compare_kozak.py"],
+        "targets": [
+            OUTPUT_DIR / "kozak_comparison.csv",
+            OUTPUT_DIR / "kozak_bm_timing.csv",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/portfolios.py",
+            "./src/pull_kozak.py",
+            "./src/build_anomaly_portfolios.py",
+            "./src/compare_kozak.py",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            ft_dir / "ret10_size.csv",
+        ],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################
