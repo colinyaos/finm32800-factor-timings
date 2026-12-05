@@ -1,20 +1,19 @@
 """Tests for data_manual/anomaly_map.csv: the paper's 50 anomalies and Kozak's names.
 
 The first test reads only the committed CSV, so it runs everywhere. The second
-also needs Kozak's data in DATA_DIR and is skipped until `doit pull_kozak` has run.
+also needs Kozak's data in DATA_DIR, so conftest.py skips it until
+`doit pull_kozak` has run.
 """
 
 from pathlib import Path
 
 import pandas as pd
-import pytest
 
 import pull_kozak
 from settings import config
 
 DATA_DIR = Path(config("DATA_DIR"))
 MANUAL_DATA_DIR = Path(config("MANUAL_DATA_DIR"))
-FT_FOLDER = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR
 
 COLUMNS = [
     "paper_order",
@@ -47,10 +46,6 @@ def test_map_shape_and_fields():
         assert not empty.any(), f"empty {col} in rows {rows}"
 
 
-@pytest.mark.skipif(
-    not (FT_FOLDER / "ret10_size.csv").exists(),
-    reason="needs the Factor Timing data: run `doit pull_kozak` first",
-)
 def test_kozak_names_exist():
     kozak = set(pull_kozak.load_ft_anomalies(DATA_DIR))
     mapped = set(load_map()["kozak_name"])

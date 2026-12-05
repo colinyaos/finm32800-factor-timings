@@ -1,0 +1,100 @@
+"""Shared pytest configuration.
+
+Most tests run offline: SQL queries against in-memory SQLite, and the
+committed files in data_manual. The tests that read pulled data are skipped,
+with a message saying what to run, until that data exists (as in GitHub
+Actions, where there is none). Every data-backed test is registered here, so
+they all skip the same way.
+"""
+
+from pathlib import Path
+
+import pytest
+
+import clean_compustat
+import clean_crsp
+import pull_compustat
+import pull_crsp
+import pull_fama_french
+import pull_kozak
+from settings import config
+
+DATA_DIR = Path(config("DATA_DIR"))
+FT_SIZE = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR / "ret10_size.csv"
+
+# The files each data-backed test needs and the command that produces them.
+# A key is a test module ("file.py", every test in it) or one test
+# ("file.py::test_name").
+REQUIRED_DATA = {
+    "test_pull_kozak.py": ([FT_SIZE], "doit pull_kozak"),
+    "test_anomaly_map.py::test_kozak_names_exist": ([FT_SIZE], "doit pull_kozak"),
+    "test_pull_compustat.py::test_annual_data": (
+        [DATA_DIR / pull_compustat.ANNUAL_PARQUET],
+        "doit pull:compustat",
+    ),
+    "test_pull_compustat.py::test_quarterly_data": (
+        [DATA_DIR / pull_compustat.QUARTERLY_PARQUET],
+        "doit pull:compustat",
+    ),
+    "test_pull_compustat.py::test_short_interest_data": (
+        [DATA_DIR / pull_compustat.SHORTINT_PARQUET],
+        "doit pull:compustat",
+    ),
+    "test_pull_compustat.py::test_link_table_data": (
+        [DATA_DIR / pull_compustat.LINK_PARQUET],
+        "doit pull:compustat",
+    ),
+    "test_pull_crsp.py::test_monthly_data": (
+        [DATA_DIR / pull_crsp.MONTHLY_PARQUET],
+        "doit pull:crsp",
+    ),
+    "test_pull_crsp.py::test_daily_data": (
+        [DATA_DIR / pull_crsp.DAILY_DIRNAME / pull_crsp.DAILY_COMPLETE],
+        "doit pull:crsp",
+    ),
+    "test_pull_crsp.py::test_daily_index_data": (
+        [DATA_DIR / pull_crsp.DAILY_INDEX_PARQUET],
+        "doit pull:crsp",
+    ),
+    "test_pull_crsp.py::test_msix_data": (
+        [DATA_DIR / pull_crsp.MSIX_PARQUET],
+        "doit pull:crsp",
+    ),
+    "test_pull_fama_french.py::test_ff_factors_data": (
+        [DATA_DIR / name for name in pull_fama_french.FF_PARQUETS.values()],
+        "doit pull:fama_french",
+    ),
+    "test_pull_fama_french.py::test_ff49_data": (
+        [DATA_DIR / pull_fama_french.FF49_PARQUET],
+        "doit pull:fama_french",
+    ),
+    "test_clean_crsp.py::test_clean_crsp_data": (
+        [DATA_DIR / clean_crsp.CLEAN_PARQUET],
+        "doit clean_crsp",
+    ),
+    "test_clean_compustat.py::test_panel_data": (
+        [DATA_DIR / clean_compustat.PANEL_PARQUET],
+        "doit clean_compustat",
+    ),
+    "test_clean_compustat.py::test_clean_records_data": (
+        [
+            DATA_DIR / clean_compustat.ANNUAL_CLEAN_PARQUET,
+            DATA_DIR / clean_compustat.QUARTERLY_CLEAN_PARQUET,
+        ],
+        "doit clean_compustat",
+    ),
+}
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        module = Path(str(item.fspath)).name
+        required = REQUIRED_DATA.get(f"{module}::{item.originalname}")
+        required = required or REQUIRED_DATA.get(module)
+        if not required:
+            continue
+        paths, command = required
+        missing = [p.name for p in paths if not p.exists()]
+        if missing:
+            reason = f"needs {', '.join(missing)}: run `{command}` first"
+            item.add_marker(pytest.mark.skip(reason=reason))
