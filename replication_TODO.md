@@ -24,22 +24,28 @@ Fixed conventions:
 
 ## Phase B: Raw data pulls
 
-- [ ] 5. Compustat-side pulls: annual (`comp.funda`, every item in the map + book-equity items), quarterly (`comp.fundq`), short interest (`comp.sec_shortint`), CCM link table with date-valid link fields. Move all data-test skips into `conftest.py`.
-- [ ] 6. CRSP-side pulls: monthly (check fields: ret, prc, shrout, vol, exchange, share type, SIC, share adjustment factor, delisting handling), daily stock returns (from 1963, by year, only needed columns), daily index (`ewretd`), daily Fama-French factors. Add the SIC to Fama-French 49 industry map to `data_manual/`.
+- [x] 5. Compustat-side pulls: annual (`comp.funda`, every item in the map + book-equity items), quarterly (`comp.fundq`), short interest (`comp.sec_shortint`), CCM link table with date-valid link fields. Move all data-test skips into `conftest.py`.
+- [x] 6. CRSP-side pulls: monthly (check fields: ret, prc, shrout, vol, exchange, share type, SIC, share adjustment factor, delisting handling), daily stock returns (from 1963, by year, only needed columns), daily index (`ewretd`), daily Fama-French factors. Add the SIC to Fama-French 49 industry map to `data_manual/`.
 
 ## Phase C: Cleaning (stock level)
 
-- [ ] 7. `clean_crsp.py`: common shares on NYSE/AMEX/NASDAQ, market equity (aggregated per company), lagged ME for weights, NYSE flag for breakpoints, delisting returns. Log how many rows each filter removes.
-- [ ] 8. `clean_compustat.py` + merge: Fama-French book equity, CCM link (date-valid), annual data lagged so it is public (fiscal year t-1 used July t to June t+1), quarterly data from `rdq`. Log filter counts.
+- [x] 7. `clean_crsp.py`: common shares on NYSE/AMEX/NASDAQ, market equity (aggregated per company), lagged ME for weights, NYSE flag for breakpoints, delisting returns. Log how many rows each filter removes.
+- [x] 8. `clean_compustat.py` + merge: Fama-French book equity, CCM link (date-valid), annual data lagged so it is public (fiscal year t-1 used July t to June t+1), quarterly data from `rdq`. Log filter counts.
 
 ## Phase D: Anomaly portfolios (the data-cleaning deliverable)
 
-- [ ] 9. Decile builder: each month, NYSE-breakpoint deciles per characteristic, value-weighted returns with lagged ME, decile BE/ME (total BE / total ME), firm counts. Handles discrete characteristics (only some deciles filled). Unit tests on a tiny hand-made panel.
-- [ ] 10. First three anomalies end to end: size, value (A), momentum (6m). Output the tidy panel. Validate against Kozak's `ret10` / `bmc10` (per-decile and long-short correlations). Milestone: proves the whole pipeline.
-- [ ] 11. Characteristics group A (annual accounting, about 25), validated against Kozak, `long_leg` settled.
-- [ ] 12. Characteristics group B (price/return based, about 15), validated against Kozak.
-- [ ] 13. Characteristics group C (quarterly, daily, short interest, the rest), validated against Kozak.
-- [ ] 14. Data validation suite (rubric): our market vs Fama-French, our size/value/momentum vs French's decile portfolios, identities (weights sum to one, about 10% of NYSE firms per decile, portfolio bm = ME-weighted stock bm), filter counts, coverage over time. One table and one figure with takeaway captions. Summary table of the 50 anomalies + coverage figure.
+- [x] 9. Decile builder: each month, NYSE-breakpoint deciles per characteristic, value-weighted returns with lagged ME, decile BE/ME (total BE / total ME), firm counts. Handles discrete characteristics (only some deciles filled). Unit tests on a tiny hand-made panel.
+  `src/portfolios.py`, tests in `src/test_portfolios.py`.
+- [x] 10. First three anomalies end to end: size, value (A), momentum (6m). Output the tidy panel. Validate against Kozak's `ret10` / `bmc10` (per-decile and long-short correlations). Milestone: proves the whole pipeline.
+  `src/build_anomaly_portfolios.py` writes the tidy panel; `src/compare_kozak.py` compares it with Kozak's deciles.
+- [x] 11. Characteristics group A (annual accounting, about 25), validated against Kozak, `long_leg` settled.
+  Long legs and the financials choice settled from Kozak's data (evidence in `anomaly_map.csv` notes).
+- [x] 12. Characteristics group B (price/return based, about 15), validated against Kozak.
+  12 anomalies; where Kozak's data departs from the doc's text (season) we follow the text; every departure is in `replication_departures.md`.
+- [x] 13. Characteristics group C (quarterly, daily, short interest, the rest), validated against Kozak.
+  Quarterly, daily (`src/daily_characteristics.py`), short interest and duration. Overall 14 of 50 anomalies meet all three tolerances, 39 of 50 on long-short returns, 14 of 50 on log bm spreads (bm as the paper's footnote 12 defines it; season and sue follow the doc's text, not Kozak's data; see `replication_departures.md`); every failure has its reason in `compare_kozak.KNOWN_FAILURES`. Main open issue: the log bm spread (Kozak's growth-side bm runs above ours and French's).
+- [x] 14. Data validation suite (rubric): our market vs Fama-French, our size/value/momentum vs French's decile portfolios, identities (weights sum to one, about 10% of NYSE firms per decile, portfolio bm = ME-weighted stock bm), filter counts, coverage over time. One table and one figure with takeaway captions. Summary table of the 50 anomalies + coverage figure.
+  `src/validate_data.py` (`doit validate_data`): 18 of 21 scored checks pass, including the identities (value weights sum to one, the stored panel equals its stocks, about 10% of NYSE stocks per decile, portfolio bm = ME-weighted stock bm); value vs French fails: our value follows Kozak in excluding financials. Rebuilt with French's rules (diagnostic rows), its returns pass and its yearly bm spread correlates 0.898.
 
 ## Phase E: Replication
 
