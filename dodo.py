@@ -108,7 +108,7 @@ def task_pull():
     }
     yield {
         "name": "fama_french",
-        "doc": "Pull the Fama-French factors from WRDS and the FF49 SIC codes",
+        "doc": "Pull the FF factors (WRDS), FF49 SIC codes and French's deciles",
         "actions": [
             "python ./src/settings.py",
             "python ./src/pull_fama_french.py",
@@ -118,6 +118,8 @@ def task_pull():
             DATA_DIR / "FF_FACTORS_daily.parquet",
             DATA_DIR / "Siccodes49.txt",
             DATA_DIR / "FF49_SIC.parquet",
+            DATA_DIR / "French_deciles.parquet",
+            DATA_DIR / "French_value_bm.parquet",
         ],
         "file_dep": ["./src/settings.py", "./src/pull_fama_french.py"],
         "clean": [],

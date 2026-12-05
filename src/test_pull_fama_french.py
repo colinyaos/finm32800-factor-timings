@@ -10,6 +10,7 @@ has run.
 import sqlite3
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -29,6 +30,45 @@ SAMPLE_SICCODES49 = """\
 49 Other  Almost Nothing
           4950-4959 Sanitary services
 """
+
+
+# A cut-down French decile file: two sections, deciles in the last ten columns
+SAMPLE_FRENCH = """This file was created using the 202609 CRSP database.
+
+  Average Value Weight Returns -- Monthly
+,<= 0,Lo 30,Lo 10,2-Dec,3-Dec,4-Dec,5-Dec,6-Dec,7-Dec,8-Dec,9-Dec,Hi 10
+199901,  -99.99,  1.00,  1.0,  2.0,  3.0,  4.0,  5.0,  6.0,  7.0,  8.0,  9.0, 10.0
+199902,  -99.99,  1.00, -1.0, -99.99, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,  0.0
+
+  Average Equal Weighted Returns -- Monthly
+,<= 0,Lo 30,Lo 10,2-Dec,3-Dec,4-Dec,5-Dec,6-Dec,7-Dec,8-Dec,9-Dec,Hi 10
+199901,  -99.99,  9.00,  9.0,  9.0,  9.0,  9.0,  9.0,  9.0,  9.0,  9.0,  9.0,  9.0
+
+  Number of Firms in Portfolios
+,<= 0,Lo 30,Lo 10,2-Dec,3-Dec,4-Dec,5-Dec,6-Dec,7-Dec,8-Dec,9-Dec,Hi 10
+199901,  5,  50,  10,  10,  10,  10,  10,  10,  10,  10,  10,  10
+199902,  5,  50,  11,  11,  11,  11,  11,  11,  11,  11,  11,  11
+
+    Sum of BE / Sum of ME
+,<= 0,Lo 30,Lo 10,2-Dec,3-Dec,4-Dec,5-Dec,6-Dec,7-Dec,8-Dec,9-Dec,Hi 10
+1999,  -99.99,  0.2,  0.1,  0.2,  0.3,  0.4,  0.5,  0.6,  0.7,  0.8,  0.9,  1.0
+"""
+
+
+def test_french_deciles_parse_the_value_weighted_returns():
+    out = pff.french_deciles({"size": SAMPLE_FRENCH})
+    jan = out[out["date"] == "1999-01-01"]
+    assert jan["ret"].tolist() == pytest.approx([k / 100 for k in range(1, 11)])
+    assert jan["n_firms"].eq(10).all() and (out["anomaly"] == "size").all()
+    feb = out[out["date"] == "1999-02-01"].set_index("decile")
+    assert feb.loc[1, "ret"] == pytest.approx(-0.01)
+    assert np.isnan(feb.loc[2, "ret"])  # -99.99 is missing
+
+
+def test_french_value_bm():
+    out = pff.french_value_bm(SAMPLE_FRENCH)
+    assert out["year"].eq(1999).all()
+    assert out["bm"].tolist() == pytest.approx([k / 10 for k in range(1, 11)])
 
 
 @pytest.mark.parametrize("table", pff.FF_TABLES.values())
@@ -72,3 +112,14 @@ def test_ff49_data():
     assert (df.dtypes == "int64").all()
     assert sorted(df["ff49"].unique()) == list(range(1, 50))
     assert (df["sic_low"] <= df["sic_high"]).all()
+
+
+def test_french_data():
+    deciles = pff.load_french_deciles()
+    assert set(deciles["anomaly"]) == set(pff.FRENCH_DECILE_FILES)
+    assert deciles["decile"].between(1, 10).all()
+    assert deciles["ret"].abs().max() < 3  # decimals, not percent
+    bm = pff.load_french_value_bm()
+    assert (
+        bm.groupby("year")["bm"].apply(lambda b: b.is_monotonic_increasing)
+    ).mean() > 0.95

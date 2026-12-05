@@ -83,6 +83,13 @@ REQUIRED_DATA = {
         ],
         "doit clean_compustat",
     ),
+    "test_pull_fama_french.py::test_french_data": (
+        [
+            DATA_DIR / pull_fama_french.FRENCH_DECILES_PARQUET,
+            DATA_DIR / pull_fama_french.FRENCH_VALUE_BM_PARQUET,
+        ],
+        "doit pull:fama_french",
+    ),
 }
 
 
