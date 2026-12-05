@@ -18,9 +18,11 @@ import pull_compustat
 import pull_crsp
 import pull_fama_french
 import pull_kozak
+import validate_data
 from settings import config
 
 DATA_DIR = Path(config("DATA_DIR"))
+OUTPUT_DIR = Path(config("OUTPUT_DIR"))
 FT_SIZE = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR / "ret10_size.csv"
 
 # The files each data-backed test needs and the command that produces them.
@@ -98,6 +100,10 @@ REQUIRED_DATA = {
             DATA_DIR / pull_fama_french.FRENCH_VALUE_BM_PARQUET,
         ],
         "doit pull:fama_french",
+    ),
+    "test_validate_data.py::test_validation_checks_pass_data": (
+        [OUTPUT_DIR / f"{validate_data.CHECKS_NAME}.csv"],
+        "doit validate_data",
     ),
 }
 

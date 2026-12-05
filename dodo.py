@@ -266,6 +266,40 @@ def task_compare_kozak():
     }
 
 
+def task_validate_data():
+    """Data validation suite: market, French's deciles, identities, the 50 anomalies"""
+    return {
+        "actions": ["python ./src/validate_data.py"],
+        "targets": [
+            OUTPUT_DIR / "validation_checks.csv",
+            OUTPUT_DIR / "validation_checks.tex",
+            OUTPUT_DIR / "anomaly_summary.csv",
+            OUTPUT_DIR / "anomaly_summary.tex",
+            OUTPUT_DIR / "filter_counts.csv",
+            OUTPUT_DIR / "validation_figure.png",
+            OUTPUT_DIR / "validation_figure.pdf",
+            OUTPUT_DIR / "validation_figure_caption.txt",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/validate_data.py",
+            "./src/compare_kozak.py",
+            "./src/characteristics.py",
+            "./src/portfolios.py",
+            "./src/pull_fama_french.py",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+            DATA_DIR / "FF_FACTORS.parquet",
+            DATA_DIR / "French_deciles.parquet",
+            DATA_DIR / "French_value_bm.parquet",
+            OUTPUT_DIR / "kozak_comparison.csv",
+            OUTPUT_DIR / "filter_log_crsp.csv",
+            OUTPUT_DIR / "filter_log_compustat.csv",
+        ],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################
