@@ -105,6 +105,16 @@ REQUIRED_DATA = {
         [OUTPUT_DIR / f"{validate_data.CHECKS_NAME}.csv"],
         "doit validate_data",
     ),
+    # Both sources need the market: our cleaned CRSP and FF's risk-free rate
+    "test_table1.py::test_table1_meets_targets_data": (
+        [
+            DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET,
+            FT_SIZE,
+            DATA_DIR / clean_crsp.CLEAN_PARQUET,
+            DATA_DIR / pull_fama_french.FF_PARQUETS["monthly"],
+        ],
+        "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french",
+    ),
 }
 
 

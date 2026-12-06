@@ -49,8 +49,10 @@ Fixed conventions:
 
 ## Phase E: Replication
 
-- [ ] 15. Replication tolerances: agree as a group and commit BEFORE any step below produces results (e.g. Table 1 PC shares, Table 2 signs and significance, Table 3 total R2, Table 6 Sharpe ranking, Table 7 SDF variance ordering).
-- [ ] 16. Preprocessing + Table 1: long-short returns and log bm spreads, market-adjust (betas on the first half), rescale to equal variance, PCA on the first half. Table 1: variance explained by PC1-PC10 (target 25.8, 12.4, 10.3, 6.7, 4.8; cumulative 60.0 at PC5). Test against tolerances.
+- [x] 15. Replication tolerances: agree as a group and commit BEFORE any step below produces results (e.g. Table 1 PC shares, Table 2 signs and significance, Table 3 total R2, Table 6 Sharpe ranking, Table 7 SDF variance ordering).
+  `src/replication_targets.py`: the paper's numbers (Tables 1, 2, 3, 6, 7) and two levels of tolerance, `"kozak"` (Kozak's deciles, tests the code) and `"ours"` (our build, tests the data), with a `*_checks` function per table.
+- [x] 16. Preprocessing + Table 1: long-short returns and log bm spreads, market-adjust (betas on the first half), rescale to equal variance, PCA on the first half. Table 1: variance explained by PC1-PC10 (target 25.8, 12.4, 10.3, 6.7, 4.8; cumulative 60.0 at PC5). Test against tolerances.
+  `src/preprocessing.py`: `build_inputs("ours" | "kozak")` returns every later table's inputs, the predictor already lagged one more month (inferred from the data, `replication_departures.md` section 6). `src/table1.py` (`doit table1`): Kozak's deciles 25.6, 12.6, 10.4, 6.6, 4.8 (cumulative 60.0); our build 25.7, 14.2, 10.2, 6.5, 5.3 (62.0); both within tolerance.
 - [ ] 17. Table 2: predict MKT and PC1-PC5 with own bm. Coefficient, Newey-West t (24 lags), in-sample R2, out-of-sample R2 (fit on first half, apply to second). Test against tolerances.
 - [ ] 18. Table 2 inference: bootstrap (restricted VAR(1), 10,000 simulations, bias and p-values) and placebo predictors (1,000 runs, 90/95/99 percentiles).
 - [ ] 19. Figure 1: in- and out-of-sample R2 for all 50 PCs, each with own bm, plus variance share.
