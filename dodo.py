@@ -108,7 +108,7 @@ def task_pull():
     }
     yield {
         "name": "fama_french",
-        "doc": "Pull the Fama-French factors from WRDS and the FF49 SIC codes",
+        "doc": "Pull the FF factors (WRDS), FF49 SIC codes and French's deciles",
         "actions": [
             "python ./src/settings.py",
             "python ./src/pull_fama_french.py",
@@ -118,6 +118,8 @@ def task_pull():
             DATA_DIR / "FF_FACTORS_daily.parquet",
             DATA_DIR / "Siccodes49.txt",
             DATA_DIR / "FF49_SIC.parquet",
+            DATA_DIR / "French_deciles.parquet",
+            DATA_DIR / "French_value_bm.parquet",
         ],
         "file_dep": ["./src/settings.py", "./src/pull_fama_french.py"],
         "clean": [],
@@ -197,6 +199,102 @@ def task_clean_compustat():
             DATA_DIR / "Compustat_quarterly.parquet",
             DATA_DIR / "CRSP_Comp_Link_Table.parquet",
             DATA_DIR / "CRSP_monthly_clean.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_daily_characteristics():
+    """Estimate idiosyncratic volatility and beta from daily CRSP returns"""
+    return {
+        "actions": ["python ./src/daily_characteristics.py"],
+        "targets": [DATA_DIR / "daily_characteristics.parquet"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/daily_characteristics.py",
+            DATA_DIR / "crsp_daily" / "_complete.txt",
+            DATA_DIR / "CRSP_daily_index.parquet",
+            DATA_DIR / "FF_FACTORS_daily.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_build_anomaly_portfolios():
+    """Build the anomaly decile portfolios (the tidy panel) from the stock panel"""
+    return {
+        "actions": ["python ./src/build_anomaly_portfolios.py"],
+        "targets": [DATA_DIR / "anomaly_portfolios.parquet"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/portfolios.py",
+            "./src/characteristics.py",
+            "./src/daily_characteristics.py",
+            "./src/build_anomaly_portfolios.py",
+            "./data_manual/anomaly_map.csv",
+            DATA_DIR / "CRSP_Compustat_monthly.parquet",
+            DATA_DIR / "Compustat_annual_clean.parquet",
+            DATA_DIR / "Compustat_quarterly_clean.parquet",
+            DATA_DIR / "Compustat_short_interest.parquet",
+            DATA_DIR / "CRSP_Comp_Link_Table.parquet",
+            DATA_DIR / "FF49_SIC.parquet",
+            DATA_DIR / "daily_characteristics.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_compare_kozak():
+    """Compare our anomaly deciles with Kozak's posted deciles (validation)"""
+    ft_dir = DATA_DIR / "kozak_ft_monthly" / "FT-17APR19-monthly"
+    return {
+        "actions": ["python ./src/compare_kozak.py"],
+        "targets": [
+            OUTPUT_DIR / "kozak_comparison.csv",
+            OUTPUT_DIR / "kozak_bm_timing.csv",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/portfolios.py",
+            "./src/pull_kozak.py",
+            "./src/build_anomaly_portfolios.py",
+            "./src/compare_kozak.py",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            ft_dir / "ret10_size.csv",
+        ],
+        "clean": True,
+    }
+
+
+def task_validate_data():
+    """Data validation suite: market, French's deciles, identities, the 50 anomalies"""
+    return {
+        "actions": ["python ./src/validate_data.py"],
+        "targets": [
+            OUTPUT_DIR / "validation_checks.csv",
+            OUTPUT_DIR / "validation_checks.tex",
+            OUTPUT_DIR / "anomaly_summary.csv",
+            OUTPUT_DIR / "anomaly_summary.tex",
+            OUTPUT_DIR / "filter_counts.csv",
+            OUTPUT_DIR / "validation_figure.png",
+            OUTPUT_DIR / "validation_figure.pdf",
+            OUTPUT_DIR / "validation_figure_caption.txt",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/validate_data.py",
+            "./src/compare_kozak.py",
+            "./src/characteristics.py",
+            "./src/portfolios.py",
+            "./src/pull_fama_french.py",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+            DATA_DIR / "FF_FACTORS.parquet",
+            DATA_DIR / "French_deciles.parquet",
+            DATA_DIR / "French_value_bm.parquet",
+            OUTPUT_DIR / "kozak_comparison.csv",
+            OUTPUT_DIR / "filter_log_crsp.csv",
+            OUTPUT_DIR / "filter_log_compustat.csv",
         ],
         "clean": True,
     }

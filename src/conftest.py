@@ -11,15 +11,18 @@ from pathlib import Path
 
 import pytest
 
+import build_anomaly_portfolios
 import clean_compustat
 import clean_crsp
 import pull_compustat
 import pull_crsp
 import pull_fama_french
 import pull_kozak
+import validate_data
 from settings import config
 
 DATA_DIR = Path(config("DATA_DIR"))
+OUTPUT_DIR = Path(config("OUTPUT_DIR"))
 FT_SIZE = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR / "ret10_size.csv"
 
 # The files each data-backed test needs and the command that produces them.
@@ -82,6 +85,25 @@ REQUIRED_DATA = {
             DATA_DIR / clean_compustat.QUARTERLY_CLEAN_PARQUET,
         ],
         "doit clean_compustat",
+    ),
+    "test_compare_kozak.py::test_anomaly_matches_kozak_data": (
+        [DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET, FT_SIZE],
+        "doit build_anomaly_portfolios pull_kozak",
+    ),
+    "test_compare_kozak.py::test_bm_is_measured_at_formation_data": (
+        [DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET, FT_SIZE],
+        "doit build_anomaly_portfolios pull_kozak",
+    ),
+    "test_pull_fama_french.py::test_french_data": (
+        [
+            DATA_DIR / pull_fama_french.FRENCH_DECILES_PARQUET,
+            DATA_DIR / pull_fama_french.FRENCH_VALUE_BM_PARQUET,
+        ],
+        "doit pull:fama_french",
+    ),
+    "test_validate_data.py::test_validation_checks_pass_data": (
+        [OUTPUT_DIR / f"{validate_data.CHECKS_NAME}.csv"],
+        "doit validate_data",
     ),
 }
 
