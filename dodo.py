@@ -300,6 +300,34 @@ def task_validate_data():
     }
 
 
+def task_table1():
+    """Table 1: variance explained by the anomaly PCs, Kozak's deciles and ours"""
+    ft_dir = DATA_DIR / "kozak_ft_monthly" / "FT-17APR19-monthly"
+    return {
+        "actions": ["python ./src/table1.py"],
+        "targets": [
+            OUTPUT_DIR / "table1.csv",
+            OUTPUT_DIR / "table1.tex",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/preprocessing.py",
+            "./src/replication_targets.py",
+            "./src/table1.py",
+            "./src/portfolios.py",
+            "./src/pull_kozak.py",
+            "./src/validate_data.py",
+            "./data_manual/anomaly_map.csv",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+            DATA_DIR / "FF_FACTORS.parquet",
+            ft_dir / "ret10_size.csv",
+            ft_dir / "bmc10_size.csv",
+        ],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################

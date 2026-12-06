@@ -22,7 +22,7 @@ with. Over 1974-2017, against the fixed tolerances, of the 50 anomalies:
 
 The level of our deciles' bm is a median 0.93x Kozak's (from 0.87x to 0.98x
 across anomalies). Returns match far more often than bm spreads, and the bm
-gap is the main open difference (section 6). Per anomaly, the numbers are in
+gap is the main open difference (section 7). Per anomaly, the numbers are in
 `_output/kozak_comparison.csv` and the summary table of `src/validate_data.py`.
 
 ## 1. We follow the doc's text; Kozak's data appears to differ
@@ -112,7 +112,7 @@ inside their own holding month: look-ahead. We keep the version without it.
   average correlation of our log bm spreads with his falls by 0.006, 14
   anomalies reach 0.90 instead of 16 (`age` falls to 0.87 and `betaarb` to 0.898), and our
   deciles' bm runs a median 0.93x his instead of 0.95x. Returns do not change.
-  Neither reading explains the bm gap in section 6.
+  Neither reading explains the bm gap in section 7.
 
 ## 4. The paper and doc are silent; set from Kozak's data
 
@@ -137,7 +137,41 @@ inside their own holding month: look-ahead. We keep the version without it.
   paper used; restated and backfilled data cause differences that cannot be
   removed.
 
-## 6. Differences we cannot yet explain
+## 6. Analysis choices inferred from the data
+
+### Predictor timing: one more month of lag
+
+- **Paper:** predicts the month t+1 return with "bm_t" (Section 2.3) and
+  does not say how a bm is dated relative to the portfolio's return.
+- **Data:** in both Kozak's deciles and ours, the bm in month m's row is
+  measured when the month-m portfolio is formed, at the end of m-1
+  (`portfolios.py`; section 1 above). So the bm in the same row is already
+  known before the row's return.
+- **We:** predict the return of month m with the bm of month m-1, one
+  month more than needed (`preprocessing.PREDICTOR_LAG`). The lag is
+  applied to the raw bm series on their full history, so the 1974-01
+  return uses the 1973-12 bm and all 528 months are kept.
+- **Why:** only this reproduces the paper's Table 2. On Kozak's deciles,
+  with `preprocessing.preprocess` and nothing changed but the lag (our
+  market, 528 months):
+
+  | | Paper | Same-row bm | Previous-row bm |
+  |---|---|---|---|
+  | MKT Newey-West t | 1.24 | 1.01 | 1.21 |
+  | MKT OOS R2 (%) | 1.00 | 0.67 | 1.00 |
+  | PC1 Newey-West t | 4.31 | 3.58 | 4.34 |
+  | PC1 OOS R2 (%) | 4.82 | 2.54 | 4.94 |
+  | PC3 Newey-West t | 2.01 | 1.54 | 2.02 |
+  | PC4 Newey-West t | 3.74 | 3.01 | 4.21 |
+
+  PC2 and PC5 move little either way (PC2 t 2.07 and 1.65, paper 1.81).
+  The prototype (`scratch/table2_check.py`, CRSP index market, 1974-01
+  dropped under the lag) gives the same picture.
+- **Status:** inferred from the data, not stated in the paper or seen in
+  Kozak's code. It costs the forecasts one month of information, so it
+  cannot create look-ahead.
+
+## 7. Differences we cannot yet explain
 
 - **Book-to-market spreads.** 20 anomalies match Kozak's returns but not his
   log bm spreads. For value, our decile-1 (growth) bm in July is 0.99x Ken
