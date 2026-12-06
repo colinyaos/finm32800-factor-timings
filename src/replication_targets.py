@@ -92,6 +92,57 @@ PAPER_TABLE2_OOS_CRITICAL = pd.DataFrame(
 
 # Table 3: total R2 (%) of the 50 anomalies from the PC forecasts (text, p. 1996)
 PAPER_TABLE3_TOTAL_R2 = {"is": 1.03, "oos": 0.93}
+# Table 3: each anomaly's IS and OOS R2 (%), in the paper's order (anomaly_map.csv)
+# fmt: off
+PAPER_TABLE3 = pd.DataFrame(
+    {
+        "is": [
+            3.8, 1.8, -2.2, 3.7, 0.4, 0.8, 0.9, 2.4, -0.2, 1.8,
+            0.6, 0.6, 0.7, 0.7, 0.6, 1.8, -0.1, 1.8, 1.2, 0.6,
+            0.9, 1.2, 2.0, 0.5, 1.7, -0.0, 1.7, -0.5, 1.3, 0.1,
+            2.8, 5.7, 3.6, 0.8, -0.9, 0.2, 0.7, 0.3, 0.3, 1.5,
+            -0.6, -0.4, 1.2, 1.9, 0.6, -0.3, 4.3, -0.4, 2.1, 0.3,
+        ],
+        "oos": [
+            4.5, 1.9, -4.7, 3.8, -0.2, 0.5, 0.7, 3.8, -0.1, 2.6,
+            0.8, -1.0, -0.0, 0.4, -0.2, 1.3, -0.5, 1.9, 2.2, 0.7,
+            1.2, -0.1, 1.2, 0.7, 1.7, 1.2, 2.5, -0.4, 1.4, -0.2,
+            3.3, 5.5, 3.0, 1.3, -0.7, 0.0, 0.1, 0.5, 0.5, 0.6,
+            -0.6, 0.1, 1.0, 1.6, -0.2, 0.1, 3.5, -0.6, 2.9, 0.5,
+        ],
+    }
+)
+# fmt: on
+# Table 3: summary rows (%)
+PAPER_TABLE3_SUMMARY = pd.DataFrame(
+    {"is": [1.1, 0.8, 1.4], "oos": [1.0, 0.7, 1.7]}, index=["mean", "median", "sd"]
+)
+
+# Table 5: OOS total R2 and the mean, median and SD of the 50 anomalies' OOS
+# R2 (%), by forecasting method. Rows: (paper's row, targets, predictors, method)
+TABLE5_STATS = ["total", "mean", "median", "sd"]
+PAPER_TABLE5 = pd.DataFrame(
+    [
+        [1, "50 Anom", "BM of Anom", "OLS", -133.73, -161.91, -123.12, 129.75],
+        [2, "5 PCs", "Own BM", "OLS", 0.93, 1.00, 0.69, 1.69],
+        [3, "5 PCs", "BM of PCs", "Ridge 1DoF", 0.01, 0.02, 0.02, 0.09],
+        [4, "5 PCs", "BM of PCs", "Lasso 1DoF", 0.26, 0.27, 0.19, 0.56],
+        [5, "5 PCs", "BM of PCs", "Lasso-OLS 1DoF", 0.76, 0.83, 0.61, 1.75],
+        [6, "5 PCs", "PCs of BM", "Lasso-OLS 1DoF", 0.52, 0.59, 0.35, 1.17],
+        [7, "5 PCs", "BM of PCs", "3PRF", 0.32, 0.36, 0.19, 0.96],
+        [8, "50 Anom", "BM of Anom", "Lasso-OLS 1DoF", -2.79, -3.27, -1.04, 5.10],
+        [9, "50 Anom", "BM of PCs", "Lasso-OLS 1DoF", 0.03, -0.06, -0.18, 2.33],
+        [10, "50 Anom", "Own BM", "OLS", 0.50, 0.49, 0.11, 1.42],
+        [11, "50 Anom", "Own BM", "Pooled", 0.48, 0.51, 0.42, 1.13],
+        [12, "50 Anom", "BM of Anom", "3PRF", 0.16, 0.17, 0.12, 0.81],
+        [13, "50 Anom", "Own Characteristic", "OLS", -2.94, -3.21, 0.03, 20.67],
+        [14, "50 Anom", "Sentiment", "OLS", 0.17, 0.06, 0.01, 1.19],
+        [15, "5 PCs", "Sentiment", "OLS", 0.19, 0.06, 0.01, 1.19],
+        [16, "50 Anom", "Factor Momentum", "OLS", -0.49, -0.48, -0.32, 1.12],
+        [17, "5 PCs", "Factor Momentum", "OLS", -0.08, -0.05, -0.23, 1.19],
+    ],
+    columns=["row", "targets", "predictors", "method", *TABLE5_STATS],
+).set_index("row")
 
 # Table 6: performance of the portfolio strategies (NaN where the paper has "--")
 TABLE6_STRATEGIES = [

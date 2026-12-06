@@ -328,6 +328,53 @@ def task_table1():
     }
 
 
+REPLICATION_FILE_DEP = [
+    "./src/settings.py",
+    "./src/preprocessing.py",
+    "./src/predictive.py",
+    "./src/replication_targets.py",
+    "./src/portfolios.py",
+    "./src/pull_kozak.py",
+    "./src/validate_data.py",
+    "./data_manual/anomaly_map.csv",
+    DATA_DIR / "anomaly_portfolios.parquet",
+    DATA_DIR / "CRSP_monthly_clean.parquet",
+    DATA_DIR / "FF_FACTORS.parquet",
+    DATA_DIR / "kozak_ft_monthly" / "FT-17APR19-monthly" / "ret10_size.csv",
+    DATA_DIR / "kozak_ft_monthly" / "FT-17APR19-monthly" / "bmc10_size.csv",
+]
+
+
+def task_table2():
+    """Table 2: the market and PC1-PC5 on their own bm, with bootstrap and placebo"""
+    return {
+        "actions": ["python ./src/table2.py"],
+        "targets": [OUTPUT_DIR / "table2.csv", OUTPUT_DIR / "table2.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/table2.py"],
+        "clean": True,
+    }
+
+
+def task_table3():
+    """Table 3: each anomaly's IS and OOS R2 from the PC forecasts"""
+    return {
+        "actions": ["python ./src/table3.py"],
+        "targets": [OUTPUT_DIR / "table3.csv", OUTPUT_DIR / "table3.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/table3.py"],
+        "clean": True,
+    }
+
+
+def task_table5():
+    """Table 5: OOS R2 of alternative forecasting methods"""
+    return {
+        "actions": ["python ./src/table5.py"],
+        "targets": [OUTPUT_DIR / "table5.csv", OUTPUT_DIR / "table5.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/table3.py", "./src/table5.py"],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################

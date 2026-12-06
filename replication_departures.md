@@ -171,6 +171,43 @@ inside their own holding month: look-ahead. We keep the version without it.
   Kozak's code. It costs the forecasts one month of information, so it
   cannot create look-ahead.
 
+### Other analysis choices the paper leaves open (Tables 2, 3, 5)
+
+Each was settled on Kozak's deciles, where the inputs are the paper's, by
+the version that reproduces the paper's printed numbers.
+
+- **R2.** As footnote 15 writes it, `1 - var(r - r_hat) / var(r)`, both in
+  and out of sample (`predictive.r2`). An MSE-based OOS R2 gives -1.9% for
+  the market instead of the paper's 1.00% (ours: 1.00%).
+- **Newey-West.** 24 lags, Bartlett weights, no small-sample correction
+  (MKT t 1.21 against 1.24; 12 lags gives 1.13).
+- **Coefficient units.** The paper's PC coefficients are about 20 times
+  ours. Its anomaly returns and bm spreads are scaled to the first-half
+  volatility of the market's return and log bm (0.046 / 0.233 = 0.198,
+  times 100 for percent), ours to one; `table2.paper_units` converts. The
+  market's coefficient is in percent. R2 and t do not depend on units.
+- **Bootstrap pairing.** Under the extra predictor lag, the month-t return
+  moves with the bm measured at the end of month t, which is the predictor
+  *two* rows later. The VAR(1) residuals are paired at that offset
+  (`table2.INNOVATION_OFFSET`): correlation -0.85 for the market, against
+  -0.07 one row later. Pairing at one row gives a market bias of 0.06; at
+  two, 0.71 (paper 0.68).
+- **Bootstrap p-value.** Two-sided, share of simulated |t| >= |t|: MKT
+  0.36, PC3 0.07, PC5 0.51 (paper 0.35, 0.07, 0.48). One-sided gives 0.34,
+  0.04, 0.27.
+- **Table 3 returns.** R2 of the market-adjusted, rescaled anomalies (total
+  OOS 0.94%, paper 0.93%); raw returns with the market forecast added back
+  give 1.15%.
+- **Lasso.** Standardized predictors; "1 DoF" is the end of the first LARS
+  segment (one active predictor, least penalty). Lasso-OLS gives 0.87% (row
+  5, paper 0.76%) standardized and 0.62% on raw predictors.
+- **3PRF.** Raw predictors, intercepts in all three passes, the target as
+  its own proxy (Kelly and Pruitt 2013). Row 7: 0.35% (paper 0.32%);
+  standardized, 0.04%.
+- **Ridge.** Standardized predictors, penalty set so the slopes have one
+  effective degree of freedom, `sum d / (d + penalty) = 1`. Not matched
+  (section 8).
+
 ## 7. Differences we cannot yet explain
 
 - **Book-to-market spreads.** 20 anomalies match Kozak's returns but not his
@@ -183,3 +220,96 @@ inside their own holding month: look-ahead. We keep the version without it.
   12-month momentum matches almost exactly (0.999).
 - The remaining weak matches (`dur`, `shortint`, `gltnoa`, `indmom`, `cfp`,
   `sue`) are listed with what was tried in `compare_kozak.KNOWN_FAILURES`.
+
+## 8. Tables 2, 3 and 5 against the paper
+
+`doit table2 table3 table5` writes each table for the paper, Kozak's
+deciles and our build (`_output/table{2,3,5}.csv`). Kozak's deciles test
+the code; our build tests the data. Both pass the tolerances fixed in
+`replication_targets.py` for Tables 2 and 3.
+
+### Table 2
+
+**Kozak's deciles: reproduced.** Every coefficient has the paper's sign
+and is within 0.3 of it (in the paper's units); t-statistics are within
+0.2 except PC4 (4.21 against 3.74); in-sample R2 within 0.35; OOS R2 1.00,
+4.94, 0.84, 0.45 for MKT and PC1-PC3 (paper 1.00, 4.82, 0.97, 0.47).
+Biases are within 0.07 and p-values within 0.04. The gaps left:
+
+- *PC4 and PC5.* PC4's OOS R2 is 4.57 (paper 3.52) and PC5's 0.04 (0.55).
+  The smaller PCs are the least well pinned down: their eigenvalues are
+  close (6.6%, 4.8% and 4.0% of variance for PC4-PC6), so a small change in
+  the covariance matrix rotates them into each other. Our inputs differ from
+  the paper's in the market series: the return used for the market
+  adjustment (our CRSP value-weighted return minus Fama-French's rf) and the
+  market bm (from the size deciles); the paper's are not posted. They move
+  the 50 betas a little and Table 1's shares by up to 0.2 points.
+- *Simulation noise.* Across five seeds, the placebo critical values
+  (1,000 draws) move by about 0.1 at the 90th percentile and 0.1-0.4 at the
+  99th; the bootstrap (10,000 draws) moves p-values by about 0.01 and
+  biases by 0.02. The paper's own draws cannot be reproduced.
+
+**Our build: same conclusions, different digits.** The market and PC1
+are as in the paper (t 1.29 and 4.37, OOS R2 1.15 and 3.80). Among the
+smaller PCs, PC2 is more predictable in our data (t 2.76, OOS R2 3.19)
+and PC4 less (t 2.32, OOS R2 0.78). Our PCs beyond the first are different
+combinations of anomalies, because our long-short returns match Kozak's
+for 39 of 50 anomalies and our bm spreads for only 14 (sections 1-5, 7).
+PCs 2-5 depend on fine differences in the covariance matrix, and their bm
+predictors on the bm spreads, where our data departs most.
+
+### Table 3
+
+**Kozak's deciles: reproduced.** Per anomaly, our R2 correlates 1.00 with
+the paper's in and out of sample, with a mean absolute gap of 0.1 points;
+the total is 1.02 IS and 0.94 OOS (paper 1.03, 0.93), mean, median and SD
+as printed.
+
+**Our build: total reproduced, anomalies less so.** Total R2 0.99 IS and
+1.14 OOS; per anomaly the correlation with the paper is 0.84 IS and 0.87
+OOS (mean absolute gap 0.6 and 0.8 points). The largest gaps are short
+interest, industry relative reversals (L.V.), value, gross margins and
+sales/price. A gap barely depends on how well that anomaly's own data
+matches Kozak's (rank correlation with its long-short bm match about 0):
+each anomaly's forecast is its loading on the five PC forecasts, and the
+PCs and their bm pool all 50 anomalies, so a difference in any anomaly
+moves every forecast. Anomalies whose bm spread does match have somewhat
+smaller gaps (0.69 against 0.87 OOS).
+
+### Table 5
+
+On Kozak's deciles, rows 2, 6, 7, 10, 11 and 17 are within 0.1 of the
+paper's total R2; rows 4, 5, 9 and 16 within about 0.2; the ranking the
+paper draws its conclusions from holds: the main method (row 2, 0.94) is
+the best, forecasting the 50 anomalies directly (rows 1, 8-12) is worse
+than forecasting the PCs, and unrestricted OLS on 50 bm spreads fails
+(row 1). The same ranking holds on our build (row 2 1.14, the best). The
+gaps:
+
+- **Row 1 (50 anomalies, 50 bm, OLS):** -159% against -134%. Fifty-one
+  coefficients on 264 months; the result is noise from overfitting and
+  moves by 5 points when one month is dropped from the fit. That our build
+  gives -133.86% is a coincidence.
+- **Row 3 (ridge):** 0.20% against 0.01%. The paper's SD across anomalies
+  (0.09) says its ridge forecasts are nearly constant, that is, its penalty
+  left the slopes almost no degree of freedom; for example, counting the
+  unpenalized intercept as the one degree of freedom would. Ours gives the
+  slopes one degree of freedom (0.34% on raw predictors; 0.09% without
+  intercept). The paper does not define its count.
+- **Rows 4-5 (Lasso, Lasso-OLS):** 0.36% and 0.87% against 0.26% and
+  0.76%. Any penalty in the first LARS segment leaves one predictor; we
+  take the least-penalized end, the paper may take a point on a grid inside
+  it (more shrinkage, lower R2 for row 4). Row 5 does not depend on the
+  penalty, only on which predictor is chosen; standardized predictors give
+  0.87%, raw ones 0.62%, bracketing the paper.
+- **Row 12 (50 anomalies, 50 bm, 3PRF):** -0.71% against 0.16%. Not
+  matched by any variant tried (standardized or not, with or without the
+  pass-1 and pass-2 intercepts; the best, -0.08%, drops the pass-1
+  intercept). With 50 predictors and the noisy target as its own proxy,
+  pass 1 is estimated with a lot of noise; the paper's exact
+  implementation is not stated.
+- **Row 8:** -3.43% against -2.79%, the SD (9.5 against 5.1) driven by a
+  few anomalies; like row 1, an overfit regression and sensitive.
+- **Rows 13-15** are not computed: they need each anomaly's characteristic
+  spread (neither our tidy panel nor Kozak's files hold the sorting
+  variable's decile averages) and the Baker-Wurgler sentiment index.
