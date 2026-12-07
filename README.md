@@ -5,6 +5,89 @@ FINM 32800 Final Project: Factor Timing
 
 Factor timing paper replication
 
+## Update
+
+We rerun the paper's exhibits on our own anomaly portfolios through
+`UPDATE_END` (December 2025, in `src/settings.py`), with the paper's method
+and split unchanged: in sample is 1974 to 2025, and out of sample is
+estimated on 1974-1995 and evaluated on 1996-2025. Kozak's portfolios end in
+2017, so the update is on our build only. Each exhibit states whether its
+result held, against our build through 2017, so the new data is not
+confused with the gap between our build and Kozak's.
+
+- **Table 6 (timing performance): held in sample, not out of sample.** In
+  sample, factor timing still beats static factor investing: expected
+  utility 2.09 against 1.39 (through 2017: 2.64 against 1.56; paper: 2.96
+  against 1.66). Out of sample it does not: its information ratio over
+  factor investing is -0.00 over 1996-2025 (through 2017: 0.03; paper:
+  0.42), and its Sharpe ratio 0.48 against 0.66. The bm spreads still
+  explain anomaly returns after the fact, but forecasts fitted on 1974-1995
+  no longer earn more than holding the factors.
+- **Table 7 (SDF variance): held, smaller.** Factor timing still implies a
+  much more variable SDF than market timing or factor investing (2.09
+  against 1.40 and 1.39), but less than through 2017 (2.64), and its
+  variation over time falls by a third (standard deviation 0.99 against
+  1.48).
+
+## Extension
+
+*Draft for the team to edit. It records what we agreed with the instructor:
+the behavior of the "optimum" portfolio under constraints.*
+
+**The paper's claim.** Haddad, Kozak and Santosh (2020) show that the bm
+spreads of the market and of the first five principal components of 50
+anomalies predict their returns. A mean-variance portfolio that times them
+nearly doubles an investor's expected utility over a static one (Table 6).
+
+**What the paper does not do.** Its timing portfolio is unconstrained. It
+averages about nine times capital in gross exposure, shorts stocks, and lets
+its risk swing from month to month. Its sample ends in 2017, when the paper
+was published.
+
+**What we build.** The same optimal portfolio, with the same forecasts and
+covariance, solved each month under one constraint at a time:
+
+| | Constraint | Investor it stands for |
+|---|---|---|
+| C1 | gross exposure at most 2 times capital (also 1, 3, 5) | a fund under margin rules |
+| C2 | volatility fixed at 10% a year | a fund with a risk budget |
+| C3 | no stock shorted (decile legs held long, market free) | a long-only fund with an index future |
+
+Each is compared with factor investing under the same constraint, on three
+samples:
+
+1. **The paper's sample** (1974-2017), on Kozak's portfolios and on ours:
+   in sample, and out of sample (estimated 1974-1995, evaluated 1996-2017).
+2. **After publication** (2018-2025, our build): the published model held
+   fixed (factors from 1974-1995, forecasts and covariance from 1974-2017).
+   As checks: everything frozen at 1974-1995, and everything refit on
+   1974-2017.
+3. **In real time** (1996-2025): forecasts, covariance and leg loadings
+   re-estimated each January on all earlier data, and the results split at
+   2018 to separate the publication effect from the change of data source.
+   Kozak's portfolios are run in the same way through 2017.
+
+**Who would use it.** An allocator or quantitative portfolio manager
+deciding whether factor timing survives the constraints they actually
+face, and a researcher studying limits to arbitrage.
+
+**How we will know it worked.**
+
+- Mechanics (tested): every constraint holds in every month, and without
+  constraints the code reproduces Table 6.
+- The primary measure: the out-of-sample information ratio of factor timing
+  over factor investing under the same constraint. A constraint "removes"
+  timing's value if this is at or below zero, and "weakens" it if it is
+  below the unconstrained portfolio's.
+- Secondary measures: the Sharpe ratio and the realized certainty
+  equivalent.
+- Uncertainty: 95% intervals from a circular block bootstrap (12-month
+  blocks, 5,000 draws, fixed seed).
+
+These designs and criteria were fixed on 2026-12-06, after a prototype of
+samples 1 and 2 had been run. Every design above is reported, whatever it
+shows. Trading costs are out of scope.
+
 ## Quick Start
 
 The quickest way to run code in this repo is to use the following steps.
