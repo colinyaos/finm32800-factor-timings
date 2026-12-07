@@ -355,6 +355,21 @@ def task_table2():
     }
 
 
+def task_figure1():
+    """Figure 1: IS and OOS R2 of MKT and all 50 PCs on their own bm, variance shares"""
+    return {
+        "actions": ["python ./src/figure1.py"],
+        "targets": [
+            OUTPUT_DIR / "figure1.csv",
+            OUTPUT_DIR / "figure1.png",
+            OUTPUT_DIR / "figure1.pdf",
+            OUTPUT_DIR / "figure1_caption.txt",
+        ],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/table2.py", "./src/figure1.py"],
+        "clean": True,
+    }
+
+
 def task_table3():
     """Table 3: each anomaly's IS and OOS R2 from the PC forecasts"""
     return {
