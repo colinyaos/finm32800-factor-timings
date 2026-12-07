@@ -184,6 +184,33 @@ built from them (`SCS_managed_portfolios-monthly-05FEB2020`).
 
 The signals cannot give Table 5's row 13 (see section 8).
 
+### Baker-Wurgler sentiment index: today's vintage, five proxies
+
+Table 5's rows 14-15 use "the aggregate sentiment index of Baker and
+Wurgler (2006)". `pull_sentiment.py` pulls the authors' posted
+`SENTIMENT.xlsx` from their GitHub repository at a pinned commit
+(2026-04-21, the March 2026 update, through 2025-12). The copy on
+Wurgler's NYU page holds the same values.
+
+- **Vintage.** The index is re-estimated on the full sample at each
+  update, so past values change. The paper used a vintage of around 2018,
+  which is not posted. The only older vintage in the repository (2025-08)
+  correlates 0.996 with ours over 1965-2025 (`SENT`). On Kozak's deciles
+  it moves the total R2 of rows 14-15 by 0.02 or less, and their mean and
+  median by 0.03 or less.
+- **Five proxies, not six.** NYSE turnover has been dropped from the
+  maintained index ("Turnover does not mean what it once did"). The paper's
+  vintage may still have had it.
+- **Which index.** `SENT` (Baker and Wurgler's equation 2, raw proxies),
+  the one the paper's text names. `SENT_ORTH` (equation 3, proxies
+  orthogonalized to macro series) gives lower R2: 0.13% for row 14 on
+  Kozak's deciles, against 0.17% for `SENT` and the paper's 0.17%.
+- **Timing.** The index is as of the end of each month. The value at the
+  end of m-1 predicts month m's return, with none of the extra month of
+  lag the bm spreads get (section 6). That lag was inferred from Table 2
+  for bm, and the paper's rule is "x_t predicts t+1". With the extra
+  month, row 14 on Kozak's deciles gives 0.16% instead of 0.17%.
+
 ## 6. Analysis choices inferred from the data
 
 ### Predictor timing: one more month of lag
@@ -393,5 +420,10 @@ gaps:
     below -20%, consistent with raw, unwinsorized averages. Ours, after
     winsorizing, are at worst gross margins (-25%), asset growth and cash
     flow/price (-9%, -8%).
-- **Rows 14-15** are not computed: they need the Baker-Wurgler sentiment
-  index.
+- **Rows 14-15 (sentiment):** on Kozak's deciles, row 14 gives 0.17%
+  total, mean 0.06, median 0.01 and SD 1.15 (paper 0.17, 0.06, 0.01, 1.19).
+  Row 15 gives 0.18, 0.06, 0.00 and 1.02 (paper 0.19, 0.06, 0.01, 1.19).
+  This is a match despite a vintage eight years later and one proxy fewer
+  (section 5). Our build gives 0.24% and 0.37%, above the paper but in
+  line with its conclusion: sentiment forecasts the anomalies far less
+  well than their bm spreads (row 2: 1.14% on our build).

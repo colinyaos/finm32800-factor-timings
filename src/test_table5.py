@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 
 import preprocessing
+import pull_sentiment
 import table3
 import table5
 
@@ -43,12 +44,31 @@ def test_pooled_forecasts_share_one_slope():
     )
 
 
+def test_sentiment_predictor_uses_the_previous_month_end():
+    months = pd.date_range("2000-01-01", periods=4, freq="MS")
+    sentiment = pd.Series([1.0, 2.0, 3.0, 4.0], index=months)
+    out = table5.sentiment_predictor(sentiment, months)
+    assert out.isna().tolist() == [True, False, False, False]
+    assert out.iloc[1:].tolist() == [1.0, 2.0, 3.0]  # end of m - 1 on row m
+
+
+def test_unavailable_rows():
+    class Inputs:
+        char = None
+
+    rows = table5.unavailable_rows(Inputs)
+    assert rows == {table5.CHARACTERISTIC_ROW, *table5.SENTIMENT_ROWS}
+    Inputs.char = pd.DataFrame()
+    assert table5.unavailable_rows(Inputs, pd.Series(dtype=float)) == set()
+
+
 @pytest.mark.parametrize("source", preprocessing.SOURCES)
 def test_table5_data(source):
     inputs = preprocessing.build_inputs(source)
-    table = table5.table5(inputs)
-    skipped = sorted(table5.unavailable_rows(inputs))
-    assert (table5.CHARACTERISTIC_ROW in skipped) == (source == "kozak")
+    sentiment = pull_sentiment.load_sentiment()[table5.SENTIMENT_INDEX]
+    table = table5.table5(inputs, sentiment)
+    skipped = sorted(table5.unavailable_rows(inputs, sentiment))
+    assert skipped == ([table5.CHARACTERISTIC_ROW] if source == "kozak" else [])
     assert np.isfinite(table.drop(index=skipped).to_numpy()).all()
     assert table.loc[skipped].isna().all().all()
     # row 2 is the main method, Table 3's OOS column

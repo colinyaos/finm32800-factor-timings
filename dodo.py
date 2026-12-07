@@ -142,6 +142,19 @@ def task_pull():
     }
 
 
+def task_pull_sentiment():
+    """Pull the Baker-Wurgler investor sentiment index (pinned GitHub commit)"""
+    return {
+        "actions": [
+            "python ./src/settings.py",
+            "python ./src/pull_sentiment.py",
+        ],
+        "targets": [DATA_DIR / "bw_sentiment.parquet"],
+        "file_dep": ["./src/settings.py", "./src/pull_sentiment.py"],
+        "clean": [],
+    }
+
+
 def task_pull_kozak():
     """Pull Kozak's SCS repo and the Haddad-Kozak-Santosh Factor Timing monthly data"""
     ft_dir = DATA_DIR / "kozak_ft_monthly"
@@ -394,7 +407,13 @@ def task_table5():
     return {
         "actions": ["python ./src/table5.py"],
         "targets": [OUTPUT_DIR / "table5.csv", OUTPUT_DIR / "table5.tex"],
-        "file_dep": [*REPLICATION_FILE_DEP, "./src/table3.py", "./src/table5.py"],
+        "file_dep": [
+            *REPLICATION_FILE_DEP,
+            "./src/table3.py",
+            "./src/table5.py",
+            "./src/pull_sentiment.py",
+            DATA_DIR / "bw_sentiment.parquet",
+        ],
         "clean": True,
     }
 

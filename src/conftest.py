@@ -18,6 +18,7 @@ import pull_compustat
 import pull_crsp
 import pull_fama_french
 import pull_kozak
+import pull_sentiment
 import validate_data
 from settings import config
 
@@ -131,9 +132,17 @@ REQUIRED_DATA = {
             "test_table1.py::test_table1_meets_targets_data",
             "test_table2.py::test_table2_meets_targets_data",
             "test_table3.py::test_table3_meets_targets_data",
-            "test_table5.py::test_table5_data",
         )
     },
+    "test_table5.py::test_table5_data": (
+        [*REPLICATION_INPUTS, DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
+        "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french"
+        " pull_sentiment",
+    ),
+    "test_pull_sentiment.py::test_sentiment_data": (
+        [DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
+        "doit pull_sentiment",
+    ),
 }
 
 
