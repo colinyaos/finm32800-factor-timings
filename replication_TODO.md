@@ -57,7 +57,8 @@ Fixed conventions:
   `src/predictive.py` (shared statistics and forecasters), `src/table2.py` (`doit table2`). Kozak's deciles: MKT t 1.21, OOS R2 1.00; PC1 t 4.34, OOS R2 4.94 (paper 1.24, 1.00, 4.31, 4.82). Our build: PC1 t 4.37. All tolerances pass.
 - [x] 18. Table 2 inference: bootstrap (restricted VAR(1), 10,000 simulations, bias and p-values) and placebo predictors (1,000 runs, 90/95/99 percentiles).
   In `src/table2.py`. Residuals paired at the predictor lag's offset; two-sided p-values (`replication_departures.md` section 6). Kozak's deciles: MKT bias 0.71, p 0.36 (paper 0.68, 0.35).
-- [ ] 19. Figure 1: in- and out-of-sample R2 for all 50 PCs, each with own bm, plus variance share.
+- [x] 19. Figure 1: in- and out-of-sample R2 for all 50 PCs, each with own bm, plus variance share.
+  `src/figure1.py` (`doit figure1`): Table 2's regressions for MKT and all 50 PCs. Mean OOS R2 of PC1-PC5 against PC6-PC50: 2.17% vs -0.26% on Kozak's deciles, 1.84% vs -0.03% on our build; `figure1_checks` passes for both.
 - [x] 20. Table 3: implied forecasts of the 50 anomalies from the 5 PC forecasts; IS and OOS R2 per anomaly, plus mean, median, SD, total (target 1.03% IS, 0.93% OOS).
   `src/table3.py` (`doit table3`). Kozak's deciles: 1.02% IS, 0.94% OOS, per-anomaly correlation with the paper 1.00. Our build: 0.99%, 1.14%, correlation 0.84 / 0.87.
 - [x] 21. Table 5: OOS R2 of alternative forecasting methods. Must: rows 1, 2, 10, 11. Should: ridge / Lasso / Lasso-OLS rows. Could: 3PRF, characteristic spread, sentiment, factor momentum.

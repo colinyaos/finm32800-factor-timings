@@ -52,3 +52,34 @@ docs = """
 
 
 [charts]
+
+
+[charts.figure1]
+name = "Figure 1: Predictability of Each PC with Its Own bm"
+description = "In- and out-of-sample R2 of the market and the 50 anomaly PCs on their own bm, and each PC's share of variance, for Kozak's deciles and our build."
+dataframe = "figure1"
+tags = ["Equities", "Anomalies", "Predictability"]
+frequency = "Monthly"
+observation_period = "1974-01 to 2017-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Percent"
+path = "./_output/figure1.png"
+docs = """
+Figure 1 of Haddad, Kozak and Santosh (2020), from `src/figure1.py` (`doit figure1`). Bars: IS and OOS monthly R2 (%), OOS on 1996-2017 from 1974-1995 coefficients; dotted line: each PC's share of the first-half variance (%). The takeaway is in `_output/figure1_caption.txt`.
+"""
+
+
+[dataframes.figure1]
+name = "Figure 1 Data"
+description = "The numbers plotted in Figure 1: IS and OOS R2 and variance share (%) of the market and each anomaly PC, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Predictability"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/figure1.py"
+path = "./_output/figure1.csv"
+docs = """
+One row per source (`kozak`, `ours`) and series (`MKT`, `PC1` ... `PC50`): `r2` and `oos_r2` (%) of the return on its own bm, and `variance_share` (%, empty for the market).
+"""

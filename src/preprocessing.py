@@ -357,13 +357,19 @@ def load_market_return(data_dir=DATA_DIR):
     return (market - rf).dropna().rename(MARKET)
 
 
-def build_inputs(source, data_dir=DATA_DIR):
-    """The replication inputs for ``source`` (``"ours"`` or ``"kozak"``)."""
+def build_inputs(source, data_dir=DATA_DIR, split=SPLIT_DATE, end=REPLICATION_END):
+    """The replication inputs for ``source`` (``"ours"`` or ``"kozak"``).
+
+    ``split`` and ``end`` default to the paper's. The update and the
+    post-publication extension move ``end`` to ``UPDATE_END`` (our build
+    only: Kozak's deciles stop in 2017), and one of the extension's checks
+    moves ``split``.
+    """
     if source not in SOURCES:
         raise ValueError(f"source must be one of {SOURCES}, not {source!r}")
     anomalies = anomaly_names()
     load = load_kozak if source == "kozak" else load_ours
     ret, bm, mkt_bm, char = load(anomalies, data_dir)
     return preprocess(
-        ret, bm, load_market_return(data_dir), mkt_bm, source=source, char=char
+        ret, bm, load_market_return(data_dir), mkt_bm, source=source, char=char, split=split, end=end
     )

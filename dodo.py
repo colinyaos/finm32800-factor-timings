@@ -392,6 +392,21 @@ def task_table2():
     }
 
 
+def task_figure1():
+    """Figure 1: IS and OOS R2 of MKT and all 50 PCs on their own bm, variance shares"""
+    return {
+        "actions": ["python ./src/figure1.py"],
+        "targets": [
+            OUTPUT_DIR / "figure1.csv",
+            OUTPUT_DIR / "figure1.png",
+            OUTPUT_DIR / "figure1.pdf",
+            OUTPUT_DIR / "figure1_caption.txt",
+        ],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/table2.py", "./src/figure1.py"],
+        "clean": True,
+    }
+
+
 def task_table3():
     """Table 3: each anomaly's IS and OOS R2 from the PC forecasts"""
     return {
@@ -413,6 +428,95 @@ def task_table5():
             "./src/table5.py",
             "./src/pull_sentiment.py",
             DATA_DIR / "bw_sentiment.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_table6():
+    """Table 6: performance of the factor timing strategies, Kozak's deciles and ours"""
+    return {
+        "actions": ["python ./src/table6.py"],
+        "targets": [OUTPUT_DIR / "table6.csv", OUTPUT_DIR / "table6.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/timing.py", "./src/table6.py"],
+        "clean": True,
+    }
+
+
+def task_table7():
+    """Table 7: variance of the SDF, Kozak's deciles and ours"""
+    return {
+        "actions": ["python ./src/table7.py"],
+        "targets": [OUTPUT_DIR / "table7.csv", OUTPUT_DIR / "table7.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/timing.py", "./src/table7.py"],
+        "clean": True,
+    }
+
+
+def task_constrained_timing():
+    """Extension: factor timing under leverage, risk and short-sale limits"""
+    return {
+        "actions": ["python ./src/constrained_timing.py"],
+        "targets": [
+            OUTPUT_DIR / "constrained_timing.csv",
+            OUTPUT_DIR / "constrained_timing_leverage_caps.csv",
+            OUTPUT_DIR / "constrained_timing_monthly.parquet",
+            OUTPUT_DIR / "constrained_timing_allocations.parquet",
+        ],
+        "file_dep": [
+            *REPLICATION_FILE_DEP,
+            "./src/timing.py",
+            "./src/build_anomaly_portfolios.py",
+            "./src/pull_fama_french.py",
+            "./src/constrained_timing.py",
+        ],
+        "clean": True,
+    }
+
+
+def task_timing_bootstrap():
+    """Extension: block-bootstrap intervals for the constrained timing results"""
+    return {
+        "actions": ["python ./src/timing_bootstrap.py"],
+        "targets": [OUTPUT_DIR / "timing_bootstrap.csv"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/timing.py",
+            "./src/constrained_timing.py",
+            "./src/timing_bootstrap.py",
+            OUTPUT_DIR / "constrained_timing_monthly.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_constrained_timing_report():
+    """Extension: tables, figures and captions of factor timing under constraints"""
+    names = [
+        "extension_ir",
+        "extension_real_time",
+        "extension_predictors",
+        "extension_allocations",
+    ]
+    return {
+        "actions": ["python ./src/constrained_timing_report.py"],
+        "targets": [OUTPUT_DIR / "extension_captions.json"]
+        + [OUTPUT_DIR / f"{n}.{ext}" for n in names for ext in ("png", "pdf")]
+        + [OUTPUT_DIR / f"{n}.{ext}" for n in names[:2] for ext in ("tex", "csv")],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/preprocessing.py",
+            "./src/timing.py",
+            "./src/constrained_timing.py",
+            "./src/timing_bootstrap.py",
+            "./src/constrained_timing_report.py",
+            OUTPUT_DIR / "constrained_timing.csv",
+            OUTPUT_DIR / "constrained_timing_monthly.parquet",
+            OUTPUT_DIR / "constrained_timing_allocations.parquet",
+            OUTPUT_DIR / "timing_bootstrap.csv",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+            DATA_DIR / "FF_FACTORS.parquet",
         ],
         "clean": True,
     }
