@@ -156,6 +156,8 @@ def task_pull_kozak():
             ft_dir / "readme.txt",
             ft_dir / "FT-17APR19-monthly" / "ret10_size.csv",
             ft_dir / "FT-17APR19-monthly" / "bmc10_size.csv",
+            DATA_DIR / "kozak_signals.parquet",
+            DATA_DIR / "kozak_managed" / "managed_portfolios_anom_55.csv",
         ],
         "file_dep": ["./src/settings.py", "./src/pull_kozak.py"],
         "clean": [],
@@ -261,6 +263,28 @@ def task_compare_kozak():
             "./src/compare_kozak.py",
             DATA_DIR / "anomaly_portfolios.parquet",
             ft_dir / "ret10_size.csv",
+        ],
+        "clean": True,
+    }
+
+
+def task_compare_kozak_signals():
+    """Compare our stock-level characteristics with Kozak's signals (diagnostic)"""
+    return {
+        "actions": ["python ./src/compare_kozak_signals.py"],
+        "targets": [
+            OUTPUT_DIR / "kozak_signal_comparison.csv",
+            OUTPUT_DIR / "kozak_signal_comparison.tex",
+        ],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/pull_kozak.py",
+            "./src/characteristics.py",
+            "./src/build_anomaly_portfolios.py",
+            "./src/compare_kozak_signals.py",
+            DATA_DIR / "kozak_signals.parquet",
+            DATA_DIR / "kozak_managed" / "managed_portfolios_anom_55.csv",
+            DATA_DIR / "anomaly_portfolios.parquet",
         ],
         "clean": True,
     }

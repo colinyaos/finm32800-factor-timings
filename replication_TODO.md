@@ -61,7 +61,8 @@ Fixed conventions:
 - [x] 20. Table 3: implied forecasts of the 50 anomalies from the 5 PC forecasts; IS and OOS R2 per anomaly, plus mean, median, SD, total (target 1.03% IS, 0.93% OOS).
   `src/table3.py` (`doit table3`). Kozak's deciles: 1.02% IS, 0.94% OOS, per-anomaly correlation with the paper 1.00. Our build: 0.99%, 1.14%, correlation 0.84 / 0.87.
 - [x] 21. Table 5: OOS R2 of alternative forecasting methods. Must: rows 1, 2, 10, 11. Should: ridge / Lasso / Lasso-OLS rows. Could: 3PRF, characteristic spread, sentiment, factor momentum.
-  `src/table5.py` (`doit table5`): rows 1-12, 16, 17. Rows 13-15 need characteristic spreads and the Baker-Wurgler index (not in the pipeline). Unmatched rows (1, 3, 12) explained in `replication_departures.md` section 8.
+  `src/table5.py` (`doit table5`): rows 1-13, 16, 17; row 13 on our build only (the tidy panel now has each decile's average characteristic, `char`). Rows 14-15 need the Baker-Wurgler index (not in the pipeline). Unmatched rows (1, 3, 12) explained in `replication_departures.md` section 8.
+  Kozak's stock-level signals (`doit pull_kozak`, `doit compare_kozak_signals`) are ranks, not values, so they cannot fill row 13 for him; they validate our characteristics instead (median rank correlation 0.998, `replication_departures.md` section 5).
 - [ ] 22. Table 6: portfolio strategies (factor investing, market timing, factor timing, anomaly timing, pure anomaly timing): IS/OOS Sharpe, information ratio, expected utility.
 - [ ] 23. Macro data pulls for Figure 2 and Table 8: D/P, CAPE E/P, term spread, BAA-AAA spread, GDP growth, inflation, cay, sentiment, common idiosyncratic volatility, NBER recessions. Pull scripts where possible, otherwise `data_manual/` with source notes.
 - [ ] 24. Table 7 + Figure 2: conditional SDF variance (factor investing, market timing, factor timing), averages and SD; time series plot with recessions shaded.

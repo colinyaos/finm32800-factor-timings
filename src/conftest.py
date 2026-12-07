@@ -24,6 +24,10 @@ from settings import config
 DATA_DIR = Path(config("DATA_DIR"))
 OUTPUT_DIR = Path(config("OUTPUT_DIR"))
 FT_SIZE = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR / "ret10_size.csv"
+KOZAK_SIGNALS = [
+    DATA_DIR / pull_kozak.SIGNALS_PARQUET,
+    DATA_DIR / pull_kozak.MANAGED_DIRNAME / pull_kozak.MANAGED_CSV,
+]
 
 # What preprocessing.build_inputs reads, for both sources
 REPLICATION_INPUTS = [
@@ -39,6 +43,10 @@ REPLICATION_INPUTS = [
 REQUIRED_DATA = {
     "test_pull_kozak.py": ([FT_SIZE], "doit pull_kozak"),
     "test_anomaly_map.py::test_kozak_names_exist": ([FT_SIZE], "doit pull_kozak"),
+    "test_compare_kozak_signals.py::test_signals_rebuild_kozak_managed_returns_data": (
+        KOZAK_SIGNALS,
+        "doit pull_kozak",
+    ),
     "test_pull_compustat.py::test_annual_data": (
         [DATA_DIR / pull_compustat.ANNUAL_PARQUET],
         "doit pull:compustat",

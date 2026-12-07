@@ -226,3 +226,33 @@ def test_market_log_bm_is_the_me_weighted_bm():
 def test_unknown_source_raises():
     with pytest.raises(ValueError, match="source"):
         preprocessing.build_inputs("french")
+
+
+def test_characteristic_spreads_log_size_only():
+    rows = []
+    for date, (s1, s10, v1, v10) in {
+        "1990-01-01": (100.0, 10.0, -0.5, 0.25),
+        "1990-02-01": (200.0, 50.0, -0.25, 0.75),
+    }.items():
+        rows += [
+            (date, "size", 1, s1),
+            (date, "size", 10, s10),
+            (date, "accruals", 1, v1),
+            (date, "accruals", 10, v10),
+            (date, "accruals", 5, 99.0),  # middle deciles are ignored
+        ]
+    tidy = pd.DataFrame(rows, columns=["date", "anomaly", "decile", "char"])
+    spread = preprocessing.characteristic_spreads(tidy, ["size", "accruals"])
+    assert list(spread.columns) == ["size", "accruals"]
+    assert spread["size"].tolist() == pytest.approx([np.log(0.1), np.log(0.25)])
+    assert spread["accruals"].tolist() == pytest.approx([0.75, 1.0])
+
+
+def test_char_spreads_are_lagged_like_bm():
+    ret, bm, mkt_ret, mkt_bm = synthetic_inputs()
+    char = bm * 2.0
+    inputs = preprocessing.preprocess(
+        ret, bm, mkt_ret, mkt_bm, source="synthetic", char=char
+    )
+    pd.testing.assert_frame_equal(inputs.char, 2.0 * inputs.bm)
+    assert run_preprocess().char is None

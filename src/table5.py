@@ -10,17 +10,24 @@ A row is a choice of:
 - **predictors**: each target's own bm ("Own BM"); the five PCs' bm for
   every target ("BM of PCs"); the five largest PCs of the 50 anomaly bm
   spreads, from their first-half covariance ("PCs of BM"); all 50 anomaly
-  bm spreads ("BM of Anom"); or factor momentum, an indicator that the
-  target's average return over the previous 12 months is positive (Ehsani
-  and Linnainmaa 2019; the first 12 months have none and are not fitted);
+  bm spreads ("BM of Anom"); each anomaly's own characteristic spread
+  ("Own Characteristic", ``preprocessing.characteristic_spreads``: the
+  ME-weighted average characteristic, winsorized monthly at 1%/99%, of
+  decile 10 minus decile 1, logs for size, raw otherwise; for the three
+  binary anomalies, debtiss, repurch and fscore, the spread is always
+  1 - 0, so their forecast is their fitted mean and their R2 zero); or
+  factor momentum, an indicator that the target's average return over the
+  previous 12 months is positive (Ehsani and Linnainmaa 2019; the first
+  12 months have none and are not fitted);
 - **method**: OLS, ridge, Lasso, OLS post-Lasso, the three-pass regression
   filter (``predictive.FORECASTERS``), or a pooled regression with one
   slope and an intercept per anomaly ("Pooled", row 11).
 
-Rows 13-15 need data the pipeline does not have: each anomaly's
-characteristic spread (decile 1 against 10 of the sorting variable; our
-tidy panel and Kozak's files hold returns, bm, ME and counts only) and
-the Baker and Wurgler (2006) sentiment index. They are left empty.
+Rows left empty: row 13 for Kozak's deciles, and rows 14-15 for both
+sources, which need the Baker and Wurgler (2006) sentiment index. Kozak's
+decile files hold no characteristics, and his stock-level signals are
+cross-sectional ranks, whose decile spread is about 3.6 / N every month
+whatever the characteristic (``compare_kozak_signals.py``).
 
 Outputs, in ``OUTPUT_DIR``: ``table5.csv`` (paper, Kozak's deciles and our
 build, per row) and ``table5.tex``.
@@ -39,8 +46,9 @@ OUTPUT_DIR = config("OUTPUT_DIR")
 
 TABLE5_NAME = "table5"
 MOMENTUM_MONTHS = 12
+CHARACTERISTIC_ROW = 13
 NOT_AVAILABLE = {
-    13: "needs anomaly characteristic spreads",
+    CHARACTERISTIC_ROW: "Kozak: his files hold ranks, not characteristics",
     14: "needs the Baker-Wurgler sentiment index",
     15: "needs the Baker-Wurgler sentiment index",
 }
@@ -50,7 +58,9 @@ CAPTION = (
     "Monthly OOS R2 (%) of various forecasting methods, as in Table 5 of Haddad, "
     "Kozak and Santosh (2020): the total R2 of the 50 anomaly returns and the "
     "mean, median and SD of their individual R2, fitted on 1974-1995 and "
-    "evaluated on 1996-2017. Rows 13-15 need data the pipeline does not have."
+    "evaluated on 1996-2017. Row 13 needs characteristic values; Kozak's "
+    "files hold only their ranks. Rows 14-15 need the Baker-Wurgler sentiment "
+    "index."
 )
 
 
@@ -97,6 +107,7 @@ def method_forecasts(inputs, targets, predictors, method, fit_rows):
         "BM of PCs": lambda c: inputs.pc_bm[pcs],
         "PCs of BM": lambda c: bm_pcs(inputs, k),
         "BM of Anom": lambda c: inputs.bm_adj,
+        "Own Characteristic": lambda c: inputs.char[c],
         "Factor Momentum": lambda c: factor_momentum(returns)[c],
     }
     if method == "Pooled":
@@ -113,13 +124,22 @@ def method_forecasts(inputs, targets, predictors, method, fit_rows):
     return out
 
 
+def unavailable_rows(inputs):
+    """The rows ``inputs`` cannot fill: row 13 needs characteristic spreads."""
+    rows = set(NOT_AVAILABLE)
+    if inputs.char is not None:
+        rows.discard(CHARACTERISTIC_ROW)
+    return rows
+
+
 def table5(inputs):
     """Table 5 for one source: one row per paper row, the four statistics."""
     fh = inputs.first_half.to_numpy()
     y = inputs.ret_adj[~fh]
+    skip = unavailable_rows(inputs)
     rows = {}
     for row, spec in replication_targets.PAPER_TABLE5.iterrows():
-        if row in NOT_AVAILABLE:
+        if row in skip:
             rows[row] = dict.fromkeys(replication_targets.TABLE5_STATS, np.nan)
             continue
         y_hat = method_forecasts(

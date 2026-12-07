@@ -137,6 +137,53 @@ inside their own holding month: look-ahead. We keep the version without it.
   paper used; restated and backfilled data cause differences that cannot be
   removed.
 
+### Kozak's characteristic signals: our characteristics match his
+
+Kozak posts stock-level signals (`KT_characteristic signals-05FEB2020`, for
+Kozak 2020, "Kernel Trick for the Cross-Section") and the managed returns
+built from them (`SCS_managed_portfolios-monthly-05FEB2020`).
+`compare_kozak_signals.py` checks our characteristics against them;
+`_output/kozak_signal_comparison.csv` has one row per anomaly, over
+1974-2017.
+
+- **What a signal is.** It is the stock's cross-sectional rank of the
+  characteristic, centered and divided by the sum of the absolute centered
+  ranks, not the characteristic itself. Each month's signals sum to 0, their
+  absolute values to 1, and the largest is exactly `2(N-1)/N^2`.
+- **His universe.** About 1,100 of the larger stocks a month, financials
+  included.
+- **Timing.** The signal of month m is the one known before m began, as our
+  `char` is: `sum(signal * re)` in month m reproduces his managed return of
+  month m (correlation 1.000), and our `strev` matches his at 0.998 rank
+  correlation.
+- **Definitions match.** Across the 50 anomalies, the mean monthly rank
+  correlation of our raw characteristic with his signal has a median of
+  0.998 in absolute value. It is above 0.99 for 35 and above 0.9 for 44.
+  The six below 0.9 are:
+  - fscore, 0.61: a 0-9 score with many ties;
+  - dur, 0.69;
+  - gltnoa, 0.74;
+  - shortint, 0.83: one month apart, see section 1;
+  - indmom and indmomrev, 0.84 and 0.85.
+
+  His signal always rises with the characteristic as we define it, except
+  for `nissm` (-1.000). Our `nissm` is the negative of his. Its long leg was
+  set from his deciles, so the portfolios are unaffected.
+- **Coverage.** We have a characteristic for a median of 99.4% of his
+  stock-months. For the annual accounting anomalies it is about 82%. The
+  gap is the financial firms, 17% of his stock-months: 99% of the
+  stock-months we lack for value, prof, growth and noa are financials. We
+  exclude financials from 17 anomalies because his Factor Timing *deciles*
+  match better without them (section 2). His signal panel, built for
+  another paper, keeps them.
+- **Managed returns.** Built our way, rank-weighting all the stocks we sort,
+  the returns correlate with his at a median of only 0.67 (size 0.27).
+  Ranking our characteristic among his stocks, with his returns, raises the
+  median to 0.994. The gap is the universe: rank weights give microcaps as
+  much weight as large stocks, and he keeps only the larger stocks.
+
+The signals cannot give Table 5's row 13 (see section 8).
+
 ## 6. Analysis choices inferred from the data
 
 ### Predictor timing: one more month of lag
@@ -310,6 +357,41 @@ gaps:
   implementation is not stated.
 - **Row 8:** -3.43% against -2.79%, the SD (9.5 against 5.1) driven by a
   few anomalies; like row 1, an overfit regression and sensitive.
-- **Rows 13-15** are not computed: they need each anomaly's characteristic
-  spread (neither our tidy panel nor Kozak's files hold the sorting
-  variable's decile averages) and the Baker-Wurgler sentiment index.
+- **Row 13 (own characteristic spread), our build only:** -0.45% total,
+  mean -0.71, median -0.12, SD 4.62 (paper -2.94, -3.21, 0.03, 20.67).
+  Kozak's column is empty. His decile files hold no characteristics, and
+  his stock-level signals (section 5) are cross-sectional ranks. A rank's
+  decile 10 minus decile 1 spread is about `3.6/N` every month, whatever the
+  characteristic. For 45 of the 48 non-binary anomalies, his signals'
+  spread correlates 0.97 or more with 1/N (above 0.999 for 43). The
+  exceptions are nissa, nissm (0.54, 0.53) and fscore (0.94), whose many
+  tied values make the deciles uneven. Used as row 13's
+  predictor on his deciles, it gives a total R2 of -0.03% and an SD of 1.7,
+  nothing like the paper's -2.94% and 20.67. The paper's spread must use the
+  characteristic's values, which only our build has. The
+  paper's conclusion holds: the characteristic spread forecasts worse than
+  the bm spread (row 10: 0.68% on our build), and only 20 of 50 anomalies
+  have a positive OOS R2. How it is built:
+  - The tidy panel's new `char` column is each decile's `lag_me`-weighted
+    average of the *unsigned* characteristic, at the holding month (for
+    annually rebalanced anomalies, each month's current value; the paper's
+    example is "at time t").
+  - The spread is decile 10 minus decile 1, in logs of the two averages for
+    size (the paper's example, `log ME_1 - log ME_10`, up to sign) and raw
+    for the rest, which is how we read "without judicious transformation".
+    It is lagged as the bm spreads are.
+  - The binary anomalies (debtiss, repurch, fscore) have a spread of 1 - 0
+    every month; their forecast is their fitted mean and their R2 zero.
+  - **Winsorized, a departure:** each month the characteristic is clipped
+    at its 1st and 99th percentiles across the sorted stocks before it is
+    averaged (`portfolios.winsorize_by_month`; sorting and portfolios are
+    unaffected). Without it the total R2 is -4.5e18: cash-flow duration
+    compounds a book-equity growth rate over 15 years and reaches 1e18 for
+    a few stocks with tiny prior book equity, so `dur`'s decile average is
+    meaningless. Leaving `dur` out instead gives -1.61% (SD 6.7).
+  - The paper's SD (20.67) implies one or two anomalies with OOS R2 far
+    below -20%, consistent with raw, unwinsorized averages. Ours, after
+    winsorizing, are at worst gross margins (-25%), asset growth and cash
+    flow/price (-9%, -8%).
+- **Rows 14-15** are not computed: they need the Baker-Wurgler sentiment
+  index.
