@@ -370,6 +370,7 @@ def build_inputs(source, data_dir=DATA_DIR, split=SPLIT_DATE, end=REPLICATION_EN
     anomalies = anomaly_names()
     load = load_kozak if source == "kozak" else load_ours
     ret, bm, mkt_bm, char = load(anomalies, data_dir)
+    market = load_market_return(data_dir)
     return preprocess(
-        ret, bm, load_market_return(data_dir), mkt_bm, source=source, char=char, split=split, end=end
+        ret, bm, market, mkt_bm, source=source, split=split, end=end, char=char
     )
