@@ -395,6 +395,27 @@ def task_table7():
     }
 
 
+def task_constrained_timing():
+    """Extension: factor timing under leverage, risk and short-sale limits"""
+    return {
+        "actions": ["python ./src/constrained_timing.py"],
+        "targets": [
+            OUTPUT_DIR / "constrained_timing.csv",
+            OUTPUT_DIR / "constrained_timing_leverage_caps.csv",
+            OUTPUT_DIR / "constrained_timing_monthly.parquet",
+            OUTPUT_DIR / "constrained_timing_allocations.parquet",
+        ],
+        "file_dep": [
+            *REPLICATION_FILE_DEP,
+            "./src/timing.py",
+            "./src/build_anomaly_portfolios.py",
+            "./src/pull_fama_french.py",
+            "./src/constrained_timing.py",
+        ],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################

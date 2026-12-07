@@ -126,6 +126,7 @@ REQUIRED_DATA = {
             "test_table5.py::test_table5_data",
             "test_table6.py::test_table6_meets_targets_data",
             "test_table7.py::test_table7_meets_targets_data",
+            "test_constrained_timing.py::test_unconstrained_runs_reproduce_table6_data",
         )
     },
 }
