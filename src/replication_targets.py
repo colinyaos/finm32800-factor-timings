@@ -32,6 +32,8 @@ Two levels, because the replication tests two different things:
 Headline targets of the later tables, one qualitative claim each, for
 their owners to test (the paper's numbers are recorded beside them):
 
+- Figure 1: predictability is concentrated in the largest PCs (the
+  average IS and OOS R2 of PC1-PC5 above those of PC6-PC50).
 - Table 3: the anomalies are predictable out of sample in total (total
   OOS R2 above zero; the paper has 0.93%).
 - Table 6: factor timing beats factor investing out of sample (OOS Sharpe
@@ -199,6 +201,7 @@ TABLE2_TOLERANCES = {
 }
 
 TABLE3_MIN_TOTAL_OOS_R2 = 0.0  # total OOS R2 (%) above this
+FIGURE1_TOP_PCS = 5  # the "large" PCs of Figure 1: the five the paper times
 
 
 ########################################################################################
@@ -286,6 +289,41 @@ def table2_checks(table2, level):
         r2 = table2.loc["oos_r2", col]
         rows.append(
             check(f"Table 2 {col} OOS R2 (%)", r2, f"> {minimum}", r2 > minimum)
+        )
+    return pd.DataFrame(rows)
+
+
+def figure1_checks(r2, level):
+    """Figure 1: predictability is concentrated in the largest PCs.
+
+    The paper (Section 2.3.3) reads Figure 1 as "only large PCs are strongly
+    predictable in- and out-of-sample by their own bm ratios", and builds its
+    method on it: it times only the first five PCs. The figure gives no
+    numbers, so the target is that ordering, not digits: the average R2 of
+    PC1-PC5 is above the average of PC6-PC50, both in sample and out of
+    sample. Averages, not every PC, because the paper's own figure has small
+    PCs with sizable in-sample R2 (PC29 about 2.6%, above PC2, PC3 and PC5)
+    and large PCs with little (PC2, PC3, PC5 below 1%). The claim is
+    qualitative, so both levels hold the same bar: Kozak's deciles test that
+    our code reproduces it, our build that the data does too.
+
+    ``r2`` has one row per PC (``PC1`` ... ``PC50``, other rows such as
+    ``MKT`` are ignored) and columns ``r2`` and ``oos_r2``, in %.
+    """
+    require_level(level)
+    pcs = [i for i in r2.index if i.startswith("PC")]
+    top, rest = pcs[:FIGURE1_TOP_PCS], pcs[FIGURE1_TOP_PCS:]
+    k = FIGURE1_TOP_PCS
+    rows = []
+    for col, label in [("r2", "IS"), ("oos_r2", "OOS")]:
+        top_mean, rest_mean = r2.loc[top, col].mean(), r2.loc[rest, col].mean()
+        rows.append(
+            check(
+                f"Figure 1 mean {label} R2 of PC1-PC{k} (%)",
+                top_mean,
+                f"> mean of PC{k + 1}-PC{len(pcs)} ({rest_mean:.2f})",
+                top_mean > rest_mean,
+            )
         )
     return pd.DataFrame(rows)
 

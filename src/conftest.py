@@ -121,6 +121,7 @@ REQUIRED_DATA = {
         )
         for test in (
             "test_table1.py::test_table1_meets_targets_data",
+            "test_figure1.py::test_figure1_meets_targets_data",
             "test_table2.py::test_table2_meets_targets_data",
             "test_table3.py::test_table3_meets_targets_data",
             "test_table5.py::test_table5_data",

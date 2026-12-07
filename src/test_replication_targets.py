@@ -61,6 +61,19 @@ def test_table2_ours_level():
     assert not rt.table2_checks(t2, "ours")["passes"].all()
 
 
+@pytest.mark.parametrize("level", rt.LEVELS)
+def test_figure1_wants_the_largest_pcs_most_predictable(level):
+    pcs = [f"PC{i}" for i in range(1, 51)]
+    r2 = pd.DataFrame({"r2": 0.3, "oos_r2": -0.2}, index=["MKT", *pcs])
+    r2.loc[["PC1", "PC4"], ["r2", "oos_r2"]] = 4.0
+    r2.loc["MKT"] = 99.0  # the market is not a PC
+    assert rt.figure1_checks(r2, level)["passes"].all()
+
+    r2.loc["PC30", "oos_r2"] = 100.0  # one small PC lifts the rest's average
+    checks = rt.figure1_checks(r2, level)
+    assert checks["passes"].tolist() == [True, False]
+
+
 def test_headline_targets_of_later_tables():
     assert rt.table3_checks(rt.PAPER_TABLE3_TOTAL_R2["oos"])["passes"].all()
     assert not rt.table3_checks(-0.1)["passes"].all()
