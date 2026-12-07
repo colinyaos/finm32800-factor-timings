@@ -25,6 +25,14 @@ DATA_DIR = Path(config("DATA_DIR"))
 OUTPUT_DIR = Path(config("OUTPUT_DIR"))
 FT_SIZE = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR / "ret10_size.csv"
 
+# What preprocessing.build_inputs reads, for both sources
+REPLICATION_INPUTS = [
+    DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET,
+    FT_SIZE,
+    DATA_DIR / clean_crsp.CLEAN_PARQUET,
+    DATA_DIR / pull_fama_french.FF_PARQUETS["monthly"],
+]
+
 # The files each data-backed test needs and the command that produces them.
 # A key is a test module ("file.py", every test in it) or one test
 # ("file.py::test_name").
@@ -106,15 +114,18 @@ REQUIRED_DATA = {
         "doit validate_data",
     ),
     # Both sources need the market: our cleaned CRSP and FF's risk-free rate
-    "test_table1.py::test_table1_meets_targets_data": (
-        [
-            DATA_DIR / build_anomaly_portfolios.PORTFOLIOS_PARQUET,
-            FT_SIZE,
-            DATA_DIR / clean_crsp.CLEAN_PARQUET,
-            DATA_DIR / pull_fama_french.FF_PARQUETS["monthly"],
-        ],
-        "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french",
-    ),
+    **{
+        test: (
+            REPLICATION_INPUTS,
+            "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french",
+        )
+        for test in (
+            "test_table1.py::test_table1_meets_targets_data",
+            "test_table2.py::test_table2_meets_targets_data",
+            "test_table3.py::test_table3_meets_targets_data",
+            "test_table5.py::test_table5_data",
+        )
+    },
 }
 
 
