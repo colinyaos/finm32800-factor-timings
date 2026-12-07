@@ -375,6 +375,26 @@ def task_table5():
     }
 
 
+def task_table6():
+    """Table 6: performance of the factor timing strategies, Kozak's deciles and ours"""
+    return {
+        "actions": ["python ./src/table6.py"],
+        "targets": [OUTPUT_DIR / "table6.csv", OUTPUT_DIR / "table6.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/timing.py", "./src/table6.py"],
+        "clean": True,
+    }
+
+
+def task_table7():
+    """Table 7: variance of the SDF, Kozak's deciles and ours"""
+    return {
+        "actions": ["python ./src/table7.py"],
+        "targets": [OUTPUT_DIR / "table7.csv", OUTPUT_DIR / "table7.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, "./src/timing.py", "./src/table7.py"],
+        "clean": True,
+    }
+
+
 ###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################

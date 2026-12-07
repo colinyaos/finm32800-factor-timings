@@ -179,6 +179,14 @@ REPLICATION_END = datetime.strptime("2017-12-31", "%Y-%m-%d")
 # SPLIT_DATE through REPLICATION_END is the out-of-sample half.
 SPLIT_DATE = datetime.strptime("1996-01-01", "%Y-%m-%d")
 
+# The update and the post-publication extension.
+# Last month of the update: the last month every input of our build covers
+# (CRSP's annual release). Moving it forward is a commit, like END_DATE.
+UPDATE_END = datetime.strptime("2025-12-31", "%Y-%m-%d")
+# First month after the paper's sample: the start of the post-publication
+# period.
+PUBLICATION_DATE = datetime.strptime("2018-01-01", "%Y-%m-%d")
+
 # Names config() refuses: they are the constants above, not variables.
 COMMITTED = (
     "START_DATE",
@@ -186,6 +194,8 @@ COMMITTED = (
     "REPLICATION_START",
     "REPLICATION_END",
     "SPLIT_DATE",
+    "UPDATE_END",
+    "PUBLICATION_DATE",
 )
 
 
