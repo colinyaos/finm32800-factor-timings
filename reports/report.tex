@@ -6,6 +6,9 @@
 \documentclass[12pt]{article}
 \usepackage{my_article_header}
 \usepackage{my_common_header}
+\usepackage{longtable}
+\input{\PathToOutput/report/captions.tex}
+\input{\PathToOutput/report/results_captions.tex}
 
 \begin{document}
 \title{Factor Timing: A Replication}
@@ -13,13 +16,337 @@
 \maketitle
 
 \section{Introduction}
-We replicate \citet{haddad2020factor}.
+We replicate \citet{haddad2020factor}, reproducing the calculations using both the author's own data (published on their website) and fresh pulls from CRSP and other data sources. Overall, we found success in replicating the authors' work, with some limitations as the authors did not fully disclose their methodology when comparing their preferred approach to other alternatives. Some of the constraints which we introduced to extend the paper also turned out to be computationally expensive and required some approximation and optimization to be practical. 
 
 \section{Data}
 
+Kozak maintains replication data for the anomaly portfolios we are investigating and some selected characteristics of these portfolios for analysis. We replicate the data sets based on our own data sources as well. Every table is therefore produced twice: once on the authors' published portfolios, which tests our code, and once on portfolios we build from the raw data, which tests our data. The data come from four groups of sources: WRDS, for the stock and accounting data from which we build the anomalies; Kenneth French's Data Library; published research data, both the authors' own and the series their tables relate the anomalies to; and FRED. Each source is pulled by a script in the pipeline, and the sources hosted on GitHub are pinned to a fixed commit, so every pull returns the same file. No pull keeps data past the pipeline's cutoff of October 2026.
+
+\subsection{WRDS}
+
+\paragraph{CRSP.} The market data come from the CRSP stock files in their current (CIZ, version 2) format. The monthly stock file, from 1925, gives returns, prices, shares outstanding, trading volume and the cumulative share adjustment factor, together with the exchange, share type and SIC code of each security. We keep ordinary common shares listed on the NYSE, AMEX and NASDAQ, aggregate market equity to the firm, and use the previous month's market equity as each stock's value weight and NYSE stocks to set the decile breakpoints. The full history is kept because several characteristics look back up to 60 months and firm age counts months since a stock's first appearance in CRSP. In the CIZ format, delisting returns are already included in the monthly return; we checked this against the legacy files, so no separate delisting table is needed. The daily stock file, from 1963 (about 86 million rows), gives the daily returns for idiosyncratic volatility and market beta. The daily CRSP value- and equal-weighted index returns are used for the beta arbitrage anomaly and for the realized market volatility of Table~8, and the monthly index file for the aggregate dividend--price ratio.
+
+\paragraph{Compustat.} The accounting data come from the Compustat annual and quarterly fundamentals, from 1959, so that characteristics lagged by several years exist when the sample starts in 1974. Book equity follows \citet{fama1992cross}. Annual data are lagged so that they are public when used: fiscal year $t-1$ is used from July of year $t$ to June of year $t+1$. Quarterly data are used from their report date. Short interest comes from the Compustat supplemental short interest files. The current file starts only in 2006, so the legacy file (1973 to 2024) is pulled as well. Compustat firms are matched to CRSP stocks through the CRSP--Compustat Merged link table, using only links valid at each date.
+
+\paragraph{Fama--French factors.} The monthly and daily Fama--French factors on WRDS provide the risk-free rate, which turns market returns into excess returns, and the daily three factors against which idiosyncratic volatility is measured.
+
+\subsection{Kenneth French's Data Library}
+
+The definitions of the Fama--French 49 industries (\texttt{Siccodes49}) assign each stock to an industry by its SIC code, for industry momentum and the industry-relative reversals. French's decile portfolios formed on size, book-to-market and prior 12--2 month returns are used only to validate our own deciles, not as inputs.
+
+\subsection{The Anomalies}
+
+The 50 anomalies of \citet{haddad2020factor} are listed in a hand-built file kept in the repository (\texttt{anomaly\_map.csv}), originally from Kozak's website. For each anomaly it gives the definition, following the documentation that accompanies Kozak's data; the raw inputs it needs; and which end of the characteristic forms the long decile. The documentation does not state the direction for any of the 50, so we settled each one by building the anomaly both ways and keeping the direction whose long-short return matches the authors'.
+
+\subsection{Published Research Data}
+
+\paragraph{The authors' portfolios.} Kozak's website posts the monthly data of \citet{haddad2020factor}: value-weighted decile returns, decile book-to-market ratios, total market capitalization and firm counts for 55 anomalies, from July 1963 to mid-2018. These are the paper's own portfolios. We use them to test our implementation of every table and to validate the portfolios we build. The same site posts the stock-level characteristic signals behind the anomalies (July 1963 to December 2019; about \KozakSignalStocks{} of the larger stocks a month over 1974--2017) and the returns of the portfolios managed on them, from \citet{kozak2020shrinking}. A signal is the stock's cross-sectional rank of the characteristic, not its value, so these files cannot give the characteristic spreads of Table~5. Instead, they validate our stock-level characteristics: the median monthly rank correlation of ours with theirs is \KozakSignalRankCorr.
+
+\paragraph{Investor sentiment.} The investor sentiment index of \citet{baker2006investor} is used in Table~5 and Table~8. We pull the authors' current file (the March 2026 update, monthly from July 1965 to December 2025) from their GitHub repository. The index is re-estimated over the full sample at each update, so its past values differ from the vintage the paper used, and the current vintage is built from five proxies rather than the original six, having dropped NYSE turnover.
+
+\paragraph{Macroeconomic conditions.} Table~8 and Figure~2 relate the variance of the stochastic discount factor to the state of the economy. Besides the FRED series below, they use the consumption--wealth ratio cay of \citet{lettau2001consumption}, from Martin Lettau's data page (quarterly, through 2019); the common idiosyncratic volatility of \citet{herskovic2016common}, from Bernard Herskovic's site (monthly, through mid-2020); and Robert Shiller's cyclically adjusted price--earnings ratio, from which we take the earnings--price ratio \citep{shiller2015irrational}.
+
+\subsection{FRED}
+
+From the Federal Reserve Bank of St.\ Louis we take real GDP, for GDP growth; the consumer price index, for inflation; the 10-year and 3-month Treasury yields, for the term spread; Moody's BAA and AAA corporate bond yields, for the default spread; and the NBER recession indicator, which marks the recessions shaded in Figure~2.
+
+\subsection{Sample Period}
+
+The replication uses the paper's sample, January 1974 to December 2017. Its first half (1974--1995) is the estimation period and its second half (1996--2017) the out-of-sample period. The update extends our own portfolios to December 2025, the last month that every input of our build covers. Two limits follow from the sources. The authors' portfolios end in 2018, so the update is on our build only. cay and common idiosyncratic volatility end in 2019 and 2020, which limits how far Table~8 and Figure~2 can be extended.
+
+
+
+\section{Data Validation}
+\label{sec:validation}
+
+Unit tests check our code against inputs we build by hand; the checks in this section test the data itself against things we know independently. They run in the pipeline (\texttt{src/validate\_data.py} and \texttt{src/compare\_kozak.py}) as tests, each with a threshold fixed before the checks were first run, and they fall into four groups. First, our value-weighted CRSP market return should reconcile with the Fama--French market factor. Second, our size, value and momentum deciles should track the decile portfolios on Kenneth French's Data Library, which are built from the same raw data under published rules. Third, identities that the portfolios must satisfy by construction: value weights sum to one in every decile-month, each decile holds about a tenth of the NYSE stocks at formation, the stored returns and market equity can be recomputed from the member stocks, and a portfolio's book-to-market equals the value-weighted average of its stocks'. Fourth, each of our 50 anomalies is compared with the authors' own deciles, which is the most direct test that our build reproduces their data. Alongside the checks, the cleaning scripts log how many rows each filter removes, and we track how many anomalies have every decile filled each month, so that a break in coverage cannot go unnoticed. The appendix lists the comparison with the authors' deciles anomaly by anomaly (Table~\ref{tab:anomalies}).
+
+\renewcommand{\thetable}{V\arabic{table}}
+\renewcommand{\thefigure}{V\arabic{figure}}
+
+\begin{table}[H]
+\centering
+\caption{\CapValidationChecks}
+\label{tab:validation_checks}
+\scriptsize
+\adjustbox{max width=\textwidth, max totalheight=0.68\textheight}{\input{\PathToOutput/report/validation_checks.tex}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\CapFilterCounts}
+\label{tab:filter_counts}
+\footnotesize
+\adjustbox{max width=\textwidth}{\input{\PathToOutput/report/filter_counts.tex}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{\CapValidationFigure}
+\label{fig:validation}
+\includegraphics[width=0.85\textwidth]{\PathToOutput/validation_figure.png}
+\end{figure}
+
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\setcounter{figure}{0}
+
+\clearpage
 \section{Results}
 
+Each exhibit below has three panels. Panel A gives the original numbers, as published in \citet{haddad2020factor}; the paper's two figures are not reproduced, and their captions state what they show. Panel B is our reproduction over the paper's sample, 1974--2017, first on the authors' own portfolios (Kozak's deciles) and then on the portfolios we build from CRSP and Compustat. Panel C is the update: our build extended to December 2025, with the paper's method and split unchanged, so that everything estimated on 1974--1995 stays fixed and the out-of-sample period becomes 1996--2025. The authors' portfolios end in 2018, so the update uses our build only. Tables and figures are numbered as in the paper. Section~\ref{sec:extension} then sets the portfolio constraints we introduce beside the paper's original results. Every number in the tables and captions is read from the pipeline's latest run (\texttt{src/report\_exhibits.py} and \texttt{src/report\_captions.py}).
+
+\newcommand{\paperpanel}[2][\textheight]{%
+  \textbf{Panel A: Original} \\[3pt]
+  \adjustbox{max width=\textwidth, max totalheight=#1}{\input{\PathToOutput/report/#2_paper.tex}}}
+\newcommand{\paperfigure}[1]{%
+  \textbf{Panel A: Original}, Figure~#1 of \citet{haddad2020factor}, not reproduced here; the caption states its finding.}
+\newcommand{\ourpanel}[3][\textheight]{%
+  \textbf{#2} \\[3pt]
+  \adjustbox{max width=\textwidth, max totalheight=#1}{\input{\PathToOutput/report/#3.tex}}}
+
+\clearpage
+\subsection{The factor structure of anomalies}
+
+\setcounter{table}{0}
+\begin{table}[H]
+\centering
+\caption{\CapTableOne}
+\label{tab:table1}
+\paperpanel{table1}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table1_replication}
+\end{table}
+
+\clearpage
+\subsection{Predicting the dominant components}
+
+\begin{table}[H]
+\centering
+\caption{\CapTableTwo}
+\label{tab:table2}
+\paperpanel[0.16\textheight]{table2}
+
+\vspace{6pt}
+\ourpanel[0.26\textheight]{Panel B: Reproduction, 1974--2017}{table2_replication}
+
+\vspace{6pt}
+\ourpanel[0.14\textheight]{Panel C: Update, 1974--2025}{table2_update}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\caption{\CapFigureOne}
+\label{fig:figure1}
+\paperfigure{1}
+
+\vspace{8pt}
+\textbf{Panels B and C: Reproduction, 1974--2017 (top: Kozak's deciles; middle: our build), and update, 1974--2025 (bottom)} \\[3pt]
+\includegraphics[height=0.56\textheight]{\PathToOutput/figure1.png}
+\end{figure}
+
+\clearpage
+\subsection{Predicting individual anomalies}
+
+\begin{table}[H]
+\centering
+\caption{\CapTableThree}
+\label{tab:table3}
+\textbf{Panels A, B and C: Original, reproduction, 1974--2017, and update, 1974--2025} \\[3pt]
+\scriptsize
+\adjustbox{max width=\textwidth, max totalheight=0.75\textheight}{\input{\PathToOutput/report/table3_panels.tex}}
+\end{table}
+
+\clearpage
+\subsection{Alternative forecasting methods}
+
+\setcounter{table}{4}
+\begin{table}[H]
+\centering
+\caption{\CapTableFive}
+\label{tab:table5}
+\paperpanel[0.3\textheight]{table5}
+
+\vspace{8pt}
+\ourpanel[0.32\textheight]{Panel B: Reproduction, 1974--2017}{table5_replication}
+\end{table}
+
+\begin{table}[H]
+\ContinuedFloat
+\centering
+\caption{Out-of-sample $R^2$ of various forecasting methods, continued.}
+\ourpanel[0.45\textheight]{Panel C: Update, 1974--2025}{table5_update}
+\end{table}
+
+\clearpage
+\subsection{The economic value of factor timing}
+
+\begin{table}[H]
+\centering
+\caption{\CapTableSix}
+\label{tab:table6}
+\paperpanel{table6}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table6_replication}
+
+\vspace{10pt}
+\ourpanel{Panel C: Update, 1974--2025}{table6_update}
+\end{table}
+
+\clearpage
+\subsection{The variance of the SDF}
+
+\begin{table}[H]
+\centering
+\caption{\CapTableSeven}
+\label{tab:table7}
+\paperpanel{table7}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table7_replication}
+
+\vspace{10pt}
+\ourpanel{Panel C: Update, 1974--2025}{table7_update}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\caption{\CapFigureTwo}
+\label{fig:figure2}
+\paperfigure{2}
+
+\vspace{8pt}
+\textbf{Panels B and C: Reproduction, 1974--2017 (top: Kozak's deciles; middle: our build), and update, 1974--2025 (bottom)} \\[3pt]
+\includegraphics[height=0.54\textheight]{\PathToOutput/figure2.png}
+\end{figure}
+
+\clearpage
+\begin{table}[H]
+\centering
+\caption{\CapTableEight}
+\label{tab:table8}
+\paperpanel[0.19\textheight]{table8}
+
+\vspace{10pt}
+\ourpanel[0.24\textheight]{Panel B: Reproduction, 1974--2017}{table8_replication}
+
+\vspace{10pt}
+\ourpanel[0.19\textheight]{Panel C: Update, 1974--2019}{table8_update}
+\end{table}
+
+\clearpage
+\subsection{Extension: factor timing under portfolio constraints}
+\label{sec:extension}
+
+The paper's timing portfolios are unconstrained mean-variance portfolios of the market and the five anomaly PCs, with gross exposure out of sample of \ExtGrossKozak{} times capital on average on Kozak's deciles and \ExtGrossOurs{} on our build. Our extension of Table~\ref{tab:table6} solves the same monthly problem, with the same expected returns and covariance, under one constraint at a time, each standing for a different investor: none (C0, the paper's portfolio); gross exposure at most \LevCap{} times capital, as under Regulation T's 50\% margin (C1); volatility fixed at \VolTarget{} a year, so that only the mix of factors varies and not total risk (C2); and no stock sold short (C3), where the assets become the market, held as an index future, and the long and short deciles of each anomaly, each with a non-negative weight. Because C3 changes the assets as well as the constraint, we also report C3's assets without the constraint. Risk aversion is set so that unconstrained factor investing runs at \VolTarget{} volatility. The criterion, fixed before the first results, compares factor timing with factor investing under the same constraint: the out-of-sample information ratio of the first over the second, with \BootLevel{} intervals from a circular block bootstrap (\BootBlock-month blocks, \BootDraws{} draws). We evaluate it on the paper's sample (estimated on 1974--1995, evaluated on 1996--2017), after publication (the published model held fixed, evaluated on 2018--2025), and in real time (estimates redone each January on every earlier month).
+
+\clearpage
+\begin{table}[H]
+\centering
+\caption{\CapExtIR}
+\label{tab:extension_ir}
+\paperpanel[0.13\textheight]{table6}
+
+\vspace{8pt}
+\ourpanel{Panel B: Constrained, out of sample}{extension_ir}
+
+\vspace{8pt}
+\textbf{Panel C: Information ratios of Panel B} \\[3pt]
+\includegraphics[height=0.3\textheight]{\PathToOutput/extension_ir.png}
+
+\vspace{4pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+FI: factor investing; FT: factor timing, both under the same constraint. Information ratio: annualized alpha over residual volatility of factor timing regressed on factor investing. Paper's sample: estimated on 1974--1995, evaluated on 1996--2017. After publication: the published model held fixed, evaluated on 2018--2025.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\CapLeverageCaps}
+\label{tab:leverage_caps}
+\ourpanel{Factor timing at each gross exposure cap, out of sample}{leverage_caps}
+\end{table}
+
+\clearpage
+\begin{table}[H]
+\centering
+\caption{\CapExtRealTime}
+\label{tab:extension_real_time}
+\paperpanel[0.13\textheight]{table6}
+
+\vspace{8pt}
+\ourpanel{Panel B: Constrained, re-estimated each January (our build unless noted)}{extension_real_time}
+
+\vspace{8pt}
+\textbf{Panel C: Cumulative returns, our build, 1996--2025} \\[3pt]
+\includegraphics[width=0.74\textwidth]{\PathToOutput/extension_real_time.png}
+
+\vspace{4pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+Change after 2018: the 2018--2025 information ratio minus the 1996--2017 one, each period resampled on its own. Change minus C0's: the same, relative to the unconstrained portfolio (above zero: the constraint held up better). Kozak's deciles stop in 2017. Cumulative returns are scaled to \VolTarget{} annual volatility over 1996--2025; the dashed line marks 2018.
+\end{minipage}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\caption{\CapExtPredictors}
+\label{fig:extension_predictors}
+\paperpanel[0.16\textheight]{table2}
+
+\vspace{8pt}
+\textbf{Panel B: Each predictor in standard deviations from its 1974--2017 mean, our build} \\[3pt]
+\includegraphics[width=\textwidth]{\PathToOutput/extension_predictors.png}
+
+\vspace{4pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+The shaded band is within two standard deviations; the dashed line marks 2018.
+\end{minipage}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\caption{\CapExtAllocations}
+\label{fig:extension_allocations}
+\includegraphics[width=\textwidth]{\PathToOutput/extension_allocations.png}
+
+\vspace{4pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+Re-estimated each January, our build, 1996--2025. Shares of gross exposure count an anomaly position twice (a long and a short leg). C3's market position is an index future, so it shorts no stock.
+\end{minipage}
+\end{figure}
+
+
+\clearpage
 \bibliographystyle{jpe}
 \bibliography{bibliography}
+
+\clearpage
+\appendix
+\section{Appendix}
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+
+\subsection{Replication checks}
+
+{\footnotesize
+\input{\PathToOutput/report/replication_checks.tex}
+}
+
+\subsection{The anomalies}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{\PathToOutput/report/anomalies.tex}
+}
 
 \end{document}
