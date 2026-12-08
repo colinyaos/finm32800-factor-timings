@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Dataframe: colinyaos/finm32800_factor_timings:kozak_managed_portfolios - Kozak’s Managed Anomaly Portfolios &#8212; FINM 32800 Final Project: Factor Timing</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=1e83680c" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=b9472d72"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cb/dataframes/colinyaos--finm32800_factor_timings/kozak_managed_portfolios';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/chartbook-freshness.js?v=8268199e"></script>
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Dataframe: colinyaos/finm32800_factor_timings:kozak_signal_comparison - Our Signals vs Kozak’s Stock-Level Signals" href="kozak_signal_comparison.html" />
+    <link rel="prev" title="Dataframe: colinyaos/finm32800_factor_timings:kozak_comparison - Our Deciles vs Kozak’s" href="kozak_comparison.html" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+     
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt="FINM 32800 Final Project: Factor Timing - Home"/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="FINM 32800 Final Project: Factor Timing - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../index.html">
+                    FINM 32800 Final Project: Factor Timing
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../project_overview.html">Project Overview</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/goals.html">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/data_sources.html">Data Sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../project_overview/methodology.html">Methodology</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks 📖</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/colinyaos--finm32800_factor_timings/factor_timing_report_ipynb.html">Factor Timing: Results</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Charts 📈</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../charts.html">Chart List</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Dataframes 📊</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="anomaly_portfolios.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:anomaly_portfolios</span></code> - Anomaly Decile Portfolios (our build)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="anomaly_summary.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:anomaly_summary</span></code> - Anomaly Summary (Table A2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bw_sentiment.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:bw_sentiment</span></code> - Baker-Wurgler Investor Sentiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compustat_annual.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:compustat_annual</span></code> - Compustat Annual Fundamentals (raw)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compustat_annual_clean.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:compustat_annual_clean</span></code> - Compustat Annual (cleaned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compustat_quarterly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:compustat_quarterly</span></code> - Compustat Quarterly Fundamentals (raw)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compustat_quarterly_clean.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:compustat_quarterly_clean</span></code> - Compustat Quarterly (cleaned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compustat_short_interest.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:compustat_short_interest</span></code> - Compustat Short Interest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained_timing.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:constrained_timing</span></code> - Constrained Timing Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained_timing_allocations.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:constrained_timing_allocations</span></code> - Constrained Timing Allocations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained_timing_leverage_caps.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:constrained_timing_leverage_caps</span></code> - Constrained Timing Across Leverage Caps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="constrained_timing_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:constrained_timing_monthly</span></code> - Constrained Timing Monthly Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_compustat_link.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_compustat_link</span></code> - CRSP-Compustat Link Table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_compustat_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_compustat_monthly</span></code> - CRSP-Compustat Merged Monthly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_daily_index.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_daily_index</span></code> - CRSP Daily Index Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_daily_stock.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_daily_stock</span></code> - CRSP Daily Stock Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_index.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_index</span></code> - CRSP Monthly Index Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_monthly_clean.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_monthly_clean</span></code> - CRSP Monthly Stocks (cleaned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="crsp_monthly_stock.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:crsp_monthly_stock</span></code> - CRSP Monthly Stock File (raw)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="daily_characteristics.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:daily_characteristics</span></code> - Daily-Return Characteristics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extension_ir.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:extension_ir</span></code> - Extension Table: Information Ratios Under Constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extension_real_time.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:extension_real_time</span></code> - Extension Table: Real-Time Information Ratios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fama_french_factors.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:fama_french_factors</span></code> - Fama-French Factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fama_french_factors_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:fama_french_factors_daily</span></code> - Fama-French Factors (daily)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ff49_sic.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:ff49_sic</span></code> - Fama-French 49 Industry SIC Map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figure1.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:figure1</span></code> - Figure 1 Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figure2.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:figure2</span></code> - Figure 2 Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter_counts.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:filter_counts</span></code> - Filter Counts (Table V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter_log_compustat.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:filter_log_compustat</span></code> - Compustat Cleaning Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filter_log_crsp.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:filter_log_crsp</span></code> - CRSP Cleaning Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fred_macro.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:fred_macro</span></code> - FRED Macro Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="french_deciles.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:french_deciles</span></code> - Kenneth French Anomaly Deciles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="french_value_bm.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:french_value_bm</span></code> - Kenneth French Value Deciles’ Book-to-Market</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kozak_bm_timing.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_bm_timing</span></code> - Kozak bm Timing Check</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kozak_comparison.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_comparison</span></code> - Our Deciles vs Kozak’s</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_managed_portfolios</span></code> - Kozak’s Managed Anomaly Portfolios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kozak_signal_comparison.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_signal_comparison</span></code> - Our Signals vs Kozak’s Stock-Level Signals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kozak_signals.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_signals</span></code> - Kozak’s Stock-Level Anomaly Signals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="macro_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:macro_monthly</span></code> - Monthly Macro Predictors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="replication_summary.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:replication_summary</span></code> - Replication Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table1.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table1</span></code> - Table 1: Variance Explained by the Anomaly PCs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table2.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table2</span></code> - Table 2: Predicting the PCs with Their Own bm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table3.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table3</span></code> - Table 3: Predicting Each Anomaly with Its Own bm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table5.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table5</span></code> - Table 5: Out-of-Sample R2 of Alternative Forecasts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table6.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table6</span></code> - Table 6: Sharpe Ratios of the Timing Strategies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table7.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table7</span></code> - Table 7: Variance of the SDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="table8.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:table8</span></code> - Table 8: SDF Variance and Macro Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="timing_bootstrap.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:timing_bootstrap</span></code> - Timing Bootstrap Intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation_checks.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:validation_checks</span></code> - Data Validation Checks (Table V1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Files 🗂️</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../files/colinyaos--finm32800_factor_timings/kozak_archives.html">Files: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:file/kozak_archives</span></code> - Kozak’s Data Archives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../files/colinyaos--finm32800_factor_timings/kozak_ft_deciles.html">Files: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:file/kozak_ft_deciles</span></code> - Kozak’s Factor Timing Decile Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../files/colinyaos--finm32800_factor_timings/macro_downloads.html">Files: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:file/macro_downloads</span></code> - Macro Predictor Downloads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../files/colinyaos--finm32800_factor_timings/report.html">Files: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:file/report</span></code> - Final Report (PDF)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__categories">
+  <h3>
+    <a href="../../charts/index/category.html">Categories</a>
+  </h3>
+  <ul>
+     
+    <li>
+      <a href="../../charts/index/category/anomalies.html">Anomalies (3)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/equities.html">Equities (6)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/extension.html">Extension (4)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/factor-timing.html">Factor Timing (5)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/macroeconomics.html">Macroeconomics (1)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/predictability.html">Predictability (1)</a>
+    </li>
+      
+    <li>
+      <a href="../../charts/index/category/validation.html">Validation (1)</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__tagcloud">
+  <link
+    rel="stylesheet"
+    href="../../../_static/ablog/tagcloud.css"
+    type="text/css"
+  />
+  <h3><a href="../../charts/index/tag.html">Tags</a></h3>
+  <ul class="ablog-cloud">
+     
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/baker-and-wurgler.html">Baker and Wurgler</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-5">
+      <a href="../../charts/index/tag/crsp.html">CRSP</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-5">
+      <a href="../../charts/index/tag/compustat.html">Compustat</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/fred.html">FRED</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/herskovic-et-al.html">Herskovic et al.</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-4">
+      <a href="../../charts/index/tag/kozaks-factor-timing-data.html">Kozak's Factor Timing data</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../../charts/index/tag/lettau.html">Lettau</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/cb/dataframes/colinyaos--finm32800_factor_timings/kozak_managed_portfolios.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Dataframe: colinyaos/finm32800_factor_timings:kozak_managed_portfolios - Kozak’s Managed Anomaly Portfolios</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-glimpse">DataFrame Glimpse</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provenance">Provenance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-manifest">Dataframe Manifest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-manifest">Pipeline Manifest</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                   <section class="tex2jax_ignore mathjax_ignore" id="dataframe-colinyaos-finm32800-factor-timings-kozak-managed-portfolios-kozaks-managed-anomaly-portfolios">
+<h1>Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_managed_portfolios</span></code> - Kozak’s Managed Anomaly Portfolios<a class="headerlink" href="#dataframe-colinyaos-finm32800-factor-timings-kozak-managed-portfolios-kozaks-managed-anomaly-portfolios" title="Link to this heading">#</a></h1>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2020-02-05T17:37:00+00:00" title="2020-02-05 17:37 UTC">2020-02-05</time></p><p>From <code class="docutils literal notranslate"><span class="pre">SCS_managed_portfolios-monthly-05FEB2020.7z</span></code>: <code class="docutils literal notranslate"><span class="pre">date</span></code> (MM/YYYY), the market excess return <code class="docutils literal notranslate"><span class="pre">rme</span></code>, the equal-weighted return <code class="docutils literal notranslate"><span class="pre">re_ew</span></code>, and <code class="docutils literal notranslate"><span class="pre">r_&lt;anomaly&gt;</span></code> for each managed portfolio. <code class="docutils literal notranslate"><span class="pre">compare_kozak_signals</span></code> compares our managed returns with these.</p>
+<section id="dataframe-glimpse">
+<h2>DataFrame Glimpse<a class="headerlink" href="#dataframe-glimpse" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Rows: 678
+Columns: 58
+$ date         &lt;str&gt; '07/1963', '08/1963', '09/1963', '10/1963', '11/1963'
+$ rme          &lt;f64&gt; -0.0039, 0.0507, -0.0157, 0.0253, -0.0085
+$ re_ew        &lt;f64&gt; -0.012308378, 0.0536817159, -0.022165459, 0.0120398538, -0.011392613
+$ r_size       &lt;f64&gt; 0.0138101176, 0.0076570667, -0.0005303, 0.0026389923, 0.0200801775
+$ r_value      &lt;f64&gt; -0.00630606, -3.2406e-05, 0.0139265284, 0.0152233782, 0.0071074667
+$ r_prof       &lt;f64&gt; -0.004122392, 0.0331295305, -0.007267345, 0.0428446443, -0.014033785
+$ r_dur        &lt;f64&gt; 0.0051326014, 0.0010891652, -0.00149739, 0.003812534, -0.013003895
+$ r_valprof    &lt;f64&gt; -0.006439724, 0.0263394338, 0.0072728637, 0.0483610097, -0.012142323
+$ r_fscore     &lt;f64&gt; 0.0289674505, 0.0129262322, -0.00033866, 0.036498923, 0.0096553252
+$ r_debtiss    &lt;f64&gt; null, null, null, null, null
+$ r_repurch    &lt;f64&gt; null, null, null, null, null
+$ r_nissa      &lt;f64&gt; -0.004325516, 0.0151252765, -0.008383263, 0.0129672552, -0.011763923
+$ r_accruals   &lt;f64&gt; -0.01558978, -0.025612386, -0.036699163, -0.053629393, 0.0176792852
+$ r_growth     &lt;f64&gt; -0.008393005, 0.0041749839, -0.029372971, 0.0136946624, 0.0012605983
+$ r_aturnover  &lt;f64&gt; -0.020068206, 0.0296970923, -0.010320638, 0.0472057456, 0.0113916684
+$ r_gmargins   &lt;f64&gt; 0.0475185348, -0.010269874, 0.0035663128, -0.026018659, -0.038222214
+$ r_divp       &lt;f64&gt; -0.020927484, -0.017774889, 0.0259306321, -0.010516514, -0.002230715
+$ r_ep         &lt;f64&gt; -0.000740501, -0.005038999, 0.0059966195, 0.003436355, -0.001242354
+$ r_cfp        &lt;f64&gt; -0.003551228, -0.004717253, 0.0040451052, 0.008953388, 0.0116923499
+$ r_noa        &lt;f64&gt; 0.010179226, -0.036618344, -0.009062248, -0.029387443, 0.0278880761
+$ r_inv        &lt;f64&gt; 0.0013368236, -0.014449867, -0.019518334, -0.010322927, 0.0306727298
+$ r_invcap     &lt;f64&gt; -0.000927035, 0.0009325123, -0.013361902, 0.0100035434, 0.0062301745
+$ r_igrowth    &lt;f64&gt; -0.003587724, 0.0156377871, -0.033960139, 0.0262231808, 0.0076563072
+$ r_sgrowth    &lt;f64&gt; 0.0131473363, 0.0193033258, -0.018592529, 0.0372345933, -0.001405123
+$ r_lev        &lt;f64&gt; -0.004736191, -0.011883038, -0.001462698, 0.0009359532, 0.0068875472
+$ r_roaa       &lt;f64&gt; 0.0150241313, 0.0188206147, 0.0001406458, -0.00045723, -0.006787543
+$ r_roea       &lt;f64&gt; 0.0181633842, -0.000590891, -0.027985875, -0.019007903, -0.01220452
+$ r_sp         &lt;f64&gt; -0.019799817, 0.0156676976, -0.003325493, 0.0345324498, 0.0117674209
+$ r_gltnoa     &lt;f64&gt; null, null, null, null, null
+$ r_divg       &lt;f64&gt; 0.0097928764, -0.024288315, -0.014761201, -0.029193656, -0.001098212
+$ r_invaci     &lt;f64&gt; null, null, null, null, null
+$ r_mom        &lt;f64&gt; 0.0095629236, 0.0193214116, -0.004966806, 0.0156052761, -0.002132123
+$ r_indmom     &lt;f64&gt; -0.003714259, 0.0045789854, 0.0031444982, 0.0074766331, -0.001480134
+$ r_valmom     &lt;f64&gt; 0.0089787625, 0.0135280122, 0.0078407814, 0.0284092553, -0.004426853
+$ r_valmomprof &lt;f64&gt; 0.0065680028, 0.0290888443, 0.0024170284, 0.0458618349, -0.012059468
+$ r_shortint   &lt;f64&gt; null, null, null, null, null
+$ r_mom12      &lt;f64&gt; 0.0119004703, 0.01300937, -0.00218532, 0.0156892965, 0.0029515037
+$ r_momrev     &lt;f64&gt; 0.0126689747, -0.04142315, 0.010948354, -0.010001593, 0.0153374091
+$ r_lrrev      &lt;f64&gt; 0.017143888, -0.007796286, -0.015595271, -0.005286609, -0.001563322
+$ r_valuem     &lt;f64&gt; -0.008598513, -0.00588159, 0.0133058482, 0.0092598902, 0.0079852015
+$ r_nissm      &lt;f64&gt; -0.008946353, 0.0224116133, -0.004209069, -0.005047832, 0.0055242511
+$ r_sue        &lt;f64&gt; null, null, null, null, null
+$ r_roe        &lt;f64&gt; null, null, null, null, null
+$ r_rome       &lt;f64&gt; null, null, null, null, null
+$ r_roa        &lt;f64&gt; null, null, null, null, null
+$ r_strev      &lt;f64&gt; 0.0008381128, 0.00778704, -0.026838975, -0.018903186, -0.01842065
+$ r_ivol       &lt;f64&gt; null, 0.0172260298, -0.015388947, 0.0139970473, -0.006063856
+$ r_betaarb    &lt;f64&gt; -0.016901569, 0.0390131209, -0.026251999, 0.0277224634, 0.0066561574
+$ r_season     &lt;f64&gt; 0.0027653822, 0.0200517603, 0.0344145819, 0.0103635869, 0.0149707249
+$ r_indrrev    &lt;f64&gt; -0.0075121, 0.0158460638, -0.045282727, -0.020909384, -0.02566392
+$ r_indrrevlv  &lt;f64&gt; null, -0.041753492, -0.088483825, -0.043551074, -0.030408647
+$ r_indmomrev  &lt;f64&gt; null, 0.0298077145, 0.063242352, 0.0493702832, 0.0197782569
+$ r_ciss       &lt;f64&gt; 0.0035214581, 0.0073307758, -0.018505698, -0.005684784, 0.0062994949
+$ r_price      &lt;f64&gt; 0.0231189173, 0.0161589865, -0.003089064, 0.0125892751, 0.0072368587
+$ r_age        &lt;f64&gt; 0.0066517778, 0.0006219753, -0.003208738, 0.0267043957, 0.0150379878
+$ r_shvol      &lt;f64&gt; -0.013694598, 0.0282160283, -0.026942116, 0.0267183996, 0.0009690382
+$ r_exchsw     &lt;f64&gt; -0.008416426, -0.009443726, 0.0621318561, -0.032264972, 0.0139844618
+$ r_ipo        &lt;f64&gt; null, null, null, null, null
+</pre></div>
+</div>
+</section>
+<section id="provenance">
+<h2>Provenance<a class="headerlink" href="#provenance" title="Link to this heading">#</a></h2>
+<p>What this is, where it is, what made it and from what, as <code class="docutils literal notranslate"><span class="pre">index.json</span></code> records it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>What</p></td>
+<td><p>Dataframe <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_managed_portfolios</span></code>, of pipeline <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Where</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">./_data/kozak_managed/managed_portfolios_anom_55.csv</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Content</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256:5eec5d02cde8a066d1064ae7fbf737f7803ede55f0cfb7880a7e6fa39b020d1a</span></code> · 487,529 bytes · 678 rows · 58 columns</p></td>
+</tr>
+<tr class="row-odd"><td><p>Built by</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doit</span></code> in <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Series</p></td>
+<td><p>57 columns documented</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="dataframe-manifest">
+<h2>Dataframe Manifest<a class="headerlink" href="#dataframe-manifest" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dataframe Name</p></th>
+<th class="head"><p>Kozak’s Managed Anomaly Portfolios</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dataframe ID</p></td>
+<td><p><a class="reference internal" href="#"><span class="std std-doc">kozak_managed_portfolios</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Sources</p></td>
+<td><p>Kozak’s Factor Timing data</p></td>
+</tr>
+<tr class="row-even"><td><p>Providers</p></td>
+<td><p>Serhiy Kozak</p></td>
+</tr>
+<tr class="row-odd"><td><p>Provider Links</p></td>
+<td><p><a class="reference external" href="https://serhiykozak.com/data-code">https://serhiykozak.com/data-code</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Tags</p></td>
+<td><p>Equities, Anomalies, Raw, Validation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Access Types</p></td>
+<td><p>Public</p></td>
+</tr>
+<tr class="row-even"><td><p>How is data pulled?</p></td>
+<td><p>Download via src/pull_kozak.py</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataframe Path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">./_data/kozak_managed/managed_portfolios_anom_55.csv</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Linked Charts:</strong></p>
+<ul class="simple">
+<li><p>None</p></li>
+</ul>
+</section>
+<section id="pipeline-manifest">
+<h2>Pipeline Manifest<a class="headerlink" href="#pipeline-manifest" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pipeline Name</p></th>
+<th class="head"><p>FINM 32800 Final Project: Factor Timing</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pipeline ID</p></td>
+<td><p><a class="reference internal" href="../../../index.html"><span class="std std-doc">colinyaos/finm32800_factor_timings</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Maintainer</p></td>
+<td><p>Colin Yao</p></td>
+</tr>
+<tr class="row-even"><td><p>Contributors</p></td>
+<td><p>Colin Yao</p></td>
+</tr>
+<tr class="row-odd"><td><p>Repository</p></td>
+<td><p><a class="github reference external" href="https://github.com/colinyaos/finm32800-factor-timings">colinyaos/finm32800-factor-timings</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Pipeline Web Page</p></td>
+<td><p><a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>OS Compatibility</p></td>
+<td><p>Windows, Linux, macOS</p></td>
+</tr>
+<tr class="row-even"><td><p>Linked Dataframes</p></td>
+<td><p><a class="reference internal" href="anomaly_portfolios.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:anomaly_portfolios</span></a><br>  <a class="reference internal" href="anomaly_summary.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:anomaly_summary</span></a><br>  <a class="reference internal" href="bw_sentiment.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:bw_sentiment</span></a><br>  <a class="reference internal" href="compustat_annual.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:compustat_annual</span></a><br>  <a class="reference internal" href="compustat_annual_clean.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:compustat_annual_clean</span></a><br>  <a class="reference internal" href="compustat_quarterly.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:compustat_quarterly</span></a><br>  <a class="reference internal" href="compustat_quarterly_clean.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:compustat_quarterly_clean</span></a><br>  <a class="reference internal" href="compustat_short_interest.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:compustat_short_interest</span></a><br>  <a class="reference internal" href="constrained_timing.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:constrained_timing</span></a><br>  <a class="reference internal" href="constrained_timing_allocations.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:constrained_timing_allocations</span></a><br>  <a class="reference internal" href="constrained_timing_leverage_caps.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:constrained_timing_leverage_caps</span></a><br>  <a class="reference internal" href="constrained_timing_monthly.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:constrained_timing_monthly</span></a><br>  <a class="reference internal" href="crsp_compustat_link.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_compustat_link</span></a><br>  <a class="reference internal" href="crsp_compustat_monthly.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_compustat_monthly</span></a><br>  <a class="reference internal" href="crsp_daily_index.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_daily_index</span></a><br>  <a class="reference internal" href="crsp_daily_stock.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_daily_stock</span></a><br>  <a class="reference internal" href="crsp_index.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_index</span></a><br>  <a class="reference internal" href="crsp_monthly_clean.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_monthly_clean</span></a><br>  <a class="reference internal" href="crsp_monthly_stock.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:crsp_monthly_stock</span></a><br>  <a class="reference internal" href="daily_characteristics.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:daily_characteristics</span></a><br>  <a class="reference internal" href="extension_ir.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:extension_ir</span></a><br>  <a class="reference internal" href="extension_real_time.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:extension_real_time</span></a><br>  <a class="reference internal" href="fama_french_factors.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:fama_french_factors</span></a><br>  <a class="reference internal" href="fama_french_factors_daily.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:fama_french_factors_daily</span></a><br>  <a class="reference internal" href="ff49_sic.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:ff49_sic</span></a><br>  <a class="reference internal" href="figure1.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:figure1</span></a><br>  <a class="reference internal" href="figure2.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:figure2</span></a><br>  <a class="reference internal" href="filter_counts.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:filter_counts</span></a><br>  <a class="reference internal" href="filter_log_compustat.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:filter_log_compustat</span></a><br>  <a class="reference internal" href="filter_log_crsp.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:filter_log_crsp</span></a><br>  <a class="reference internal" href="fred_macro.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:fred_macro</span></a><br>  <a class="reference internal" href="french_deciles.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:french_deciles</span></a><br>  <a class="reference internal" href="french_value_bm.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:french_value_bm</span></a><br>  <a class="reference internal" href="kozak_bm_timing.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:kozak_bm_timing</span></a><br>  <a class="reference internal" href="kozak_comparison.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:kozak_comparison</span></a><br>  <a class="reference internal" href="#"><span class="std std-doc">colinyaos/finm32800_factor_timings:kozak_managed_portfolios</span></a><br>  <a class="reference internal" href="kozak_signal_comparison.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:kozak_signal_comparison</span></a><br>  <a class="reference internal" href="kozak_signals.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:kozak_signals</span></a><br>  <a class="reference internal" href="macro_monthly.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:macro_monthly</span></a><br>  <a class="reference internal" href="replication_summary.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:replication_summary</span></a><br>  <a class="reference internal" href="table1.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table1</span></a><br>  <a class="reference internal" href="table2.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table2</span></a><br>  <a class="reference internal" href="table3.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table3</span></a><br>  <a class="reference internal" href="table5.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table5</span></a><br>  <a class="reference internal" href="table6.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table6</span></a><br>  <a class="reference internal" href="table7.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table7</span></a><br>  <a class="reference internal" href="table8.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:table8</span></a><br>  <a class="reference internal" href="timing_bootstrap.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:timing_bootstrap</span></a><br>  <a class="reference internal" href="validation_checks.html"><span class="std std-doc">colinyaos/finm32800_factor_timings:validation_checks</span></a><br></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Build Commands:</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">doit</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+<div class="section ablog__blog_comments">
+   
+</div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="kozak_comparison.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_comparison</span></code> - Our Deciles vs Kozak’s</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="kozak_signal_comparison.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Dataframe: <code class="docutils literal notranslate"><span class="pre">colinyaos/finm32800_factor_timings:kozak_signal_comparison</span></code> - Our Signals vs Kozak’s Stock-Level Signals</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-glimpse">DataFrame Glimpse</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provenance">Provenance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframe-manifest">Dataframe Manifest</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipeline-manifest">Pipeline Manifest</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Colin Yao
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Colin Yao.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

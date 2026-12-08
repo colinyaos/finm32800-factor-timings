@@ -623,6 +623,83 @@ def task_constrained_timing_report():
 
 
 ###############################################################
+## Notebooks
+###############################################################
+
+# Each is a jupytext script, src/<name>.py. run_notebooks turns it into
+# src/<name>.ipynb, executes it, writes an HTML copy to OUTPUT_DIR, and moves the
+# executed notebook to OUTPUT_DIR, where chartbook.toml's [notebooks] finds it.
+NOTEBOOKS = {
+    "factor_timing_report_ipynb": [
+        OUTPUT_DIR / f"{name}.csv"
+        for name in [
+            "validation_checks",
+            "filter_counts",
+            "anomaly_summary",
+            "table1",
+            "table2",
+            "table3",
+            "table5",
+            "table6",
+            "table7",
+            "table8",
+            "replication_summary",
+            "extension_ir",
+            "extension_real_time",
+            "constrained_timing",
+            "constrained_timing_leverage_caps",
+        ]
+    ]
+    + [
+        OUTPUT_DIR / f"{name}.png"
+        for name in [
+            "validation_figure",
+            "figure1",
+            "figure2",
+            "extension_ir",
+            "extension_real_time",
+            "extension_predictors",
+            "extension_allocations",
+        ]
+    ]
+    + [
+        OUTPUT_DIR / f"{name}_caption.txt"
+        for name in ["validation_figure", "figure1", "figure2"]
+    ]
+    + [OUTPUT_DIR / "extension_captions.json"],
+}
+
+
+def move_file(origin_path, destination_path):
+    """Create a Python action for moving a file (overwriting), on any OS."""
+
+    def _move_file():
+        Path(destination_path).unlink(missing_ok=True)
+        shutil.move(origin_path, destination_path)
+
+    return _move_file
+
+
+def task_run_notebooks():
+    """Execute the notebooks on the pipeline's outputs, keeping them in OUTPUT_DIR"""
+    for name, inputs in NOTEBOOKS.items():
+        script = Path("./src") / f"{name}.py"
+        notebook = Path("./src") / f"{name}.ipynb"
+        yield {
+            "name": name,
+            "actions": [
+                f'jupytext --to notebook --output "{notebook}" "{script}"',
+                jupyter_execute_notebook(notebook),
+                jupyter_to_html(notebook),
+                move_file(notebook, OUTPUT_DIR / notebook.name),
+            ],
+            "file_dep": [script, "./src/settings.py", *inputs],
+            "targets": [OUTPUT_DIR / f"{name}.ipynb", OUTPUT_DIR / f"{name}.html"],
+            "clean": True,
+        }
+
+
+###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################
 

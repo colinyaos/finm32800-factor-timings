@@ -100,8 +100,8 @@ coverage.xml
 # Django stuff:
 *.log
 
-# Sphinx documentation
-docs/
+# Sphinx documentation. docs/ is the built ChartBook site (`doit chartbook_docs`):
+# it is committed, and .github/workflows/deploy_pages.yml publishes it.
 /docs_src/apidocs
 
 
