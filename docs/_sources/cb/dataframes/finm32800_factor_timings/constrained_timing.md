@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:11+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:27+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
 ```
 
 
@@ -23,12 +23,12 @@ $ period               <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017',
 $ strategy             <str> 'factor_investing', 'market_timing', 'factor_timing', 'anomaly_timing', 'pure_anomaly_timing'
 $ gamma                <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762
 $ months               <i64> 528, 528, 528, 528, 528
-$ sharpe               <f64> 1.2292114188283108, 1.1814723926894806, 1.1970167752747394, 1.1980952350240432, 0.7373259043548385
-$ information_ratio    <f64> null, -0.1979884499387298, 0.41898793069778, 0.438976408056477, 0.43897640805647525
-$ volatility           <f64> 0.0974223148781181, 0.10289134936873341, 0.1783431184222773, 0.17667129581161445, 0.12466185609059166
-$ certainty_equivalent <f64> 0.0590888165133016, 0.053897291617391874, 0.010185277787526759, 0.012168188288771462, -0.00741347040554502
-$ model_utility        <f64> 1.5251962810338846, 1.562261773528862, 2.7278791518777976, 2.7079183948014927, 1.182722113767616
-$ mean_gross_exposure  <f64> 3.672948701181724, 3.740175181128873, 5.342130004842, 5.289687067652995, 3.621906550089676
+$ sharpe               <f64> 1.229211418828314, 1.181472392689482, 1.19701677527474, 1.1980952350240412, 0.7373259043548346
+$ information_ratio    <f64> null, -0.19798844993874454, 0.418987930697776, 0.43897640805647, 0.43897640805647165
+$ volatility           <f64> 0.097422314878119, 0.10289134936873437, 0.17834311842227832, 0.17667129581161567, 0.12466185609059233
+$ certainty_equivalent <f64> 0.05908881651330188, 0.05389729161739186, 0.010185277787525718, 0.0121681882887698, -0.00741347040554606
+$ model_utility        <f64> 1.525196281033878, 1.562261773528862, 2.7278791518778, 2.7079183948014958, 1.182722113767618
+$ mean_gross_exposure  <f64> 3.6729487011816713, 3.7401751811288486, 5.34213000484186, 5.289687067652845, 3.62190655008956
 $ binding_share        <f64> 1.0, 1.0, 1.0, 1.0, 1.0
 
 
@@ -46,7 +46,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:constrained_timing`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/constrained_timing.csv`                                                                 |
-| Content                        | `sha256:8af43788e633c70b3fecb962d4b0b62e2170f5679569c81e63c8e389197a9f3c` · 53,161 bytes · 275 rows · 15 columns                                                               |
+| Content                        | `sha256:1ce762046eb8eb4ada9b09fec3045dae3bf2e1ecfe62ab9511e5fb1342ffabc0` · 53,282 bytes · 275 rows · 15 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 15 columns documented                                             |
 
@@ -79,7 +79,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

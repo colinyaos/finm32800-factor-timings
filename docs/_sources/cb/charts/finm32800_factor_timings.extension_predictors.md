@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 07:01:19"
+date: "2026-12-08 13:46:51"
 tags: "CRSP, Compustat"
 category: "Equities, Factor Timing, Extension"
 ---
@@ -9,7 +9,7 @@ The timing predictors (the bm of the market and PC1-PC5) in standard deviations 
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T13:01:19+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T06:11:54+00:00" title="2026-12-08 06:11 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T23:49:01+00:00" title="2026-12-07 23:49 UTC">2026-12-07</time></p>
 ```
 
 
@@ -38,14 +38,14 @@ What this is, where it is, what made it and from what, as `index.json` records i
 | | |
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/extension_predictors`, of pipeline `finm32800_factor_timings`     |
-| Where                          | `./_output/extension_predictors.png`                                                                 |
-| Content                        | `sha256:0ce43be81656fdf29e343b8eb4a2f7c5874baed3a11ab4b31273a1374a3fd983` · 218,798 bytes                                                               |
+| Where                          | `./_output/extension_predictors.html`                                                                 |
+| Content                        | `sha256:a84de55316469eba712b361050d7744269a55f838e62c5be636a91c1f6796ec1` · 292,139 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:anomaly_portfolios`: now at `sha256:c5844d9150ff…`
+- `finm32800_factor_timings:anomaly_portfolios`: now at `sha256:ca71d9ea6221…`
 
 
 
@@ -92,7 +92,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:11+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:27+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
 ```
 
 
@@ -21,10 +21,10 @@ $ constraint             <str> 'legs_unconstrained', 'legs_unconstrained', 'legs
 $ cap                    <f64> null, null, null, null, null
 $ strategy               <str> 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'anomaly_timing'
 $ month         <datetime[ns]> 1974-01-01 00:00:00, 1974-02-01 00:00:00, 1974-03-01 00:00:00, 1974-04-01 00:00:00, 1974-05-01 00:00:00
-$ ret                    <f64> 0.22819743175611878, 0.0805126655209331, 0.000928243636728692, 0.010826605536087663, -0.11378079626604026
-$ gross                  <f64> 7.376928164020075, 7.812858279450657, 6.781672003204136, 6.8608773396233, 6.8721237322746
+$ ret                    <f64> 0.22819743175612, 0.08051266552093424, 0.0009282436367290334, 0.01082660553608944, -0.11378079626603917
+$ gross                  <f64> 7.376928164019303, 7.81285827945136, 6.781672003203528, 6.8608773396226965, 6.87212373227395
 $ binds                 <bool> True, True, True, True, True
-$ mean_variance          <f64> 0.03030375110344715, 0.03161178542545426, 0.023314005885028858, 0.0235273744946118, 0.02418597158106647
+$ mean_variance          <f64> 0.030303751103447168, 0.0316117854254542, 0.023314005885028837, 0.023527374494611727, 0.0241859715810665
 $ gamma                  <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762
 
 
@@ -42,7 +42,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:constrained_timing_monthly`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/constrained_timing_monthly.parquet`                                                                 |
-| Content                        | `sha256:ed6524dac07b9c624b3a4174cba736d7c9c8adfcfd71791a28d39a6f6d5f01dc` · 2,363,606 bytes · 99,840 rows · 11 columns                                                               |
+| Content                        | `sha256:0ea6d6ae05856b3e407f68378828fd8e8c751fe5b583ab34facb64efb6b28a2b` · 2,371,510 bytes · 99,840 rows · 11 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 10 columns documented                                             |
 
@@ -81,7 +81,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

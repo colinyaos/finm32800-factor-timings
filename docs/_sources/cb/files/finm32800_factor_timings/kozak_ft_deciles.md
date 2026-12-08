@@ -161,7 +161,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

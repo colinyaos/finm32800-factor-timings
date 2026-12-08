@@ -477,7 +477,8 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datasets">Datasets</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-pipeline">Data Pipeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-pipeline">Data pipeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-and-limitations">Access and limitations</a></li>
 </ul>
             </nav>
         </div>
@@ -492,35 +493,212 @@
 <h1>Data Sources<a class="headerlink" href="#data-sources" title="Link to this heading">#</a></h1>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">#</a></h2>
-<p>Describe the datasets used in this project, how they are obtained, and any
-relevant licensing or access considerations.</p>
+<p>The data fall into four groups:</p>
+<ul class="simple">
+<li><p><strong>WRDS</strong>: the stock and accounting data from which we build the 50 anomaly
+portfolios.</p></li>
+<li><p><strong>Kenneth French’s Data Library</strong>: industry definitions, plus decile
+portfolios used only to validate ours.</p></li>
+<li><p><strong>Published research data</strong>: the authors’ own portfolios, the investor
+sentiment index, and the macro series the paper relates the SDF to.</p></li>
+<li><p><strong>FRED</strong>: macroeconomic series and NBER recessions.</p></li>
+</ul>
+<p>Each source is pulled by a script in <code class="docutils literal notranslate"><span class="pre">src/</span></code>, run as a <code class="docutils literal notranslate"><span class="pre">doit</span></code> task. Raw files
+go to <code class="docutils literal notranslate"><span class="pre">_data/</span></code>. No pull keeps data past the pipeline’s cutoff, <code class="docutils literal notranslate"><span class="pre">END_DATE</span></code>
+(October 2026, in <code class="docutils literal notranslate"><span class="pre">src/settings.py</span></code>). Sources hosted on GitHub are pinned
+to a fixed commit, so every pull returns the same file.</p>
 </section>
 <section id="datasets">
 <h2>Datasets<a class="headerlink" href="#datasets" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Dataset</p></th>
-<th class="head"><p>Source</p></th>
-<th class="head"><p>Frequency</p></th>
-<th class="head"><p>Description</p></th>
+<th class="head"><p>Provider</p></th>
+<th class="head"><p>Access</p></th>
+<th class="head"><p>Frequency, coverage</p></th>
+<th class="head"><p>Used for</p></th>
+<th class="head"><p>Pulled by</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><em>Example</em></p></td>
-<td><p><em>FRED</em></p></td>
-<td><p><em>Daily</em></p></td>
-<td><p><em>Brief description</em></p></td>
+<tr class="row-even"><td><p>CRSP monthly stock file (<code class="docutils literal notranslate"><span class="pre">crsp.msf_v2</span></code>, CIZ format)</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Monthly, 1925-</p></td>
+<td><p>Returns, prices, shares, volume, exchange, share type, SIC, the stock universe and value weights</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_crsp.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CRSP daily stock file (<code class="docutils literal notranslate"><span class="pre">crsp.dsf_v2</span></code>)</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Daily, 1963- (about 86 million rows)</p></td>
+<td><p>Idiosyncratic volatility and market beta</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_crsp.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>CRSP indexes (daily series, monthly <code class="docutils literal notranslate"><span class="pre">msix</span></code>)</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Daily and monthly</p></td>
+<td><p>Beta arbitrage, realized market volatility (Table 8), dividend-price ratio</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_crsp.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Compustat annual and quarterly fundamentals (<code class="docutils literal notranslate"><span class="pre">comp.funda</span></code>, <code class="docutils literal notranslate"><span class="pre">comp.fundq</span></code>)</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Annual and quarterly, 1959-</p></td>
+<td><p>Book equity (Fama-French definition) and the accounting characteristics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_compustat.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Compustat short interest (<code class="docutils literal notranslate"><span class="pre">comp.sec_shortint</span></code>, <code class="docutils literal notranslate"><span class="pre">comp.sec_shortint_legacy</span></code>)</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Twice a month, 1973-</p></td>
+<td><p>Short-interest anomaly</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_compustat.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CRSP-Compustat Merged link table</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Link date ranges</p></td>
+<td><p>Matching Compustat firms to CRSP stocks, date-valid links only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_compustat.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fama-French factors (<code class="docutils literal notranslate"><span class="pre">ff.factors_monthly</span></code>, <code class="docutils literal notranslate"><span class="pre">ff.factors_daily</span></code>)</p></td>
+<td><p>WRDS</p></td>
+<td><p>Subscription</p></td>
+<td><p>Monthly and daily</p></td>
+<td><p>Risk-free rate; three-factor residuals for idiosyncratic volatility</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_fama_french.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fama-French 49 industry definitions (<code class="docutils literal notranslate"><span class="pre">Siccodes49</span></code>)</p></td>
+<td><p>Kenneth French’s Data Library</p></td>
+<td><p>Public</p></td>
+<td><p>Static</p></td>
+<td><p>Industry momentum and industry-relative reversals</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_fama_french.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>French’s decile portfolios on size, BE/ME and prior 12-2 month return</p></td>
+<td><p>Kenneth French’s Data Library</p></td>
+<td><p>Public</p></td>
+<td><p>Monthly</p></td>
+<td><p>Validation of our deciles only</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_fama_french.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Factor Timing monthly data (<code class="docutils literal notranslate"><span class="pre">FT-17APR19-monthly</span></code>)</p></td>
+<td><p><a class="reference external" href="https://serhiykozak.com/data-code">Serhiy Kozak</a></p></td>
+<td><p>Public</p></td>
+<td><p>Monthly, 1963-07 to mid-2018, 55 anomalies</p></td>
+<td><p>The paper’s own decile returns, bm, ME and counts: our second input to every table</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_kozak.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Characteristic signals and managed portfolios (Kozak 2020)</p></td>
+<td><p>Serhiy Kozak</p></td>
+<td><p>Public</p></td>
+<td><p>Monthly, 1963-07 to 2019-12</p></td>
+<td><p>Validation of our stock-level characteristics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_kozak.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Baker-Wurgler investor sentiment index (<code class="docutils literal notranslate"><span class="pre">SENTIMENT.xlsx</span></code>)</p></td>
+<td><p>Baker and Wurgler, GitHub, pinned commit (March 2026 update)</p></td>
+<td><p>Public</p></td>
+<td><p>Monthly, 1965-07 to 2025-12</p></td>
+<td><p>Table 5 (rows 14-15), Table 8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_sentiment.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>FRED: real GDP, CPI, 10-year and 3-month Treasury, BAA and AAA yields, NBER recessions</p></td>
+<td><p>Federal Reserve Bank of St. Louis</p></td>
+<td><p>Public</p></td>
+<td><p>Monthly and quarterly</p></td>
+<td><p>GDP growth, inflation, term and default spreads, recession shading (Table 8, Figure 2)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_macro.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>cay (consumption-wealth ratio)</p></td>
+<td><p>Martin Lettau</p></td>
+<td><p>Public</p></td>
+<td><p>Quarterly, through 2019</p></td>
+<td><p>Table 8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_macro.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Common idiosyncratic volatility</p></td>
+<td><p>Bernard Herskovic</p></td>
+<td><p>Public</p></td>
+<td><p>Monthly, through 2020-06</p></td>
+<td><p>Table 8</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_macro.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CAPE and earnings-price ratio (<code class="docutils literal notranslate"><span class="pre">ie_data.xls</span></code>)</p></td>
+<td><p>Robert Shiller</p></td>
+<td><p>Public</p></td>
+<td><p>Monthly</p></td>
+<td><p>Built for Figure 2’s predictor list (not used in Table 8)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pull_macro.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Anomaly map (<code class="docutils literal notranslate"><span class="pre">data_manual/anomaly_map.csv</span></code>)</p></td>
+<td><p>Hand-built in this repository from Kozak’s anomaly documentation</p></td>
+<td><p>In the repository</p></td>
+<td><p>Static, 50 rows</p></td>
+<td><p>Definition, raw inputs and long leg of each anomaly</p></td>
+<td><p>(manual)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="data-pipeline">
-<h2>Data Pipeline<a class="headerlink" href="#data-pipeline" title="Link to this heading">#</a></h2>
+<h2>Data pipeline<a class="headerlink" href="#data-pipeline" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Pull</strong> (<code class="docutils literal notranslate"><span class="pre">doit</span> <span class="pre">pull</span></code>, <code class="docutils literal notranslate"><span class="pre">doit</span> <span class="pre">pull_kozak</span></code>, <code class="docutils literal notranslate"><span class="pre">doit</span> <span class="pre">pull_sentiment</span></code>). Raw
+tables are saved to <code class="docutils literal notranslate"><span class="pre">_data/</span></code> unchanged. The pull scripts only download;
+every cleaning step lives elsewhere.</p></li>
+<li><p><strong>Clean</strong> (<code class="docutils literal notranslate"><span class="pre">clean_crsp.py</span></code>, <code class="docutils literal notranslate"><span class="pre">clean_compustat.py</span></code>):</p>
 <ul class="simple">
-<li><p>How is the data pulled and stored?</p></li>
-<li><p>What transformations are applied?</p></li>
-<li><p>Where are the outputs saved?</p></li>
+<li><p>Keep ordinary common shares on the NYSE, AMEX and NASDAQ.</p></li>
+<li><p>Aggregate market equity to the firm, and use the previous month’s
+market equity as each stock’s value weight.</p></li>
+<li><p>Compute book equity as in Fama and French. Use fiscal year t-1 from
+July of year t to June of year t+1, and quarterly data from their
+report date.</p></li>
+<li><p>Link Compustat to CRSP with date-valid links.</p></li>
+<li><p>Each filter logs how many rows it removes (<code class="docutils literal notranslate"><span class="pre">filter_log_crsp.csv</span></code>,
+<code class="docutils literal notranslate"><span class="pre">filter_log_compustat.csv</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Build</strong> the 50 anomaly decile portfolios into one tidy panel
+(<code class="docutils literal notranslate"><span class="pre">_data/anomaly_portfolios.parquet</span></code>: date, anomaly, decile, return, bm,
+ME, firm count, average characteristic).</p></li>
+<li><p><strong>Analyze</strong>: the tables, figures and extension. They read the tidy panel
+or Kozak’s deciles, and write to <code class="docutils literal notranslate"><span class="pre">_output/</span></code>.</p></li>
+</ol>
+</section>
+<section id="access-and-limitations">
+<h2>Access and limitations<a class="headerlink" href="#access-and-limitations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>WRDS terms.</strong> The CRSP, Compustat and WRDS Fama-French data need a WRDS
+subscription and may not be redistributed. The repository keeps no raw
+data, and the dataframe pages on this site describe the data without
+publishing it. Every other source is public and needs no key.</p></li>
+<li><p><strong>Today’s vintages.</strong> We use today’s CRSP (CIZ format) and Compustat, not
+the data of around 2018 the paper used. Restated and backfilled records
+cause differences that cannot be removed. The same holds for revised GDP,
+CPI and cay.</p></li>
+<li><p><strong>Sentiment.</strong> The index is re-estimated on the full sample at each
+update, so its past values differ from the paper’s vintage. It now has five
+proxies instead of six: NYSE turnover was dropped.</p></li>
+<li><p><strong>Coverage ends.</strong> Kozak’s portfolios end in 2018, so the update to 2025
+uses our own build only. cay ends in 2019 and common idiosyncratic
+volatility in mid-2020, so Table 8 runs to 2019 at most.</p></li>
+<li><p><strong>Our portfolios versus the authors’.</strong> Over 1974-2017, 39 of 50 anomalies
+match Kozak’s long-short returns (correlation at least 0.9), but only 14
+of 50 match his book-to-market spreads.</p>
+<ul>
+<li><p>Our decile bm runs at a median 0.93 times his.</p></li>
+<li><p>For value’s growth decile, ours agrees with Kenneth French’s (0.99 times)
+and Kozak’s does not (1.18 times).</p></li>
+<li><p>We have ruled out several causes but not found this one. See
+<a class="reference external" href="https://github.com/colinyaos/finm32800-factor-timings/blob/main/replication_departures.md"><code class="docutils literal notranslate"><span class="pre">replication_departures.md</span></code></a>,
+sections 1-7.</p></li>
+</ul>
+</li>
 </ul>
 </section>
 </section>
@@ -576,7 +754,8 @@ relevant licensing or access considerations.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview">Overview</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datasets">Datasets</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-pipeline">Data Pipeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-pipeline">Data pipeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access-and-limitations">Access and limitations</a></li>
 </ul>
   </nav></div>
 

@@ -512,7 +512,7 @@
                 <article class="bd-article">
                    <section class="tex2jax_ignore mathjax_ignore" id="finm-32800-final-project-factor-timing">
 <h1>FINM 32800 Final Project: Factor Timing<a class="headerlink" href="#finm-32800-final-project-factor-timing" title="Link to this heading">#</a></h1>
-<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-08T18:03:05+00:00" title="2026-12-08 18:03 UTC">2026-12-08</time></p><p>Last updated: 2026-12-08 18:03:21 UTC</p>
+<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-08T19:46:15+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time></p><p>Last updated: 2026-12-08 19:47:10 UTC</p>
 <div class="toctree-wrapper compound">
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
 <ul>
@@ -534,13 +534,13 @@
 </ul>
 </div>
 <ul class="postlist-style-none postlist simple">
+<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.validation_figure.html">Chart: Validation Figure: Our Long-Short Returns vs Kozak’s</a></p></li>
+<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.figure2.html">Chart: Figure 2: Conditional Variance of the SDF</a></p></li>
+<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.figure1.html">Chart: Figure 1: Predictability of Each PC with Its Own bm</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.extension_allocations.html">Chart: Extension: Where the Constrained Strategies Invest</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.extension_predictors.html">Chart: Extension: The PCs’ Predictors</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.extension_real_time.html">Chart: Extension: Real-Time Factor Timing</a></p></li>
 <li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.extension_ir.html">Chart: Extension: Information Ratio by Constraint</a></p></li>
-<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.figure2.html">Chart: Figure 2: Conditional Variance of the SDF</a></p></li>
-<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.figure1.html">Chart: Figure 1: Predictability of Each PC with Its Own bm</a></p></li>
-<li class="ablog-post"><p class="ablog-post-title"><a class="reference internal" href="cb/charts/finm32800_factor_timings.validation_figure.html">Chart: Validation Figure: Our Long-Short Returns vs Kozak’s</a></p></li>
 </ul>
 <div class="toctree-wrapper compound">
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Dataframes 📊</span></p>
@@ -622,7 +622,7 @@
 <td><p>Colin Yao</p></td>
 </tr>
 <tr class="row-even"><td><p>Contributors</p></td>
-<td><p>Colin Yao</p></td>
+<td><p>Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu</p></td>
 </tr>
 <tr class="row-odd"><td><p>Repository</p></td>
 <td><p><a class="github reference external" href="https://github.com/colinyaos/finm32800-factor-timings">colinyaos/finm32800-factor-timings</a></p></td>
@@ -631,7 +631,7 @@
 <td><p><a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Date of Last Code Update</p></td>
-<td><p>2026-12-08 18:03:05 UTC</p></td>
+<td><p>2026-12-08 19:46:15 UTC</p></td>
 </tr>
 <tr class="row-even"><td><p>OS Compatibility</p></td>
 <td><p>Windows, Linux, macOS</p></td>
@@ -649,7 +649,25 @@
 </section>
 <section id="about-this-project">
 <h2>About this project<a class="headerlink" href="#about-this-project" title="Link to this heading">#</a></h2>
-<p>Factor timing paper replication</p>
+<p>We replicate Haddad, Kozak and Santosh (2020), “Factor Timing” (<em>The Review
+of Financial Studies</em> 33(5), 1980-2018), update it to December 2025, and
+extend it to portfolios under leverage, risk and short-sale constraints.</p>
+<p>The paper shows two things:</p>
+<ul class="simple">
+<li><p>The book-to-market spreads of the market and of the five largest
+principal components of 50 stock-market anomalies predict their returns.</p></li>
+<li><p>Timing them nearly doubles a mean-variance investor’s expected utility.</p></li>
+</ul>
+<p>Every exhibit (Tables 1-3 and 5-8, Figures 1-2) is computed on two inputs:</p>
+<ul class="simple">
+<li><p>the authors’ own decile portfolios, which tests our code;</p></li>
+<li><p>decile portfolios we build from CRSP and Compustat, which tests our data.</p></li>
+</ul>
+<p>The pipeline runs from the raw WRDS and public data pulls to the written
+report and this site, with one <code class="docutils literal notranslate"><span class="pre">doit</span></code> command.</p>
+<p>See the Project Overview for the results at a glance and the team, Goals
+for our success criteria, Data Sources for every dataset, and Methodology
+for how each exhibit is built and where we depart from the paper.</p>
 </section>
 <section id="update">
 <h2>Update<a class="headerlink" href="#update" title="Link to this heading">#</a></h2>

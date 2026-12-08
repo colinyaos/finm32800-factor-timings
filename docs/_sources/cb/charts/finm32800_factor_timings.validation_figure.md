@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 00:15:28"
+date: "2026-12-08 13:46:51"
 tags: "CRSP, Compustat, Kozak's Factor Timing data"
 category: "Anomalies, Validation"
 ---
@@ -9,7 +9,7 @@ For each anomaly, the correlation of our long-short return and bm spread with Ko
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T06:15:28+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:28+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T00:02:00+00:00" title="2026-12-08 00:02 UTC">2026-12-08</time></p>
 ```
 
 
@@ -38,14 +38,14 @@ What this is, where it is, what made it and from what, as `index.json` records i
 | | |
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/validation_figure`, of pipeline `finm32800_factor_timings`     |
-| Where                          | `./_output/validation_figure.png`                                                                 |
-| Content                        | `sha256:e3faa11b3d86b6553034e792a876a10c3e2d0208ed908fca85c6008e45fac70f` · 183,307 bytes                                                               |
+| Where                          | `./_output/validation_figure.html`                                                                 |
+| Content                        | `sha256:11e60068557727c18c89404cfbf9cdc87a1e9cd8843dc0274b129f1c14fb16fd` · 244,813 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:anomaly_summary`: now at `sha256:b4e20f5ad18c…`
+- `finm32800_factor_timings:anomaly_summary`: now at `sha256:73713cf48813…`
 
 
 
@@ -92,7 +92,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

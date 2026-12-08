@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T06:11:58+00:00" title="2026-12-08 06:11 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T23:49:17+00:00" title="2026-12-07 23:49 UTC">2026-12-07</time></p>
 ```
 
 
@@ -16,9 +16,9 @@
 Rows: 50
 Columns: 4
 $ anomaly  <str> 'accruals', 'age', 'aturnover', 'betaarb', 'cfp'
-$ shift_-1 <f64> 0.035181988940511326, -0.00931333044498111, 0.0659250347647002, 0.16250944930616643, 0.0013364087238559226
-$ shift_+0 <f64> 0.713903290239263, 0.3019779583203535, 0.49590591145, 0.6218509437132613, 0.31722035561831025
-$ shift_+1 <f64> 0.013119772935249107, 0.040940069202514, 0.05995266017002046, 0.0946596553783268, 0.00015255335944534926
+$ shift_-1 <f64> 0.035181988940511326, -0.00931333044498111, 0.0659250347647002, 0.1625094493061664, 0.0013364087238559228
+$ shift_+0 <f64> 0.713903290239263, 0.3019779583203535, 0.49590591145, 0.6218509437132613, 0.3172203556183103
+$ shift_+1 <f64> 0.013119772935249107, 0.040940069202514, 0.05995266017002046, 0.0946596553783268, 0.00015255335944535143
 
 
 ```
@@ -35,7 +35,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:kozak_bm_timing`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/kozak_bm_timing.csv`                                                                 |
-| Content                        | `sha256:2877dcd3d428807057bff8f1806a60dee34417bfa439fd3e95578bc289d1e70a` · 3,382 bytes · 50 rows · 4 columns                                                               |
+| Content                        | `sha256:157dd8cb48e076a0c17a03fa82014d08c9138b402f8eb15d0e47d3fb67654d61` · 3,428 bytes · 50 rows · 4 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 2 columns documented                                             |
 
@@ -68,7 +68,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

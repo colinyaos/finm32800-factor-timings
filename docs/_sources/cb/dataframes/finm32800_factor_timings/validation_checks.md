@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:27+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T00:01:59+00:00" title="2026-12-08 00:01 UTC">2026-12-08</time></p>
 ```
 
 
@@ -36,7 +36,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:validation_checks`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/validation_checks.csv`                                                                 |
-| Content                        | `sha256:47d20dc561f5ab373d333a180aa0714b56b6a90f2123f8bc276a15e520098832` · 2,751 bytes · 26 rows · 5 columns                                                               |
+| Content                        | `sha256:c4f15ade68cd3690c7b8fd7f55be4e19bf90d053b38aa41824520c1db530686a` · 2,778 bytes · 26 rows · 5 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 5 columns documented                                             |
 
@@ -69,7 +69,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../../index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
 | OS Compatibility                | Windows, Linux, macOS |

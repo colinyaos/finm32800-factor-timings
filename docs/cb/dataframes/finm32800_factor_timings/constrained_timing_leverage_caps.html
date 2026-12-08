@@ -491,7 +491,7 @@
                 <article class="bd-article">
                    <section class="tex2jax_ignore mathjax_ignore" id="dataframe-finm32800-factor-timings-constrained-timing-leverage-caps-constrained-timing-across-leverage-caps">
 <h1>Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:constrained_timing_leverage_caps</span></code> - Constrained Timing Across Leverage Caps<a class="headerlink" href="#dataframe-finm32800-factor-timings-constrained-timing-leverage-caps-constrained-timing-across-leverage-caps" title="Link to this heading">#</a></h1>
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:11+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p><p>Columns as in <code class="docutils literal notranslate"><span class="pre">constrained_timing</span></code>, <code class="docutils literal notranslate"><span class="pre">constraint</span></code> = <code class="docutils literal notranslate"><span class="pre">leverage</span></code>, one block per <code class="docutils literal notranslate"><span class="pre">cap</span></code>. The report’s leverage-cap table reads it.</p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:27+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p><p>Columns as in <code class="docutils literal notranslate"><span class="pre">constrained_timing</span></code>, <code class="docutils literal notranslate"><span class="pre">constraint</span></code> = <code class="docutils literal notranslate"><span class="pre">leverage</span></code>, one block per <code class="docutils literal notranslate"><span class="pre">cap</span></code>. The report’s leverage-cap table reads it.</p>
 <section id="dataframe-glimpse">
 <h2>DataFrame Glimpse<a class="headerlink" href="#dataframe-glimpse" title="Link to this heading">#</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Rows: 220
@@ -504,12 +504,12 @@ $ period               &lt;str&gt; '1974-2017', '1974-2017', '1974-2017', '1974-
 $ strategy             &lt;str&gt; 'factor_investing', 'market_timing', 'factor_timing', 'anomaly_timing', 'pure_anomaly_timing'
 $ gamma                &lt;f64&gt; 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762
 $ months               &lt;i64&gt; 528, 528, 528, 528, 528
-$ sharpe               &lt;f64&gt; 1.0314256906050425, 0.9102063596456367, 1.153799936936621, 1.1881185967480339, 0.6463081815188605
-$ information_ratio    &lt;f64&gt; null, -0.1292464502185857, 0.537077199726956, 0.611752535918606, 0.554510888323233
-$ volatility           &lt;f64&gt; 0.0340482903634139, 0.04070057011162806, 0.03841636787705853, 0.03585762030624974, 0.032831138436051954
-$ certainty_equivalent &lt;f64&gt; 0.02770853439284638, 0.026457922319456227, 0.0348918999470085, 0.034384924775873, 0.014329581914803569
-$ model_utility        &lt;f64&gt; 0.7096062968342595, 0.741111347171152, 0.9393892002913465, 0.9154966949956773, 0.538245780323044
-$ mean_gross_exposure  &lt;f64&gt; 0.9999999999968177, 0.999999999982468, 0.9999999999796365, 0.9999999999857637, 0.9993632890215977
+$ sharpe               &lt;f64&gt; 1.0314256906050425, 0.910206359644899, 1.1537999369424468, 1.1881185967595485, 0.6463081815180647
+$ information_ratio    &lt;f64&gt; null, -0.129246450220442, 0.537077199736832, 0.611752535937657, 0.5545108883226577
+$ volatility           &lt;f64&gt; 0.0340482903634139, 0.04070057011162302, 0.03841636787708344, 0.03585762030623383, 0.0328311384360374
+$ certainty_equivalent &lt;f64&gt; 0.027708534392846373, 0.026457922319424232, 0.0348918999472488, 0.03438492477627425, 0.014329581914774143
+$ model_utility        &lt;f64&gt; 0.7096062968342597, 0.7411113471711523, 0.9393892002913465, 0.915496694995678, 0.538245780323044
+$ mean_gross_exposure  &lt;f64&gt; 0.9999999999968174, 0.999999999982469, 0.9999999999796356, 0.999999999985765, 0.9993632890215967
 $ binding_share        &lt;f64&gt; 1.0, 1.0, 1.0, 1.0, 0.990530303030303
 </pre></div>
 </div>
@@ -531,7 +531,7 @@ $ binding_share        &lt;f64&gt; 1.0, 1.0, 1.0, 1.0, 0.990530303030303
 <td><p><code class="docutils literal notranslate"><span class="pre">./_output/constrained_timing_leverage_caps.csv</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Content</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">sha256:2ad89aa2dfe456cbe93c6dcc22ba586c4cd2a7271d4eebf8547a2abbbe21ca40</span></code> · 43,482 bytes · 220 rows · 15 columns</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256:cbe0e938528a31b6eab934a2656e85978a5c230ac825d1c9761bd824d2feff58</span></code> · 43,574 bytes · 220 rows · 15 columns</p></td>
 </tr>
 <tr class="row-odd"><td><p>Built by</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">doit</span></code> in <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings</span></code></p></td>
@@ -600,7 +600,7 @@ $ binding_share        &lt;f64&gt; 1.0, 1.0, 1.0, 1.0, 0.990530303030303
 <td><p>Colin Yao</p></td>
 </tr>
 <tr class="row-even"><td><p>Contributors</p></td>
-<td><p>Colin Yao</p></td>
+<td><p>Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu</p></td>
 </tr>
 <tr class="row-odd"><td><p>Repository</p></td>
 <td><p><a class="github reference external" href="https://github.com/colinyaos/finm32800-factor-timings">colinyaos/finm32800-factor-timings</a></p></td>

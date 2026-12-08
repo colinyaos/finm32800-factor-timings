@@ -3,7 +3,27 @@ FINM 32800 Final Project: Factor Timing
 
 ## About this project
 
-Factor timing paper replication
+We replicate Haddad, Kozak and Santosh (2020), "Factor Timing" (*The Review
+of Financial Studies* 33(5), 1980-2018), update it to December 2025, and
+extend it to portfolios under leverage, risk and short-sale constraints.
+
+The paper shows two things:
+
+- The book-to-market spreads of the market and of the five largest
+  principal components of 50 stock-market anomalies predict their returns.
+- Timing them nearly doubles a mean-variance investor's expected utility.
+
+Every exhibit (Tables 1-3 and 5-8, Figures 1-2) is computed on two inputs:
+
+- the authors' own decile portfolios, which tests our code;
+- decile portfolios we build from CRSP and Compustat, which tests our data.
+
+The pipeline runs from the raw WRDS and public data pulls to the written
+report and this site, with one `doit` command.
+
+See the Project Overview for the results at a glance and the team, Goals
+for our success criteria, Data Sources for every dataset, and Methodology
+for how each exhibit is built and where we depart from the paper.
 
 ## Update
 

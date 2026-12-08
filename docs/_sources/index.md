@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-08T18:03:05+00:00" title="2026-12-08 18:03 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-08T19:46:15+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time></p>
 ```
 
 
@@ -116,10 +116,10 @@ cb/files/finm32800_factor_timings/report.md
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](./index.md)              |
 | Maintainer                      | Colin Yao               |
-| Contributors                    | Colin Yao |
+| Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |
-| Date of Last Code Update        | 2026-12-08 18:03:05 UTC           |
+| Date of Last Code Update        | 2026-12-08 19:46:15 UTC           |
 | OS Compatibility                | Windows, Linux, macOS |
 | Linked Dataframes               |  [finm32800_factor_timings:anomaly_portfolios](cb/dataframes/finm32800_factor_timings/anomaly_portfolios.md)<br>  [finm32800_factor_timings:anomaly_summary](cb/dataframes/finm32800_factor_timings/anomaly_summary.md)<br>  [finm32800_factor_timings:bw_sentiment](cb/dataframes/finm32800_factor_timings/bw_sentiment.md)<br>  [finm32800_factor_timings:compustat_annual](cb/dataframes/finm32800_factor_timings/compustat_annual.md)<br>  [finm32800_factor_timings:compustat_annual_clean](cb/dataframes/finm32800_factor_timings/compustat_annual_clean.md)<br>  [finm32800_factor_timings:compustat_quarterly](cb/dataframes/finm32800_factor_timings/compustat_quarterly.md)<br>  [finm32800_factor_timings:compustat_quarterly_clean](cb/dataframes/finm32800_factor_timings/compustat_quarterly_clean.md)<br>  [finm32800_factor_timings:compustat_short_interest](cb/dataframes/finm32800_factor_timings/compustat_short_interest.md)<br>  [finm32800_factor_timings:constrained_timing](cb/dataframes/finm32800_factor_timings/constrained_timing.md)<br>  [finm32800_factor_timings:constrained_timing_allocations](cb/dataframes/finm32800_factor_timings/constrained_timing_allocations.md)<br>  [finm32800_factor_timings:constrained_timing_leverage_caps](cb/dataframes/finm32800_factor_timings/constrained_timing_leverage_caps.md)<br>  [finm32800_factor_timings:constrained_timing_monthly](cb/dataframes/finm32800_factor_timings/constrained_timing_monthly.md)<br>  [finm32800_factor_timings:crsp_compustat_link](cb/dataframes/finm32800_factor_timings/crsp_compustat_link.md)<br>  [finm32800_factor_timings:crsp_compustat_monthly](cb/dataframes/finm32800_factor_timings/crsp_compustat_monthly.md)<br>  [finm32800_factor_timings:crsp_daily_index](cb/dataframes/finm32800_factor_timings/crsp_daily_index.md)<br>  [finm32800_factor_timings:crsp_daily_stock](cb/dataframes/finm32800_factor_timings/crsp_daily_stock.md)<br>  [finm32800_factor_timings:crsp_index](cb/dataframes/finm32800_factor_timings/crsp_index.md)<br>  [finm32800_factor_timings:crsp_monthly_clean](cb/dataframes/finm32800_factor_timings/crsp_monthly_clean.md)<br>  [finm32800_factor_timings:crsp_monthly_stock](cb/dataframes/finm32800_factor_timings/crsp_monthly_stock.md)<br>  [finm32800_factor_timings:daily_characteristics](cb/dataframes/finm32800_factor_timings/daily_characteristics.md)<br>  [finm32800_factor_timings:extension_ir](cb/dataframes/finm32800_factor_timings/extension_ir.md)<br>  [finm32800_factor_timings:extension_real_time](cb/dataframes/finm32800_factor_timings/extension_real_time.md)<br>  [finm32800_factor_timings:fama_french_factors](cb/dataframes/finm32800_factor_timings/fama_french_factors.md)<br>  [finm32800_factor_timings:fama_french_factors_daily](cb/dataframes/finm32800_factor_timings/fama_french_factors_daily.md)<br>  [finm32800_factor_timings:ff49_sic](cb/dataframes/finm32800_factor_timings/ff49_sic.md)<br>  [finm32800_factor_timings:figure1](cb/dataframes/finm32800_factor_timings/figure1.md)<br>  [finm32800_factor_timings:figure2](cb/dataframes/finm32800_factor_timings/figure2.md)<br>  [finm32800_factor_timings:filter_counts](cb/dataframes/finm32800_factor_timings/filter_counts.md)<br>  [finm32800_factor_timings:filter_log_compustat](cb/dataframes/finm32800_factor_timings/filter_log_compustat.md)<br>  [finm32800_factor_timings:filter_log_crsp](cb/dataframes/finm32800_factor_timings/filter_log_crsp.md)<br>  [finm32800_factor_timings:fred_macro](cb/dataframes/finm32800_factor_timings/fred_macro.md)<br>  [finm32800_factor_timings:french_deciles](cb/dataframes/finm32800_factor_timings/french_deciles.md)<br>  [finm32800_factor_timings:french_value_bm](cb/dataframes/finm32800_factor_timings/french_value_bm.md)<br>  [finm32800_factor_timings:kozak_bm_timing](cb/dataframes/finm32800_factor_timings/kozak_bm_timing.md)<br>  [finm32800_factor_timings:kozak_comparison](cb/dataframes/finm32800_factor_timings/kozak_comparison.md)<br>  [finm32800_factor_timings:kozak_managed_portfolios](cb/dataframes/finm32800_factor_timings/kozak_managed_portfolios.md)<br>  [finm32800_factor_timings:kozak_signal_comparison](cb/dataframes/finm32800_factor_timings/kozak_signal_comparison.md)<br>  [finm32800_factor_timings:kozak_signals](cb/dataframes/finm32800_factor_timings/kozak_signals.md)<br>  [finm32800_factor_timings:macro_monthly](cb/dataframes/finm32800_factor_timings/macro_monthly.md)<br>  [finm32800_factor_timings:replication_summary](cb/dataframes/finm32800_factor_timings/replication_summary.md)<br>  [finm32800_factor_timings:table1](cb/dataframes/finm32800_factor_timings/table1.md)<br>  [finm32800_factor_timings:table2](cb/dataframes/finm32800_factor_timings/table2.md)<br>  [finm32800_factor_timings:table3](cb/dataframes/finm32800_factor_timings/table3.md)<br>  [finm32800_factor_timings:table5](cb/dataframes/finm32800_factor_timings/table5.md)<br>  [finm32800_factor_timings:table6](cb/dataframes/finm32800_factor_timings/table6.md)<br>  [finm32800_factor_timings:table7](cb/dataframes/finm32800_factor_timings/table7.md)<br>  [finm32800_factor_timings:table8](cb/dataframes/finm32800_factor_timings/table8.md)<br>  [finm32800_factor_timings:timing_bootstrap](cb/dataframes/finm32800_factor_timings/timing_bootstrap.md)<br>  [finm32800_factor_timings:validation_checks](cb/dataframes/finm32800_factor_timings/validation_checks.md)<br>  |
 
@@ -133,7 +133,27 @@ doit
 
 ## About this project
 
-Factor timing paper replication
+We replicate Haddad, Kozak and Santosh (2020), "Factor Timing" (*The Review
+of Financial Studies* 33(5), 1980-2018), update it to December 2025, and
+extend it to portfolios under leverage, risk and short-sale constraints.
+
+The paper shows two things:
+
+- The book-to-market spreads of the market and of the five largest
+  principal components of 50 stock-market anomalies predict their returns.
+- Timing them nearly doubles a mean-variance investor's expected utility.
+
+Every exhibit (Tables 1-3 and 5-8, Figures 1-2) is computed on two inputs:
+
+- the authors' own decile portfolios, which tests our code;
+- decile portfolios we build from CRSP and Compustat, which tests our data.
+
+The pipeline runs from the raw WRDS and public data pulls to the written
+report and this site, with one `doit` command.
+
+See the Project Overview for the results at a glance and the team, Goals
+for our success criteria, Data Sources for every dataset, and Methodology
+for how each exhibit is built and where we depart from the paper.
 
 ## Update
 

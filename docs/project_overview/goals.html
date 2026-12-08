@@ -476,7 +476,8 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">Objectives</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#success-criteria">Success Criteria</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#success-criteria">Success criteria</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-we-stand">Where we stand</a></li>
 </ul>
             </nav>
         </div>
@@ -491,16 +492,152 @@
 <h1>Goals<a class="headerlink" href="#goals" title="Link to this heading">#</a></h1>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p><strong>Replicate the paper’s exhibits.</strong> These are Tables 1-3 and 5-8 and
+Figures 1-2 of Haddad, Kozak and Santosh (2020), over the paper’s sample
+(January 1974 to December 2017):</p>
 <ul class="simple">
-<li><p>Define the key objectives of this project here.</p></li>
+<li><p>the factor structure of the 50 anomalies (Table 1);</p></li>
+<li><p>how well each principal component (PC) is predicted by its own
+book-to-market spread (Table 2, Figure 1);</p></li>
+<li><p>the implied forecasts of the individual anomalies (Table 3);</p></li>
+<li><p>alternative forecasting methods (Table 5);</p></li>
+<li><p>the economic value of timing (Table 6);</p></li>
+<li><p>the variance of the stochastic discount factor (SDF) and how it moves
+with the economy (Tables 7-8, Figure 2).</p></li>
 </ul>
+<p>The paper’s Table 4 is outside our plan.</p>
+</li>
+<li><p><strong>Separate code from data.</strong> Run every exhibit on two inputs:</p>
+<ul class="simple">
+<li><p>the authors’ own decile portfolios, posted by Serhiy Kozak, so any
+gap is in our code;</p></li>
+<li><p>portfolios we build from raw CRSP and Compustat data, so any further
+gap is in our data.</p></li>
+</ul>
+</li>
+<li><p><strong>Build the 50 anomalies from raw data.</strong> Every month from 1974, sort
+stocks into deciles on 50 characteristics with NYSE breakpoints. Record
+each decile’s value-weighted return, book-to-market, market equity, firm
+count and average characteristic.</p></li>
+<li><p><strong>Update to 2025.</strong> Rerun every exhibit on our portfolios through
+December 2025. The paper’s method and its 1974-1995 estimation window
+stay fixed, so 2018-2025 is genuinely new, post-publication data.</p></li>
+<li><p><strong>Extend to constrained investors.</strong> Solve the paper’s optimal timing
+portfolio under a leverage cap, a fixed volatility budget, and no
+short-selling of stocks. Ask whether timing still beats static factor
+investing under the same constraint.</p></li>
+<li><p><strong>Make it reproducible.</strong> One command (<code class="docutils literal notranslate"><span class="pre">doit</span></code>) rebuilds everything, from
+the raw data pulls to the report and this site. It comes with unit
+tests, data validation checks and a pinned environment.</p></li>
+</ol>
 </section>
 <section id="success-criteria">
-<h2>Success Criteria<a class="headerlink" href="#success-criteria" title="Link to this heading">#</a></h2>
+<h2>Success criteria<a class="headerlink" href="#success-criteria" title="Link to this heading">#</a></h2>
+<p>We wrote down what would count as success <strong>before</strong> producing the results
+it judges, and we report every result whether or not it passes.</p>
+<ul>
+<li><p><strong>Replication tolerances</strong> (<code class="docutils literal notranslate"><span class="pre">src/replication_targets.py</span></code>, step 15 of
+<code class="docutils literal notranslate"><span class="pre">replication_TODO.md</span></code>). These were committed before any table after the
+data was computed. Each table has the paper’s numbers and two levels of
+tolerance:</p>
 <ul class="simple">
-<li><p>What does a successful outcome look like?</p></li>
-<li><p>How will you know when the project is complete?</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;kozak&quot;</span></code>, tight: on the authors’ deciles our code should reproduce the
+printed numbers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;ours&quot;</span></code>, looser: on our own portfolios the conclusions should hold
+(signs, significance, orderings) even where the digits differ.</p></li>
 </ul>
+<p>Examples:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Table</p></th>
+<th class="head"><p>Target</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Table 1</p></td>
+<td><p>PC variance shares</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 2</p></td>
+<td><p>Signs and significance of the own-bm predictors</p></td>
+</tr>
+<tr class="row-even"><td><p>Table 3</p></td>
+<td><p>Total out-of-sample R² above zero</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 6</p></td>
+<td><p>Ranking of the strategies’ Sharpe ratios</p></td>
+</tr>
+<tr class="row-even"><td><p>Table 7</p></td>
+<td><p>Ordering of the SDF variances</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 8</p></td>
+<td><p>The paper’s significant signs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li><p><strong>Data validation thresholds</strong> (<code class="docutils literal notranslate"><span class="pre">src/validate_data.py</span></code>). Each was fixed
+before its check was first run:</p>
+<ul class="simple">
+<li><p>our market return against Fama-French’s;</p></li>
+<li><p>our size, value and momentum deciles against Kenneth French’s;</p></li>
+<li><p>the identities every portfolio must satisfy;</p></li>
+<li><p>each of the 50 anomalies against Kozak’s deciles: every decile’s return
+correlates at least 0.95, and the long-short return and log bm spread at
+least 0.90.</p></li>
+</ul>
+</li>
+<li><p><strong>Extension criteria</strong> (README, “Extension”), fixed on 2026-12-06:</p>
+<ul class="simple">
+<li><p>Primary measure: the out-of-sample information ratio of factor timing
+over factor investing <em>under the same constraint</em>. A constraint removes
+timing’s value if this is at or below zero, and weakens it if it falls
+below the unconstrained portfolio’s.</p></li>
+<li><p>Uncertainty: 95% intervals from a circular block bootstrap.</p></li>
+</ul>
+</li>
+<li><p><strong>Known failures are recorded, not hidden.</strong> A target we miss keeps its
+original tolerance, and the reason is written down:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">compare_kozak.KNOWN_FAILURES</span></code> for the anomalies;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">table8.KNOWN_FAILURES</span></code> for Table 8;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">replication_departures.md</span></code> for every choice that departs from the
+paper.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="where-we-stand">
+<h2>Where we stand<a class="headerlink" href="#where-we-stand" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Goal</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Replication on Kozak’s deciles</p></td>
+<td><p>Reproduced. One recorded failure: in Table 8, market timing’s coefficient on market volatility is −0.08 against the paper’s +0.30.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Replication on our build</p></td>
+<td><p>Conclusions hold in sample. Out of sample, timing’s value is much smaller: Table 6’s factor timing information ratio is 0.03, against the paper’s 0.42.</p></td>
+</tr>
+<tr class="row-even"><td><p>50 anomalies from raw data</p></td>
+<td><p>Built and validated: 39 of 50 match Kozak’s long-short returns, 14 of 50 his bm spreads. 18 of 21 data checks pass.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Update to 2025</p></td>
+<td><p>Done for every exhibit except Table 1, which is unchanged by construction. Table 8 runs to 2019 only, where its macro data end.</p></td>
+</tr>
+<tr class="row-even"><td><p>Constrained extension</p></td>
+<td><p>Done, with bootstrap intervals, on the paper’s sample, after publication, and in real time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reproducibility</p></td>
+<td><p>One <code class="docutils literal notranslate"><span class="pre">doit</span></code> run. The WRDS pulls need a subscription; every other source is public.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 
@@ -554,7 +691,8 @@
   <nav class="bd-toc-nav page-toc">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">Objectives</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#success-criteria">Success Criteria</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#success-criteria">Success criteria</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-we-stand">Where we stand</a></li>
 </ul>
   </nav></div>
 

@@ -867,6 +867,22 @@ def task_run_pytest():
 
 
 
+def task_chart_html():
+    """Wrap each chart PNG in a self-contained HTML page, the form ChartBook embeds"""
+    import chart_html
+
+    return {
+        "actions": ["python ./src/chart_html.py"],
+        "targets": [OUTPUT_DIR / f"{name}.html" for name in chart_html.CHARTS],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/chart_html.py",
+            *[OUTPUT_DIR / f"{name}.png" for name in chart_html.CHARTS],
+        ],
+        "clean": True,
+    }
+
+
 def task_chartbook_docs():
     """Render the pipeline site after its data and charts have been built."""
     return {
