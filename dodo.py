@@ -140,6 +140,50 @@ def task_pull():
         "file_dep": ["./src/settings.py", "./src/pull_compustat.py"],
         "clean": [],
     }
+    yield {
+        "name": "macro",
+        "doc": "Pull FRED (incl. NBER recessions), cay, CIV and CAPE (no key needed)",
+        "actions": [
+            "python ./src/settings.py",
+            "python ./src/pull_macro.py",
+        ],
+        "targets": [
+            DATA_DIR / "macro" / name
+            for name in [
+                "fred_macro.parquet",
+                "cay_current.csv",
+                "civ_time_series.xlsx",
+                "ie_data.xls",
+            ]
+        ],
+        "file_dep": ["./src/settings.py", "./src/pull_macro.py"],
+        "clean": [],
+    }
+
+
+def task_macro():
+    """Monthly macro variables and NBER recessions for Table 8 and Figure 2"""
+    return {
+        "actions": ["python ./src/macro.py"],
+        "targets": [DATA_DIR / "macro_monthly.parquet"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/preprocessing.py",
+            "./src/pull_crsp.py",
+            "./src/pull_macro.py",
+            "./src/pull_sentiment.py",
+            "./src/table5.py",  # its SENTIMENT_INDEX picks the series
+            "./src/macro.py",
+            DATA_DIR / "CRSP_MSIX.parquet",
+            DATA_DIR / "CRSP_daily_index.parquet",
+            DATA_DIR / "bw_sentiment.parquet",
+            DATA_DIR / "macro" / "fred_macro.parquet",
+            DATA_DIR / "macro" / "cay_current.csv",
+            DATA_DIR / "macro" / "civ_time_series.xlsx",
+            DATA_DIR / "macro" / "ie_data.xls",
+        ],
+        "clean": True,
+    }
 
 
 def task_pull_sentiment():
@@ -449,6 +493,39 @@ def task_table7():
         "actions": ["python ./src/table7.py"],
         "targets": [OUTPUT_DIR / "table7.csv", OUTPUT_DIR / "table7.tex"],
         "file_dep": [*REPLICATION_FILE_DEP, "./src/timing.py", "./src/table7.py"],
+        "clean": True,
+    }
+
+
+MACRO_FILE_DEP = [
+    "./src/timing.py",
+    "./src/macro.py",
+    "./src/table8.py",
+    DATA_DIR / "macro_monthly.parquet",
+]
+
+
+def task_table8():
+    """Table 8: SDF variance on the macro variables, Kozak's deciles and ours"""
+    return {
+        "actions": ["python ./src/table8.py"],
+        "targets": [OUTPUT_DIR / "table8.csv", OUTPUT_DIR / "table8.tex"],
+        "file_dep": [*REPLICATION_FILE_DEP, *MACRO_FILE_DEP],
+        "clean": True,
+    }
+
+
+def task_figure2():
+    """Figure 2: conditional SDF variance, factor and market timing, recessions"""
+    return {
+        "actions": ["python ./src/figure2.py"],
+        "targets": [
+            OUTPUT_DIR / "figure2.csv",
+            OUTPUT_DIR / "figure2.png",
+            OUTPUT_DIR / "figure2.pdf",
+            OUTPUT_DIR / "figure2_caption.txt",
+        ],
+        "file_dep": [*REPLICATION_FILE_DEP, *MACRO_FILE_DEP, "./src/figure2.py"],
         "clean": True,
     }
 

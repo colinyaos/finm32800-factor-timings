@@ -40,6 +40,12 @@ their owners to test (the paper's numbers are recorded beside them):
   ratio 0.87 against 0.76 in the paper).
 - Table 7: timing the factors raises the SDF's variance above timing the
   market alone (average conditional variance 2.96 against 1.71).
+- Table 8: the SDF's variance relates to economic conditions with the
+  paper's signs, wherever the paper finds the relation significant
+  (``table8_checks``).
+- Figure 2: the factor timing SDF's variance is higher in recessions
+  than in expansions (4.9 against 2.7), and the market timing SDF's is
+  less volatile than the factor timing SDF's (SD 0.29 against 2.17).
 
 Each ``*_checks`` function returns a table with one row per check:
 ``check | value | target | passes``. Percentages are in percent (4.8 is
@@ -174,6 +180,35 @@ PAPER_TABLE7 = pd.DataFrame(
     columns=TABLE7_ESTIMATES,
 )
 
+# Table 8: univariate regressions of the SDF variance on each (standardized)
+# macro variable: the coefficient and the absolute t-statistic, for the factor
+# timing SDF (``ft_*``) and the macro market timing SDF (``mt_*``), p. 2010
+TABLE8_VARIABLES = [
+    "dp",
+    "gdp_growth",
+    "mkt_vol",
+    "sentiment",
+    "civ",
+    "cay",
+    "term_spread",
+    "inflation",
+]
+TABLE8_COLUMNS = ["ft_coef", "ft_t", "mt_coef", "mt_t"]
+PAPER_TABLE8 = pd.DataFrame(
+    [
+        [-0.01, 0.03, 0.22, 2.86],
+        [-0.37, 1.60, -0.34, 4.93],
+        [0.44, 2.48, 0.30, 5.37],
+        [-0.15, 0.60, -0.25, 3.35],
+        [0.49, 2.19, -0.07, 0.97],
+        [-0.42, 1.79, 0.23, 3.00],
+        [-0.53, 2.36, 0.24, 3.35],
+        [0.75, 3.26, 0.01, 0.08],
+    ],
+    index=TABLE8_VARIABLES,
+    columns=TABLE8_COLUMNS,
+)
+
 ########################################################################################
 ## Tolerances, fixed before any results (see the module docstring for the reasons)
 ########################################################################################
@@ -202,6 +237,25 @@ TABLE2_TOLERANCES = {
 
 TABLE3_MIN_TOTAL_OOS_R2 = 0.0  # total OOS R2 (%) above this
 FIGURE1_TOP_PCS = 5  # the "large" PCs of Figure 1: the five the paper times
+
+# Table 8: a coefficient is held to the paper's sign when the paper's |t| is
+# above this (5%, two-sided). Kozak's deciles: both columns. Our build: the
+# factor timing column only, the paper's own finding; the market timing
+# column is "somewhat mechanical" (p. 2010) and its signs come from the
+# macro data, which are the same for both sources.
+TABLE8_SIGNIFICANT_T = 1.96
+TABLE8_TOLERANCES = {"kozak": ("ft", "mt"), "ours": ("ft",)}
+
+# Figure 2 (Section 4.2-4.3): the factor timing SDF's variance averages 4.9
+# in NBER recessions and 2.7 in expansions (p. 2009); its SD is 2.17, the
+# macro market timing SDF's 0.29 (p. 2008). Both claims are qualitative,
+# so both levels hold the same bar: the ordering, not the digits.
+PAPER_FIGURE2 = {
+    "ft_recession_mean": 4.9,
+    "ft_expansion_mean": 2.7,
+    "ft_sd": 2.17,
+    "mt_sd": 0.29,
+}
 
 
 ########################################################################################
@@ -377,5 +431,76 @@ def table7_checks(mean_var):
                 f"> market timing ({market:.2f})",
                 timing > market,
             )
+        ]
+    )
+
+
+def table8_checks(table8, level):
+    """Table 8: the paper's significant coefficients keep their sign.
+
+    ``table8`` has the layout of ``PAPER_TABLE8``: one row per variable of
+    ``TABLE8_VARIABLES``, columns ``ft_coef`` and ``mt_coef`` at least. For
+    each column the level checks (``TABLE8_TOLERANCES``), every variable
+    whose paper |t| is above ``TABLE8_SIGNIFICANT_T`` must have the paper's
+    sign. Insignificant coefficients are not checked: their sign is noise.
+    """
+    require_level(level)
+    labels = {"ft": "factor timing", "mt": "market timing"}
+    rows = []
+    for col in TABLE8_TOLERANCES[level]:
+        significant = PAPER_TABLE8[f"{col}_t"] > TABLE8_SIGNIFICANT_T
+        for var in PAPER_TABLE8.index[significant]:
+            coef = table8.loc[var, f"{col}_coef"]
+            paper = PAPER_TABLE8.loc[var, f"{col}_coef"]
+            rows.append(
+                check(
+                    f"Table 8 {labels[col]}, {var} coefficient sign",
+                    coef,
+                    f"same sign as {paper}",
+                    np.sign(coef) == np.sign(paper),
+                )
+            )
+    return pd.DataFrame(rows)
+
+
+def figure2_checks(variances, recession, level):
+    """Figure 2: the SDF's variance is higher in recessions, and timing the
+    factors makes it far more volatile than timing the market.
+
+    ``variances`` has columns ``ft`` (factor timing) and ``mt`` (macro market
+    timing), one row per month; ``recession`` is 1 in NBER recession months
+    and 0 otherwise, on the same rows. Two checks, at both levels:
+
+    - the factor timing variance averages more in recession months than in
+      expansion months (paper 4.9 against 2.7);
+    - the market timing variance has a smaller SD than the factor timing
+      variance (paper 0.29 against 2.17).
+
+    The second check is not blind: the Table 8 runs had already shown the
+    two SDs (0.76 against 2.14 on Kozak's deciles, with ``SENT_ORTH``) when
+    it was written. The first had not been computed.
+    """
+    require_level(level)
+    in_recession = recession.astype(bool)
+    ft = variances["ft"]
+    rec, exp = ft[in_recession].mean(), ft[~in_recession].mean()
+    ft_sd, mt_sd = ft.std(), variances["mt"].std()
+    paper = PAPER_FIGURE2
+    return pd.DataFrame(
+        [
+            check(
+                "Figure 2 factor timing SDF variance, recessions",
+                rec,
+                f"> expansions ({exp:.2f}); paper "
+                f"{paper['ft_recession_mean']} vs {paper['ft_expansion_mean']}",
+                rec > exp,
+            ),
+            check(
+                "Figure 2 SD of market timing SDF variance",
+                mt_sd,
+                f"< factor timing ({ft_sd:.2f}); paper "
+                f"{paper['mt_sd']} vs {paper['ft_sd']}",
+                mt_sd < ft_sd,
+            ),
         ]
     )

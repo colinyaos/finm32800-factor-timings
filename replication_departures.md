@@ -427,3 +427,122 @@ gaps:
   (section 5). Our build gives 0.24% and 0.37%, above the paper but in
   line with its conclusion: sentiment forecasts the anomalies far less
   well than their bm spreads (row 2: 1.14% on our build).
+
+## 9. Table 8, Figure 2 and the macro variables (choices the paper leaves open)
+
+Table 8 regresses the SDF's variance on macro variables, and Figure 2 plots
+it with recessions shaded; the notes and Sections 4.2-4.3 define the
+variables only by name. Set in `src/pull_macro.py`, `src/macro.py`,
+`src/table8.py` and `src/figure2.py`. Numbers are on Kozak's deciles unless
+stated.
+
+### The macro variables
+
+- **Sentiment:** the index Table 5 uses (`table5.SENTIMENT_INDEX`, `SENT`,
+  from `pull_sentiment.py`), so both tables use one series; its vintage and
+  the choice of `SENT` are in section 5. With `SENT` instead of `SENT_ORTH`,
+  which we used first, Table 8's sentiment coefficients move closer to the
+  paper's (factor timing -0.17 against -0.23, paper -0.15; market timing
+  -0.15 against -0.12, paper -0.25) and no check changes.
+- **Definitions:** D/P is the last 12 months' dividends of the CRSP
+  value-weighted index over its level; market volatility the SD of the
+  month's daily CRSP value-weighted returns, annualized; GDP growth
+  four-quarter real GDP growth and inflation 12-month CPI inflation (the
+  paper: "years of lower GDP growth", "last year's inflation"); term
+  premium GS10 minus TB3MS; corporate spread BAA minus AAA. cay is
+  Lettau's current vintage, CIV Herskovic's posted series (to 2020-06).
+  Today's vintages of GDP, CPI and cay are revised from the paper's.
+- **Timing:** each variable enters the row of month m with its value for
+  month m-1, known when the month-m portfolio is formed, like the bm
+  predictors (section 6) and Table 5's sentiment (section 5). Quarterly GDP
+  and cay are dated at the quarter's last month and carried through the
+  next two; no publication lag is added, as the paper states none.
+- **Standardization:** "We standardized these variables": each macro
+  variable is standardized over 1974-2017; the SDF variance is left in its
+  units (annualized, as in Table 7), so a coefficient is the change in SDF
+  variance per SD of the variable.
+- **CIV orthogonalized to market volatility** (the note): residual of a
+  regression of CIV on market volatility over the 1974-2017 regression
+  sample.
+
+### The two SDFs
+
+- **Factor timing:** Table 7's in-sample series, 1974-2017 (mean 2.93, SD
+  2.14; paper 2.96, 2.17).
+- **Market timing:** the seven predictors of the market in Table 8's note
+  (D/P, market volatility, term spread, corporate spread, cay, GDP growth,
+  sentiment) in one in-sample OLS; the PCs' expected returns at their
+  means. The covariance matrix is Table 7's (factor timing forecast
+  residuals), so only expected returns differ. Figure 2's note adds CAPE
+  E/P as an eighth predictor; we follow Table 8's note (CAPE E/P is built
+  in `macro.py` but not used). With CAPE E/P, the market timing
+  coefficients as a whole move no closer to the paper's (mean gap 0.113
+  against 0.111: six move slightly closer, but CIV moves well away, 0.26
+  against the paper's -0.07), the variance's SD rises from 0.77 to 0.84
+  (paper 0.29), and market volatility stays negative (-0.07).
+
+### t-statistics: Newey-West with 6 lags, inferred from the data
+
+The paper does not say which t-statistic Table 8 reports. **Table 2 keeps
+the 24 lags its footnote 14 states; Table 8's lag is stated nowhere, so we
+chose it on Kozak's deciles**, comparing our absolute t-statistics with
+the paper's:
+
+| Standard error | FT mean \|gap\| | FT mean gap | FT median \|log ratio\| | MT mean \|gap\| | Significance agrees (FT / MT, of 8) |
+|---|---|---|---|---|---|
+| OLS | 2.72 | +2.72 | 0.91 | 3.17 | 6 / 7 |
+| Newey-West 6 | **0.30** | -0.21 | **0.21** | 1.23 | 6 / 6 |
+| Newey-West 12 | 0.57 | -0.51 | 0.40 | 1.24 | 5 / 7 |
+| Newey-West 24 | 0.74 | -0.69 | 0.58 | 1.30 | 4 / 6 |
+
+With 6 lags the factor timing t-statistics, the paper's own result, are
+0.30 from the paper's on average (GDP growth 1.55 against 1.60, term
+premium 2.40 against 2.36, sentiment 0.43 against 0.60, inflation 2.53
+against 3.26). Plain OLS overstates every t two- to threefold, as expected
+of a persistent SDF variance, so the paper corrects for autocorrelation
+somehow. Caveats:
+
+- the lag is **inferred by matching the paper**, like the predictor lag of
+  section 6, not taken from it;
+- 6 is **the best of the four tried** (OLS, 6, 12, 24), not a fitted
+  optimum over every lag;
+- no choice fixes the market timing column (about 1.2 off), whose gaps
+  come from the coefficients, not the standard errors;
+- the lag does not affect `table8_checks`, which use the paper's
+  significance, not ours.
+
+### Table 8 result
+
+The factor timing coefficients are close to the paper's (market
+volatility 0.50 against 0.44, CIV 0.49 against 0.49, term premium -0.57
+against -0.53, inflation 0.68 against 0.75, GDP growth -0.36 against
+-0.37, cay -0.41 against -0.42, sentiment -0.17 against -0.15), and every
+significant factor timing sign of the paper holds on both sources. One
+check of `table8_checks` fails, on both sources: the market timing SDF's
+coefficient on market volatility is -0.08 (|t| 1.17) against the paper's
++0.30. In our multivariate market forecast, volatility enters negatively
+(-0.50% a month per SD, holding the other six fixed), so volatile months
+get lower forecasts, and the market timing variance rises with the
+forecast. The paper's market timing variance (SD 0.29 in the text) must
+move almost one for one with volatility; ours has SD 0.77 and does not.
+Adding CAPE E/P (Figure 2's predictors) does not change this. Recorded in
+`table8.KNOWN_FAILURES`; the target was not changed.
+
+### Figure 2
+
+- **Recessions:** FRED `USREC`, the NBER indicator. Not lagged: the
+  variance in row m is the conditional variance for month m, so it is
+  shaded, and counted as a recession month in `figure2_checks`, when month
+  m is a recession month.
+- **Series:** the two of Table 8 (above), 1974-2017, in sample.
+- **Checks** (`figure2_checks`, written before the first Figure 2 run):
+  the factor timing variance is higher in recessions than in expansions
+  (paper 4.9 against 2.7), and the market timing variance is less volatile
+  than the factor timing variance (paper SD 0.29 against 2.17). The second
+  is **not blind**: the Table 8 runs had already shown the two SDs when it
+  was written. The first had not been computed.
+- **Result:** both pass on both sources. Kozak's deciles: 4.71 in
+  recessions against 2.65 in expansions; SD 2.14 against 0.77. Our build:
+  3.86 against 2.45; SD 1.48 against 0.75. Our market timing variance is
+  far less volatile than factor timing's, as in the paper, but about 2.6
+  times as volatile as the paper's 0.29 (the same gap as in Table 8).
