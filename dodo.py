@@ -628,6 +628,12 @@ def task_constrained_timing_report():
 
 
 REPORT_PANELS = [
+    "table1_paper",
+    "table2_paper",
+    "table5_paper",
+    "table6_paper",
+    "table7_paper",
+    "table8_paper",
     "table1_replication",
     "table2_replication",
     "table2_update",
@@ -642,21 +648,67 @@ REPORT_PANELS = [
     "table8_update",
     "extension_ir",
     "extension_real_time",
+    "leverage_caps",
+    "validation_checks",
+    "filter_counts",
+    "anomalies",
+    "replication_checks",
+    "captions",
 ]
 
 
 def task_report_exhibits():
-    """The report's table panels, from the tables' and the extension's CSVs"""
+    """The report's table panels and generated captions, from the pipeline's CSVs"""
     tables = ["table1", "table2", "table3", "table5", "table6", "table7", "table8"]
+    checks = ["validation_checks", "filter_counts", "anomaly_summary"]
     return {
         "actions": ["python ./src/report_exhibits.py"],
         "targets": [OUTPUT_DIR / "report" / f"{name}.tex" for name in REPORT_PANELS],
         "file_dep": [
             "./src/settings.py",
             "./src/report_exhibits.py",
+            "./src/validate_data.py",
+            "./src/compare_kozak.py",
             *[OUTPUT_DIR / f"{name}.csv" for name in tables],
             OUTPUT_DIR / "extension_ir.csv",
             OUTPUT_DIR / "extension_real_time.csv",
+            OUTPUT_DIR / "constrained_timing.csv",
+            OUTPUT_DIR / "constrained_timing_leverage_caps.csv",
+            *[OUTPUT_DIR / f"{name}.csv" for name in checks],
+            OUTPUT_DIR / "replication_summary.csv",
+            DATA_DIR / "anomaly_portfolios.parquet",
+        ],
+        "clean": True,
+    }
+
+
+def task_report_captions():
+    """The Results section's captions and in-text numbers, from the results"""
+    tables = ["table1", "table2", "table3", "table5", "table6", "table7", "table8"]
+    return {
+        "actions": ["python ./src/report_captions.py"],
+        "targets": [OUTPUT_DIR / "report" / "results_captions.tex"],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/report_captions.py",
+            "./src/report_exhibits.py",
+            "./src/replication_targets.py",
+            "./src/constrained_timing.py",
+            "./src/constrained_timing_report.py",
+            "./src/timing_bootstrap.py",
+            "./src/preprocessing.py",
+            *[OUTPUT_DIR / f"{name}.csv" for name in tables],
+            OUTPUT_DIR / "figure1.csv",
+            OUTPUT_DIR / "figure2.csv",
+            OUTPUT_DIR / "constrained_timing.csv",
+            OUTPUT_DIR / "constrained_timing_leverage_caps.csv",
+            OUTPUT_DIR / "constrained_timing_monthly.parquet",
+            OUTPUT_DIR / "constrained_timing_allocations.parquet",
+            OUTPUT_DIR / "timing_bootstrap.csv",
+            OUTPUT_DIR / "kozak_signal_comparison.csv",
+            DATA_DIR / "anomaly_portfolios.parquet",
+            DATA_DIR / "CRSP_monthly_clean.parquet",
+            DATA_DIR / "FF_FACTORS.parquet",
         ],
         "clean": True,
     }
@@ -670,9 +722,10 @@ def task_compile_latex_docs():
         "./reports/my_common_header.sty",
         "./reports/bibliography.bib",
         *[OUTPUT_DIR / "report" / f"{name}.tex" for name in REPORT_PANELS],
-        *sorted(Path("./assets/paper").glob("*.png")),
+        OUTPUT_DIR / "report" / "results_captions.tex",
         OUTPUT_DIR / "figure1.png",
         OUTPUT_DIR / "figure2.png",
+        OUTPUT_DIR / "validation_figure.png",
         *[
             OUTPUT_DIR / f"{name}.png"
             for name in [
