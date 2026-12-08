@@ -83,3 +83,34 @@ path = "./_output/figure1.csv"
 docs = """
 One row per source (`kozak`, `ours`) and series (`MKT`, `PC1` ... `PC50`): `r2` and `oos_r2` (%) of the return on its own bm, and `variance_share` (%, empty for the market).
 """
+
+
+[charts.figure2]
+name = "Figure 2: Conditional Variance of the SDF"
+description = "Monthly conditional variance of the SDF under factor timing and under the paper's macro market timing, NBER recessions shaded, for Kozak's deciles and our build."
+dataframe = "figure2"
+tags = ["Equities", "Anomalies", "Factor Timing", "Macroeconomics"]
+frequency = "Monthly"
+observation_period = "1974-01 to 2017-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Annualized variance"
+path = "./_output/figure2.png"
+docs = """
+Figure 2 of Haddad, Kozak and Santosh (2020), from `src/figure2.py` (`doit figure2`). Solid: factor timing (the market and PC1-PC5 forecast by their own bm); dashed: market timing (the PCs' means constant, the market forecast by D/P, market volatility, term spread, corporate spread, cay, GDP growth and sentiment). Both are 12 w_t' Sigma w_t, in sample, the series Table 8 regresses. Shaded: NBER recession months (FRED USREC). The takeaway is in `_output/figure2_caption.txt`.
+"""
+
+
+[dataframes.figure2]
+name = "Figure 2 Data"
+description = "The numbers plotted in Figure 2: the factor timing and market timing SDF variance and the NBER recession indicator, by source and month."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data", "FRED", "Baker and Wurgler", "Lettau", "Herskovic et al."]
+providers = ["Wharton Research Data Services", "Serhiy Kozak", "Federal Reserve Bank of St. Louis", "Jeffrey Wurgler", "Martin Lettau", "Bernard Herskovic"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code", "https://fred.stlouisfed.org/", "https://github.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex", "https://sites.google.com/view/martinlettau/data", "https://bernardherskovic.com/data"]
+tags = ["Equities", "Anomalies", "Factor Timing", "Macroeconomics"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/figure2.py"
+path = "./_output/figure2.csv"
+docs = """
+One row per source (`kozak`, `ours`) and month (`date`, 1974-01 to 2017-12): `ft` and `mt`, the annualized conditional SDF variance under factor timing and macro market timing, and `recession` (1 in an NBER recession month, unlagged).
+"""

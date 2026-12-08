@@ -14,10 +14,12 @@ import pytest
 import build_anomaly_portfolios
 import clean_compustat
 import clean_crsp
+import macro
 import pull_compustat
 import pull_crsp
 import pull_fama_french
 import pull_kozak
+import pull_macro
 import pull_sentiment
 import validate_data
 from settings import config
@@ -37,6 +39,9 @@ REPLICATION_INPUTS = [
     DATA_DIR / clean_crsp.CLEAN_PARQUET,
     DATA_DIR / pull_fama_french.FF_PARQUETS["monthly"],
 ]
+
+MACRO_RAW = [pull_macro.macro_dir(DATA_DIR) / name for name in pull_macro.RAW_FILES]
+MACRO_MONTHLY = DATA_DIR / macro.MACRO_PARQUET
 
 # The files each data-backed test needs and the command that produces them.
 # A key is a test module ("file.py", every test in it) or one test
@@ -147,6 +152,20 @@ REQUIRED_DATA = {
         [DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
         "doit pull_sentiment",
     ),
+    "test_pull_macro.py::test_raw_macro_data": (MACRO_RAW, "doit pull:macro"),
+    "test_macro.py::test_macro_monthly_data": ([MACRO_MONTHLY], "doit macro"),
+    # Table 8 and Figure 2 also need the monthly macro variables
+    **{
+        test: (
+            [*REPLICATION_INPUTS, MACRO_MONTHLY],
+            "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french"
+            " macro",
+        )
+        for test in (
+            "test_table8.py::test_table8_meets_targets_data",
+            "test_figure2.py::test_figure2_meets_targets_data",
+        )
+    },
 }
 
 
