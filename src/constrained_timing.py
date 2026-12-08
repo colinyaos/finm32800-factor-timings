@@ -83,9 +83,11 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 
+import clarabel
 import numpy as np
 import pandas as pd
-from scipy import optimize
+from scipy import linalg, optimize, sparse
+from threadpoolctl import threadpool_limits
 
 import build_anomaly_portfolios
 import preprocessing
@@ -161,67 +163,69 @@ def gross_exposure(w, ex):
 ########################################################################################
 
 
-def objective(mu, sigma, gamma):
-    """Negative mean-variance utility and its gradient, scaled to order one."""
-    scale = 1.0 / max(abs(mu @ np.linalg.solve(sigma, mu)) / (2 * gamma), 1e-12)
-
-    def f(w):
-        return -scale * (w @ mu - 0.5 * gamma * w @ sigma @ w)
-
-    def grad(w):
-        return -scale * (mu - gamma * sigma @ w)
-
-    return f, grad
-
-
 def unconstrained(mu, sigma, gamma):
     return np.linalg.solve(sigma, mu) / gamma
 
 
-def linear_inequality(G, h):
-    """The constraint ``G x + h >= 0``, with its (constant) Jacobian."""
-    return {"type": "ineq", "fun": lambda x: G @ x + h, "jac": lambda x: G}
+def leverage_solver(sigma, gamma, ex, cap):
+    """Prepare the sparse gross-exposure QP once per estimation block.
+
+    For z = [market weight, 2 * anomaly weights], the auxiliary variables
+    satisfy -u <= z <= u and sum(u) <= cap. Only expected returns change
+    between months. Clarabel minimizes the negative mean-variance utility.
+    """
+    k = len(sigma)
+    exposure = sparse.csc_matrix(np.vstack([ex.market, 2 * ex.anomaly]))
+    n = exposure.shape[0]
+    identity = sparse.eye(n)
+    constraints = sparse.bmat(
+        [
+            [exposure, -identity],
+            [-exposure, -identity],
+            [sparse.csc_matrix((1, k)), np.ones((1, n))],
+        ],
+        format="csc",
+    )
+    bounds = np.r_[np.zeros(2 * n), cap]
+    # A fixed positive change of objective units leaves every optimum unchanged.
+    scale = timing.MONTHS_PER_YEAR / (gamma * VOL_TARGET**2)
+    hessian = sparse.block_diag(
+        [np.triu(scale * gamma * sigma), sparse.csc_matrix((n, n))], format="csc"
+    )
+    settings = clarabel.DefaultSettings()
+    settings.verbose = False
+    settings.presolve_enable = False  # the matrix must support q updates
+    settings.tol_gap_abs = settings.tol_gap_rel = settings.tol_feas = 1e-10
+    settings.max_threads = 1
+    cone = [clarabel.NonnegativeConeT(len(bounds))]
+    q = np.zeros(k + n)
+    solver = clarabel.DefaultSolver(hessian, q, constraints, bounds, cone, settings)
+    chol = linalg.cho_factor(sigma)
+
+    def solve(mu):
+        free = linalg.cho_solve(chol, mu) / gamma
+        if gross_exposure(free, ex) <= cap:
+            return free
+        q[:k] = -scale * mu
+        solver.update(q=q)
+        result = solver.solve()
+        w = np.asarray(result.x[:k])
+        if (
+            result.status != clarabel.SolverStatus.Solved
+            or not np.isfinite(w).all()
+            or gross_exposure(w, ex) > cap + 1e-8
+        ):
+            raise RuntimeError(
+                f"Gross-exposure QP failed at cap {cap}: {result.status}"
+            )
+        return w
+
+    return solve
 
 
 def leverage_capped(mu, sigma, gamma, ex, cap, start=None):
-    """Mean-variance weights with gross exposure at most ``cap``.
-
-    Variables ``[w, u, v]`` with ``u >= |anomaly weights|`` and
-    ``v >= |market weight|``, so the cap is linear: ``v + 2 sum(u) <= cap``.
-    ``start`` (last month's solution) only speeds the solver up: the problem
-    is strictly concave, so its solution does not depend on it.
-    """
-    w0 = unconstrained(mu, sigma, gamma)
-    gross = gross_exposure(w0, ex)
-    if gross <= cap:
-        return w0
-    w0 = w0 * cap / gross  # feasible
-    if start is not None and gross_exposure(start, ex) <= cap:
-        w0 = start
-    k, n = len(mu), len(ex.anomaly)
-    f, grad = objective(mu, sigma, gamma)
-    A, m = ex.anomaly, ex.market[None, :]
-    eye, zeros_n, zeros_k = np.eye(n), np.zeros((n, 1)), np.zeros((1, n))
-    G = np.block(
-        [
-            [-A, eye, zeros_n],  # u - A w >= 0
-            [A, eye, zeros_n],  # u + A w >= 0
-            [-m, zeros_k, np.ones((1, 1))],  # v - m w >= 0
-            [m, zeros_k, np.ones((1, 1))],  # v + m w >= 0
-            [np.zeros((1, k)), -2 * np.ones((1, n)), -np.ones((1, 1))],  # cap
-        ]
-    )
-    h = np.concatenate([np.zeros(2 * n + 2), [cap]])
-    x0 = np.concatenate([w0, np.abs(A @ w0), np.abs(m @ w0)])
-    result = optimize.minimize(
-        lambda x: f(x[:k]),
-        x0,
-        jac=lambda x: np.concatenate([grad(x[:k]), np.zeros(n + 1)]),
-        constraints=[linear_inequality(G, h)],
-        method="SLSQP",
-        options={"ftol": 1e-12, "maxiter": 500},
-    )
-    return result.x[:k]
+    """One month's leverage-capped weights. The optimum is independent of start."""
+    return leverage_solver(sigma, gamma, ex, cap)(mu)
 
 
 def vol_targeted(mu, sigma, monthly_vol):
@@ -231,24 +235,28 @@ def vol_targeted(mu, sigma, monthly_vol):
     return direction * (monthly_vol / risk) if risk > 0 else direction
 
 
+def nonnegative_leg_weights(means, sigma, gamma):
+    """Solve the bound-constrained problem exactly as nonnegative least squares.
+
+    The market weight is free. Substitute its first-order condition to get
+    the Schur complement covariance of the legs. Its Cholesky factor is
+    shared by all monthly right-hand sides.
+    """
+    if len(sigma) == 1:
+        return means / (gamma * sigma[0, 0])
+    beta = sigma[1:, 0] / sigma[0, 0]
+    conditional = sigma[1:, 1:] - np.outer(beta, sigma[0, 1:])
+    lower = linalg.cholesky(conditional, lower=True)
+    rhs = (means[:, 1:] - means[:, :1] * beta) / gamma
+    targets = linalg.solve_triangular(lower, rhs.T, lower=True).T
+    legs = np.array([optimize.nnls(lower.T, target)[0] for target in targets])
+    market = means[:, 0] / (gamma * sigma[0, 0]) - legs @ beta
+    return np.column_stack([market, legs])
+
+
 def long_legs_only(mu, sigma, gamma, start=None):
-    """Mean-variance weights on ``[market, legs...]``, every leg non-negative."""
-    f, grad = objective(mu, sigma, gamma)
-    bounds = [(None, None)] + [(0.0, None)] * (len(mu) - 1)
-    x0 = (
-        np.zeros(len(mu))
-        if start is None
-        else np.concatenate([start[:1], np.clip(start[1:], 0.0, None)])
-    )
-    result = optimize.minimize(
-        f,
-        x0,
-        jac=grad,
-        bounds=bounds,
-        method="L-BFGS-B",
-        options={"ftol": 1e-15, "gtol": 1e-10, "maxiter": 2000},
-    )
-    return result.x
+    """One month's weights with a free market position and non-negative legs."""
+    return nonnegative_leg_weights(np.asarray(mu)[None, :], sigma, gamma)[0]
 
 
 ########################################################################################
@@ -410,42 +418,48 @@ def risk_aversion(est, vol=VOL_TARGET):
     return np.sqrt(sharpe_sq) / vol
 
 
-def solve_rows(mu, solver, warm=False):
-    """``solver`` on each row; with ``warm``, each month starts from the last."""
-    solutions, previous = [], None
-    for row in mu.to_numpy():
-        previous = solver(row, previous) if warm else solver(row)
-        solutions.append(previous)
-    return pd.DataFrame(solutions, index=mu.index, columns=mu.columns)
+def solve_months(mu, solve):
+    """Solve an entire block, evaluating a static portfolio only once."""
+    if mu.empty:
+        return mu.copy()
+    rows = mu.to_numpy()
+    if len(rows) > 1 and (rows == rows[0]).all():
+        values = np.broadcast_to(solve(rows[:1]), rows.shape)
+    else:
+        values = solve(rows)
+    return pd.DataFrame(values, index=mu.index, columns=mu.columns)
 
 
 def factor_weights(constraint, mu, sigma, gamma, ex, cap=LEVERAGE_CAP):
-    """Monthly weights on ``MKT, PC1, ...`` under a factor-space constraint."""
+    """Monthly weights on MKT and the PCs under a factor-space constraint."""
     s = sigma.to_numpy()
-    solvers = {
-        "none": lambda m: unconstrained(m, s, gamma),
-        "vol_target": lambda m: vol_targeted(
-            m, s, VOL_TARGET / np.sqrt(timing.MONTHS_PER_YEAR)
-        ),
-    }
-    numerical = {
-        "leverage": lambda m, w: leverage_capped(m, s, gamma, ex, cap, w),
-    }
-    if constraint in numerical:
-        return solve_rows(mu, numerical[constraint], warm=True)
-    return solve_rows(mu, solvers[constraint])
+    if constraint == "leverage":
+        solve = leverage_solver(s, gamma, ex, cap)
+        return solve_months(mu, lambda rows: np.array([solve(m) for m in rows]))
+    if constraint not in ("none", "vol_target"):
+        raise KeyError(constraint)
+    directions = solve_months(
+        mu, lambda rows: linalg.solve(s, rows.T, assume_a="pos").T
+    )
+    if constraint == "none":
+        return directions / gamma
+    risk = np.sqrt(timing.quadratic_form(directions, sigma))
+    mult = (VOL_TARGET / np.sqrt(timing.MONTHS_PER_YEAR)) / risk.where(risk > 0)
+    return directions.mul(mult.fillna(0), axis=0)
 
 
 def leg_weights(constraint, mu, sigma, gamma, B, D, names):
-    """Monthly weights on ``[MKT, legs...]`` (C3 and its relaxed version)."""
+    """Monthly weights on the market and decile legs (C3 and its relaxation)."""
     mu_legs = pd.DataFrame(mu.to_numpy() @ B.T, index=mu.index, columns=names)
     s = B @ sigma.to_numpy() @ B.T + np.diag(D)
     if constraint == "no_short_legs":
-        weights = solve_rows(
-            mu_legs, lambda m, w: long_legs_only(m, s, gamma, w), warm=True
+        weights = solve_months(
+            mu_legs, lambda rows: nonnegative_leg_weights(rows, s, gamma)
         )
     else:
-        weights = solve_rows(mu_legs, lambda m: unconstrained(m, s, gamma))
+        weights = solve_months(
+            mu_legs, lambda rows: linalg.solve(s, rows.T, assume_a="pos").T / gamma
+        )
     return weights, mu_legs, pd.DataFrame(s, index=names, columns=names)
 
 
@@ -628,7 +642,6 @@ def summary(monthly):
 ########################################################################################
 
 
-@functools.lru_cache(maxsize=None)
 def load(source, split, end, data_dir=DATA_DIR):
     """Inputs and decile legs for one source and preprocessing window."""
     inputs = preprocessing.build_inputs(source, data_dir, split=split, end=end)
@@ -648,10 +661,12 @@ def jobs():
     return sorted(out, key=lambda job: job[2] not in slow)
 
 
-def run_job(design_name, source, constraint, cap, data_dir=DATA_DIR):
+def run_job(design_name, source, constraint, cap, data_dir=DATA_DIR, *, prepared=None):
     """One run: its monthly frame and, at the main cap, its allocations."""
     design = DESIGNS[design_name]
-    inputs, legs = load(source, design.split, design.end_for(source), data_dir)
+    inputs, legs = prepared or load(
+        source, design.split, design.end_for(source), data_dir
+    )
     solve_cap = LEVERAGE_CAP if np.isnan(cap) else cap
     monthly, held = simulate(inputs, legs, design, constraint, solve_cap)
     labels = dict(zip(RUN_KEYS, (design_name, source, constraint, cap), strict=True))
@@ -661,18 +676,33 @@ def run_job(design_name, source, constraint, cap, data_dir=DATA_DIR):
     return monthly.assign(**labels), weights
 
 
+def run_design(indexed_jobs, prepared):
+    """Reuse one prepared panel for every constraint in a design/source pair."""
+    with threadpool_limits(limits=1, user_api="blas"):
+        return [(i, run_job(*job, prepared=prepared)) for i, job in indexed_jobs]
+
+
 def run_all(data_dir=DATA_DIR, workers=None):
-    """Every job, in parallel processes. Returns ``(monthly, allocations)``."""
+    """Run design/source pairs in parallel, reading each input window once."""
     todo = jobs()
+    load_window = functools.cache(load)
+    groups = {}
+    for i, job in enumerate(todo):
+        groups.setdefault(job[:2], []).append((i, job))
     results = [None] * len(todo)
-    with ProcessPoolExecutor(max_workers=workers or os.cpu_count()) as pool:
-        futures = {
-            pool.submit(run_job, *job, data_dir): i for i, job in enumerate(todo)
-        }
+    n_workers = min(workers or os.cpu_count() or 1, len(groups))
+    with ProcessPoolExecutor(max_workers=n_workers) as pool:
+        futures = {}
+        for (name, source), group in groups.items():
+            design = DESIGNS[name]
+            prepared = load_window(
+                source, design.split, design.end_for(source), data_dir
+            )
+            futures[pool.submit(run_design, group, prepared)] = (name, source)
         for done, future in enumerate(as_completed(futures), start=1):
-            i = futures[future]
-            results[i] = future.result()
-            print(f"[{done}/{len(todo)}] {' '.join(map(str, todo[i]))}", flush=True)
+            for i, result in future.result():
+                results[i] = result
+            print(f"[{done}/{len(groups)}] {' '.join(futures[future])}", flush=True)
     first = [*RUN_KEYS, "strategy", "month"]
     monthly = pd.concat([m for m, _ in results], ignore_index=True)
     monthly = monthly[first + [c for c in monthly.columns if c not in first]]

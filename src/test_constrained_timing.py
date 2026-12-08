@@ -6,9 +6,12 @@ unconstrained solution when the constraint is slack, and for optimality
 against feasible alternatives.
 """
 
+from itertools import product
+
 import numpy as np
 import pandas as pd
 import pytest
+from scipy import optimize
 
 import constrained_timing as ct
 
@@ -83,6 +86,30 @@ def test_slack_leverage_cap_returns_the_unconstrained_solution():
     np.testing.assert_allclose(w, free)
 
 
+def test_monthly_leverage_weights_match_independent_sign_constraints():
+    # On a small portfolio we can enumerate every face of the gross-exposure
+    # ball. This checks the auxiliary-variable QP even where a leg crosses zero.
+    mu, sigma = problem()
+    ex = exposures()
+    signs = np.array(list(product((-1, 1), repeat=N + 1)))
+    faces = signs @ np.vstack([ex.market, 2 * ex.anomaly])
+    cap = 2.0
+    means = pd.DataFrame([np.zeros(K), mu, -mu, 0.4 * mu, mu])
+    weights = ct.factor_weights("leverage", means, pd.DataFrame(sigma), GAMMA, ex, cap)
+    for m, w in zip(means.to_numpy(), weights.to_numpy(), strict=True):
+        ref = optimize.minimize(
+            lambda x: -utility(x, m, sigma),
+            np.zeros(K),
+            jac=lambda x: GAMMA * sigma @ x - m,
+            constraints=optimize.LinearConstraint(faces, -np.inf, cap),
+            method="SLSQP",
+            options={"ftol": 1e-14},
+        )
+        assert ref.success, ref.message
+        assert ct.gross_exposure(w, ex) <= cap + 1e-8
+        np.testing.assert_allclose(w, ref.x, atol=1e-6)
+
+
 def test_vol_target_scales_the_free_direction():
     mu, sigma = problem()
     w = ct.vol_targeted(mu, sigma, 0.03)
@@ -114,6 +141,20 @@ def test_long_legs_only_matches_unconstrained_when_slack():
         ct.unconstrained(mu, sigma, GAMMA),
         rtol=1e-5,
     )
+
+
+def test_batched_leg_solver_satisfies_first_order_conditions():
+    rng = np.random.default_rng(17)
+    design = rng.normal(size=(12, 12))
+    sigma = 0.001 * (design @ design.T + np.eye(12))
+    means = rng.normal(0, 0.01, size=(8, 12))
+    means[0] = 0
+    w = ct.nonnegative_leg_weights(means, sigma, GAMMA)
+    gradient = means - GAMMA * w @ sigma
+    assert (w[:, 1:] >= 0).all()
+    np.testing.assert_allclose(gradient[:, 0], 0, atol=1e-11)
+    assert np.max(gradient[:, 1:]) < 1e-11
+    np.testing.assert_allclose(w[:, 1:] * gradient[:, 1:], 0, atol=1e-11)
 
 
 def test_leg_model_recovers_loadings():

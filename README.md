@@ -149,8 +149,11 @@ uv sync
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
-Finally, run the project tasks:
+On a new clone, copy `.env.example` to `.env`, set `WRDS_USERNAME` to your
+WRDS username, and approve Duo when WRDS requests it. From the repository
+root, trust the checkout in ChartBook and run the project tasks.
 ```bash
+chartbook trust
 chartbook run
 ```
 `chartbook run` runs `doit` (every task in `dodo.py` but the tests), whose final task renders
@@ -159,6 +162,22 @@ And that's it!
 
 
 ### Other commands
+
+#### Rerun the constrained timing extension
+
+With the rebuilt anomaly portfolios, cleaned monthly CRSP data, monthly
+Fama–French factors and Kozak deciles already in `DATA_DIR`, run the three
+extension tasks in order. This reuses the prepared inputs.
+
+```bash
+uv run doit run -s constrained_timing
+uv run doit run -s timing_bootstrap
+uv run doit run -s constrained_timing_report
+```
+
+`_output/extension_ir.csv` compares timing with static investing under each
+constraint. `_output/extension_real_time.csv` shows how that comparison
+changes when the forecasts are re-estimated every January.
 
 #### Unit Tests and Doc Tests
 
