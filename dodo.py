@@ -632,7 +632,31 @@ NOTEBOOKS = {
         OUTPUT_DIR / f"{name}_caption.txt"
         for name in ["validation_figure", "figure1", "figure2"]
     ]
-    + [OUTPUT_DIR / "extension_captions.json"],
+    + [OUTPUT_DIR / "extension_captions.json"]
+    # Sections 1 and 2 load the cleaned data and run the analysis code
+    + [
+        DATA_DIR / name
+        for name in [
+            "CRSP_monthly_clean.parquet",
+            "CRSP_Compustat_monthly.parquet",
+            "anomaly_portfolios.parquet",
+            "macro_monthly.parquet",
+            "FF_FACTORS.parquet",
+        ]
+    ]
+    + [
+        f"./src/{name}.py"
+        for name in [
+            "preprocessing",
+            "predictive",
+            "portfolios",
+            "table2",
+            "clean_crsp",
+            "clean_compustat",
+            "build_anomaly_portfolios",
+            "macro",
+        ]
+    ],
 }
 
 

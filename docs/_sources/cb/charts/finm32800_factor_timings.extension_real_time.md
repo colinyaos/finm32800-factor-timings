@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat, Kozak's Factor Timing data"
 category: "Equities, Factor Timing, Extension"
 ---
@@ -9,7 +9,7 @@ Cumulative excess return of real-time factor timing over factor investing under 
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:27+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:11+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/extension_real_time`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/extension_real_time.html`                                                                 |
-| Content                        | `sha256:b69c0691ebb519794c340168fac80a273635a9dc6fd0d8a3cbaf92a401b1a000` · 303,969 bytes                                                               |
+| Content                        | `sha256:99f572237219ad9a71ad34652d9b5313430ae45981bd28d570525df904684300` · 303,954 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:constrained_timing_monthly`: now at `sha256:0ea6d6ae0585…`
+- `finm32800_factor_timings:constrained_timing_monthly`: now at `sha256:ed6524dac07b…`
 
 
 

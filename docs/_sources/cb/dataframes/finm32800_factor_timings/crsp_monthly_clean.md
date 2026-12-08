@@ -2,11 +2,11 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-05T21:54:32+00:00" title="2026-12-05 21:54 UTC">2026-12-05</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T03:47:26+00:00" title="2026-12-07 03:47 UTC">2026-12-07</time></p>
 ```
 
 
-`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ thousands) and an `nyse` flag for the breakpoints.
+`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ millions) and an `nyse` flag for the breakpoints.
 
 
 

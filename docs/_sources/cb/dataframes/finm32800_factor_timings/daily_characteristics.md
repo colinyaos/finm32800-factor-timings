@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-05T21:59:26+00:00" title="2026-12-05 21:59 UTC">2026-12-05</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T03:49:30+00:00" title="2026-12-07 03:49 UTC">2026-12-07</time></p>
 ```
 
 
@@ -35,7 +35,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:daily_characteristics`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_data/daily_characteristics.parquet`                                                                 |
-| Content                        | `sha256:e3b6944958a7e633889a34ce81e9863d012810b79a1024bcfb601427038be6a9` · 60,584,791 bytes · 4,139,834 rows · 4 columns                                                               |
+| Content                        | `sha256:60ea9306aa562ef6e14039d91db8cb39794bb3ad75290524c936ec6d538ad37e` · 60,584,778 bytes · 4,139,834 rows · 4 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 3 columns documented                                             |
 

@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T00:02:00+00:00" title="2026-12-08 00:02 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:28+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
 ```
 
 
@@ -46,7 +46,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:anomaly_summary`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/anomaly_summary.csv`                                                                 |
-| Content                        | `sha256:73713cf488133a16bd0126fb0c288e8827e29ffe3ba167d87f8273a085978200` · 12,744 bytes · 50 rows · 15 columns                                                               |
+| Content                        | `sha256:b4e20f5ad18cf2095947dcdeba47fc970f40f47f80ca2ba8143f842ecb62a87d` · 12,693 bytes · 50 rows · 15 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 15 columns documented                                             |
 

@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat, Kozak's Factor Timing data"
 category: "Equities, Factor Timing, Extension"
 ---
@@ -9,7 +9,7 @@ Factor timing's information ratio over factor investing with its 95% bootstrap i
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:46+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:16+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/extension_ir`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/extension_ir.html`                                                                 |
-| Content                        | `sha256:1318420d449e6cca762ac6d84e71389b09c2cd8baffa675c120ac5b743095c02` · 91,131 bytes                                                               |
+| Content                        | `sha256:0b406e55067b11a1ae711e0f3b6ee541e091817414b4cfce0e0eb6a10c9efed8` · 91,116 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:timing_bootstrap`: now at `sha256:59511777387a…`
+- `finm32800_factor_timings:timing_bootstrap`: now at `sha256:21f4f6d31c76…`
 
 
 

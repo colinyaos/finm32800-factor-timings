@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Files updated <time class="cb-relative-time" datetime="2026-12-08T19:46:49+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Files updated <time class="cb-relative-time" datetime="2026-12-08T22:09:39+00:00" title="2026-12-08 22:09 UTC">2026-12-08</time></p>
 ```
 
 
@@ -44,7 +44,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | File `finm32800_factor_timings:file/report`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./reports/report.pdf`                                                                 |
-| Content                        | `sha256:36a707ed127c56859c7fda38881cc2d468fb9ac54055b4fd6463957a8ccb19ec` · 1,948,636 bytes · 1 file                                                               |
+| Content                        | `sha256:eb481a23196d956f65fc193691cd15fb99a70fa5347162d3e864e9e3a1286e00` · 1,951,163 bytes · 1 file                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 

@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-05T20:35:09+00:00" title="2026-12-05 20:35 UTC">2026-12-05</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T03:44:47+00:00" title="2026-12-07 03:44 UTC">2026-12-07</time></p>
 ```
 
 

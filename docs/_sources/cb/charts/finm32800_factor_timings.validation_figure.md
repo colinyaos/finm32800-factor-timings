@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat, Kozak's Factor Timing data"
 category: "Anomalies, Validation"
 ---
@@ -9,7 +9,7 @@ For each anomaly, the correlation of our long-short return and bm spread with Ko
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T00:02:00+00:00" title="2026-12-08 00:02 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:28+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/validation_figure`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/validation_figure.html`                                                                 |
-| Content                        | `sha256:11e60068557727c18c89404cfbf9cdc87a1e9cd8843dc0274b129f1c14fb16fd` · 244,813 bytes                                                               |
+| Content                        | `sha256:7b667c37da09f7a9573196c80d4ce49ac96fe28b9e0258b47f08de1278b3a68d` · 244,798 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:anomaly_summary`: now at `sha256:73713cf48813…`
+- `finm32800_factor_timings:anomaly_summary`: now at `sha256:b4e20f5ad18c…`
 
 
 

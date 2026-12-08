@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat, Kozak's Factor Timing data, FRED, Baker and Wurgler, Lettau, Herskovic et al."
 category: "Equities, Anomalies, Factor Timing, Macroeconomics"
 ---
@@ -9,7 +9,7 @@ Monthly conditional variance of the SDF under factor timing and under the paper'
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T19:44:16+00:00" title="2026-12-08 19:44 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:55+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/figure2`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/figure2.html`                                                                 |
-| Content                        | `sha256:28579e63af96a9ed936e14ec16d2a5e567ad3af192f1b8eaab0c42078a0375cc` · 872,557 bytes                                                               |
+| Content                        | `sha256:6d5a9b8bce4dc99c5473164a3aaf237d86df20a38912f44f583eb96e63b50f8c` · 872,542 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:figure2`: now at `sha256:1249d92601d3…`
+- `finm32800_factor_timings:figure2`: now at `sha256:af2bfd8fd447…`
 
 
 

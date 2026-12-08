@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat, Kozak's Factor Timing data"
 category: "Equities, Factor Timing, Extension"
 ---
@@ -9,7 +9,7 @@ Mean share of gross exposure in the market and the anomaly legs under each const
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:27+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:11+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/extension_allocations`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/extension_allocations.html`                                                                 |
-| Content                        | `sha256:a0da123bb492ea2db494c5621efb2e6b7dc6a660b4d3b7a4fc415000cf727d57` · 394,757 bytes                                                               |
+| Content                        | `sha256:a31ac6d868f7835193061985dd2f10ff3f2d7e9dc697783a5f9fa65293a34ea0` · 394,742 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:constrained_timing_allocations`: now at `sha256:2ca7f654504e…`
+- `finm32800_factor_timings:constrained_timing_allocations`: now at `sha256:37a2da17aa53…`
 
 
 
