@@ -1,0 +1,62 @@
+Name,Metadata Complete,Object Type,Identifier,Pipeline,Missing Fields,Page Link
+FINM 32800 Final Project: Factor Timing,True,pipeline,finm32800_factor_timings,finm32800_factor_timings,,../index.html
+Anomaly Decile Portfolios (our build),True,dataframe,anomaly_portfolios,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/anomaly_portfolios.html
+Anomaly Summary (Table A2),True,dataframe,anomaly_summary,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/anomaly_summary.html
+Baker-Wurgler Investor Sentiment,True,dataframe,bw_sentiment,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/bw_sentiment.html
+Compustat Annual Fundamentals (raw),True,dataframe,compustat_annual,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/compustat_annual.html
+Compustat Annual (cleaned),True,dataframe,compustat_annual_clean,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/compustat_annual_clean.html
+Compustat Quarterly Fundamentals (raw),True,dataframe,compustat_quarterly,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/compustat_quarterly.html
+Compustat Quarterly (cleaned),True,dataframe,compustat_quarterly_clean,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/compustat_quarterly_clean.html
+Compustat Short Interest,True,dataframe,compustat_short_interest,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/compustat_short_interest.html
+Constrained Timing Performance,True,dataframe,constrained_timing,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/constrained_timing.html
+Constrained Timing Allocations,True,dataframe,constrained_timing_allocations,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/constrained_timing_allocations.html
+Constrained Timing Across Leverage Caps,True,dataframe,constrained_timing_leverage_caps,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/constrained_timing_leverage_caps.html
+Constrained Timing Monthly Returns,True,dataframe,constrained_timing_monthly,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/constrained_timing_monthly.html
+CRSP-Compustat Link Table,True,dataframe,crsp_compustat_link,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_compustat_link.html
+CRSP-Compustat Merged Monthly,True,dataframe,crsp_compustat_monthly,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_compustat_monthly.html
+CRSP Daily Index Returns,True,dataframe,crsp_daily_index,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_daily_index.html
+CRSP Daily Stock Returns,True,dataframe,crsp_daily_stock,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_daily_stock.html
+CRSP Monthly Index Returns,True,dataframe,crsp_index,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_index.html
+CRSP Monthly Stocks (cleaned),True,dataframe,crsp_monthly_clean,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_monthly_clean.html
+CRSP Monthly Stock File (raw),True,dataframe,crsp_monthly_stock,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/crsp_monthly_stock.html
+Daily-Return Characteristics,True,dataframe,daily_characteristics,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/daily_characteristics.html
+Extension Table: Information Ratios Under Constraints,True,dataframe,extension_ir,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/extension_ir.html
+Extension Table: Real-Time Information Ratios,True,dataframe,extension_real_time,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/extension_real_time.html
+Fama-French Factors,True,dataframe,fama_french_factors,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/fama_french_factors.html
+Fama-French Factors (daily),True,dataframe,fama_french_factors_daily,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/fama_french_factors_daily.html
+Fama-French 49 Industry SIC Map,True,dataframe,ff49_sic,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/ff49_sic.html
+Figure 1 Data,True,dataframe,figure1,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/figure1.html
+Figure 2 Data,True,dataframe,figure2,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/figure2.html
+Filter Counts (Table V2),True,dataframe,filter_counts,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/filter_counts.html
+Compustat Cleaning Log,True,dataframe,filter_log_compustat,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/filter_log_compustat.html
+CRSP Cleaning Log,True,dataframe,filter_log_crsp,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/filter_log_crsp.html
+FRED Macro Series,True,dataframe,fred_macro,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/fred_macro.html
+Kenneth French Anomaly Deciles,True,dataframe,french_deciles,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/french_deciles.html
+Kenneth French Value Deciles' Book-to-Market,True,dataframe,french_value_bm,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/french_value_bm.html
+Kozak bm Timing Check,True,dataframe,kozak_bm_timing,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/kozak_bm_timing.html
+Our Deciles vs Kozak's,True,dataframe,kozak_comparison,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/kozak_comparison.html
+Kozak's Managed Anomaly Portfolios,True,dataframe,kozak_managed_portfolios,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/kozak_managed_portfolios.html
+Our Signals vs Kozak's Stock-Level Signals,True,dataframe,kozak_signal_comparison,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/kozak_signal_comparison.html
+Kozak's Stock-Level Anomaly Signals,True,dataframe,kozak_signals,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/kozak_signals.html
+Monthly Macro Predictors,True,dataframe,macro_monthly,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/macro_monthly.html
+Replication Summary,True,dataframe,replication_summary,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/replication_summary.html
+Table 1: Variance Explained by the Anomaly PCs,True,dataframe,table1,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table1.html
+Table 2: Predicting the PCs with Their Own bm,True,dataframe,table2,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table2.html
+Table 3: Predicting Each Anomaly with Its Own bm,True,dataframe,table3,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table3.html
+Table 5: Out-of-Sample R2 of Alternative Forecasts,True,dataframe,table5,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table5.html
+Table 6: Sharpe Ratios of the Timing Strategies,True,dataframe,table6,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table6.html
+Table 7: Variance of the SDF,True,dataframe,table7,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table7.html
+Table 8: SDF Variance and Macro Variables,True,dataframe,table8,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/table8.html
+Timing Bootstrap Intervals,True,dataframe,timing_bootstrap,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/timing_bootstrap.html
+Data Validation Checks (Table V1),True,dataframe,validation_checks,finm32800_factor_timings,,./dataframes/finm32800_factor_timings/validation_checks.html
+Extension: Where the Constrained Strategies Invest,True,chart,extension_allocations,finm32800_factor_timings,,./charts/finm32800_factor_timings.extension_allocations.html
+Extension: Information Ratio by Constraint,True,chart,extension_ir,finm32800_factor_timings,,./charts/finm32800_factor_timings.extension_ir.html
+Extension: The PCs' Predictors,True,chart,extension_predictors,finm32800_factor_timings,,./charts/finm32800_factor_timings.extension_predictors.html
+Extension: Real-Time Factor Timing,True,chart,extension_real_time,finm32800_factor_timings,,./charts/finm32800_factor_timings.extension_real_time.html
+Figure 1: Predictability of Each PC with Its Own bm,True,chart,figure1,finm32800_factor_timings,,./charts/finm32800_factor_timings.figure1.html
+Figure 2: Conditional Variance of the SDF,True,chart,figure2,finm32800_factor_timings,,./charts/finm32800_factor_timings.figure2.html
+Validation Figure: Our Long-Short Returns vs Kozak's,True,chart,validation_figure,finm32800_factor_timings,,./charts/finm32800_factor_timings.validation_figure.html
+Kozak's Data Archives,True,file,kozak_archives,finm32800_factor_timings,,./files/finm32800_factor_timings/kozak_archives.html
+Kozak's Factor Timing Decile Files,True,file,kozak_ft_deciles,finm32800_factor_timings,,./files/finm32800_factor_timings/kozak_ft_deciles.html
+Macro Predictor Downloads,True,file,macro_downloads,finm32800_factor_timings,,./files/finm32800_factor_timings/macro_downloads.html
+Final Report (PDF),True,file,report,finm32800_factor_timings,,./files/finm32800_factor_timings/report.html

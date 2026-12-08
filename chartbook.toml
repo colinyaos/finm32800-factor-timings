@@ -1,9 +1,15 @@
 [project]
+# The pipeline's ID, without the "colinyaos/" scope ChartBook would take from
+# the git remote, so pages read finm32800_factor_timings:<name>
+id = "finm32800_factor_timings"
 name = "FINM 32800 Final Project: Factor Timing"
-description = "Factor timing paper replication"
-maintainer = "Colin Yao"
-contributors = ["Colin Yao"]
+description = "Replication of Haddad, Kozak and Santosh (2020), Factor Timing, on the authors' portfolios and our own CRSP/Compustat build, updated to 2025 and extended to constrained portfolios"
+maintainer = "Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu"
+contributors = ["Colin Yao", "Aaron Jay", "Sverrir Hákonarson", "Charlie Wu"]
 os_compatibility = ["Windows", "Linux", "macOS"]
+repo_url = "https://github.com/colinyaos/finm32800-factor-timings"
+# Where .github/workflows/deploy_pages.yml publishes docs/ (GitHub Pages)
+site_url = "https://colinyaos.github.io/finm32800-factor-timings/"
 # The ChartBook this project needs: an older one stops, and says how to upgrade
 requires_chartbook = ">=0.5.1"
 
@@ -13,6 +19,12 @@ requires_chartbook = ">=0.5.1"
 build = "doit"
 
 [notebooks]
+
+
+[notebooks.factor_timing_report]
+name = "Factor Timing: Results"
+description = "Every table and figure of the report, in the report's order (data validation, replication and update, the constrained-timing extension, the appendix), read from the pipeline's outputs."
+path = "./_output/factor_timing_report_ipynb.ipynb"
 
 
 [dataframes]
@@ -64,7 +76,7 @@ observation_period = "1974-01 to 2017-12"
 release_lag = "None"
 release_timing = "Rebuilt with the pipeline"
 units = "Percent"
-path = "./_output/figure1.png"
+path = "./_output/figure1.html"
 docs = """
 Figure 1 of Haddad, Kozak and Santosh (2020), from `src/figure1.py` (`doit figure1`). Bars: IS and OOS monthly R2 (%), OOS on 1996-2017 from 1974-1995 coefficients; dotted line: each PC's share of the first-half variance (%). The takeaway is in `_output/figure1_caption.txt`.
 """
@@ -95,7 +107,7 @@ observation_period = "1974-01 to 2017-12"
 release_lag = "None"
 release_timing = "Rebuilt with the pipeline"
 units = "Annualized variance"
-path = "./_output/figure2.png"
+path = "./_output/figure2.html"
 docs = """
 Figure 2 of Haddad, Kozak and Santosh (2020), from `src/figure2.py` (`doit figure2`). Solid: factor timing (the market and PC1-PC5 forecast by their own bm); dashed: market timing (the PCs' means constant, the market forecast by D/P, market volatility, term spread, corporate spread, cay, GDP growth and sentiment). Both are 12 w_t' Sigma w_t, in sample, the series Table 8 regresses. Shaded: NBER recession months (FRED USREC). The takeaway is in `_output/figure2_caption.txt`.
 """
@@ -113,4 +125,878 @@ pull_method = "Computed by src/figure2.py"
 path = "./_output/figure2.csv"
 docs = """
 One row per source (`kozak`, `ours`) and month (`date`, 1974-01 to 2017-12): `ft` and `mt`, the annualized conditional SDF variance under factor timing and macro market timing, and `recession` (1 in an NBER recession month, unlagged).
+"""
+
+
+# ---------------------------------------------------------------------------
+# Raw pulls (src/pull_*.py). Every WRDS table is under WRDS's terms: it is
+# documented here, not shared.
+# ---------------------------------------------------------------------------
+
+[dataframes.crsp_monthly_stock]
+name = "CRSP Monthly Stock File (raw)"
+description = "Monthly returns, prices, shares and share-type flags of every CRSP security, as pulled from the CIZ stock file."
+sources = ["CRSP"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Returns", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_crsp.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/CRSP_monthly_stock.parquet"
+date_col = "date"
+docs = """
+`crsp.msf_v2` joined to `crsp.stksecurityinfohist`, pulled by `src/pull_crsp.py` (`doit pull:crsp`). One row per `permno` and month: `ret`, `retx`, `prc`, `shrout`, `vol`, `cfacshr`, `siccd`, `primaryexch` and the CIZ share-type flags (`securitytype`, `sharetype`, `usincflg`, `issuertype`, `tradingstatusflg` ...). `clean_crsp` filters it into `crsp_monthly_clean`.
+"""
+
+
+[dataframes.crsp_daily_index]
+name = "CRSP Daily Index Returns"
+description = "Daily value- and equal-weighted CRSP market returns with dividends."
+sources = ["CRSP"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Returns", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_crsp.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/CRSP_daily_index.parquet"
+date_col = "date"
+docs = """
+`crsp.dsi`: `vwretd` and `ewretd` by day. `daily_characteristics` uses `vwretd` as the market in its rolling betas, and `macro` uses it for realized market volatility.
+"""
+
+
+[dataframes.crsp_daily_stock]
+name = "CRSP Daily Stock Returns"
+description = "Daily return of every CRSP security, one parquet file per year."
+sources = ["CRSP"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Returns", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_crsp.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/crsp_daily/crsp_daily_*.parquet"
+date_col = "date"
+docs = """
+`crsp.dsf_v2` (`permno`, `date`, `ret`), pulled a year at a time into `_data/crsp_daily/` so an interrupted pull resumes. `daily_characteristics` turns it into monthly idiosyncratic volatility and beta.
+"""
+
+
+[dataframes.fama_french_factors_daily]
+name = "Fama-French Factors (daily)"
+description = "The daily Fama-French market, size and value factors and the risk-free rate."
+sources = ["Kenneth French's data library"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Factors", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS via src/pull_fama_french.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/FF_FACTORS_daily.parquet"
+date_col = "date"
+docs = """
+`ff.factors_daily`: `mktrf`, `smb`, `hml`, `rf` as decimals. The daily risk-free rate turns daily stock returns into excess returns in `daily_characteristics`.
+"""
+
+
+[dataframes.ff49_sic]
+name = "Fama-French 49 Industry SIC Map"
+description = "The SIC code ranges that make up each of the Fama-French 49 industries."
+sources = ["Kenneth French's data library"]
+providers = ["Kenneth French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+tags = ["Equities", "Industries", "Raw"]
+access_types = ["Public"]
+pull_method = "Download via src/pull_fama_french.py"
+path = "./_data/FF49_SIC.parquet"
+docs = """
+Parsed from French's `Siccodes49.txt` (kept beside it in `_data/`): one row per range, `sic_low` to `sic_high`, in industry `ff49`. The industry-relative anomalies (industry momentum, industry-adjusted characteristics) use it.
+"""
+
+
+[dataframes.french_deciles]
+name = "Kenneth French Anomaly Deciles"
+description = "Monthly value-weighted decile returns and firm counts of French's sorted portfolios, for the anomalies he publishes."
+sources = ["Kenneth French's data library"]
+providers = ["Kenneth French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+tags = ["Equities", "Anomalies", "Raw", "Validation"]
+access_types = ["Public"]
+pull_method = "Download via src/pull_fama_french.py"
+path = "./_data/French_deciles.parquet"
+date_col = "date"
+docs = """
+One row per `anomaly`, `decile` and month: `ret` (decimal) and `n_firms`. `validate_data` correlates our deciles with these as a check independent of Kozak's.
+"""
+
+
+[dataframes.french_value_bm]
+name = "Kenneth French Value Deciles' Book-to-Market"
+description = "The yearly book-to-market of each of French's value deciles."
+sources = ["Kenneth French's data library"]
+providers = ["Kenneth French"]
+provider_links = ["https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"]
+tags = ["Equities", "Anomalies", "Raw", "Validation"]
+access_types = ["Public"]
+pull_method = "Download via src/pull_fama_french.py"
+path = "./_data/French_value_bm.parquet"
+docs = """
+One row per `year` and `decile`: the deciles' `bm`. `validate_data` checks our value deciles' bm against it.
+"""
+
+
+[dataframes.compustat_annual]
+name = "Compustat Annual Fundamentals (raw)"
+description = "Annual balance-sheet, income and cash-flow items of every Compustat North America firm."
+sources = ["Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Fundamentals", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/Compustat.parquet"
+date_col = "datadate"
+docs = """
+`comp.funda` (industrial format, consolidated, standard): the items the anomaly signals need (`seq`, `ceq`, `pstk*`, `at`, `lt`, `txditc`, `revt`, `cogs`, `ib` ...) by `gvkey` and `datadate`. `clean_compustat` cleans it into `compustat_annual_clean`.
+"""
+
+
+[dataframes.compustat_quarterly]
+name = "Compustat Quarterly Fundamentals (raw)"
+description = "Quarterly equity, assets, liabilities and earnings of every Compustat North America firm, with report dates."
+sources = ["Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Fundamentals", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/Compustat_quarterly.parquet"
+date_col = "datadate"
+docs = """
+`comp.fundq`: `seqq`, `ceqq`, `pstkq`, `txditcq`, `atq`, `ltq`, `ibq` and the report date `rdq`, by `gvkey` and `datadate`. The quarterly signals (ROE, ROA, SUE) are built from it.
+"""
+
+
+[dataframes.compustat_short_interest]
+name = "Compustat Short Interest"
+description = "Shares sold short in each security, twice a month."
+sources = ["Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/Compustat_short_interest.parquet"
+date_col = "datadate"
+docs = """
+`comp.sec_shortint` and its legacy table: `shortint` by `gvkey`, `iid` and `datadate`, with `source` naming the table. The short-interest anomaly uses it.
+"""
+
+
+[dataframes.crsp_compustat_link]
+name = "CRSP-Compustat Link Table"
+description = "The CCM links from Compustat gvkeys to CRSP permnos, with their types and valid dates."
+sources = ["CRSP", "Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Raw"]
+access_types = ["WRDS subscription"]
+pull_method = "WRDS SQL via src/pull_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/CRSP_Comp_Link_Table.parquet"
+docs = """
+`crsp.ccmxpf_lnkhist`: `gvkey`, `permno`, `liid`, `linktype`, `linkprim`, `linkdt` to `linkenddt`. `clean_compustat` keeps the LC/LU primary links when it merges the fundamentals onto CRSP.
+"""
+
+
+[dataframes.fred_macro]
+name = "FRED Macro Series"
+description = "Monthly GDP, CPI, 10-year and 3-month Treasury yields, Moody's Baa and Aaa yields, and the NBER recession indicator."
+sources = ["FRED"]
+providers = ["Federal Reserve Bank of St. Louis"]
+provider_links = ["https://fred.stlouisfed.org/"]
+tags = ["Macroeconomics", "Raw"]
+access_types = ["Public"]
+pull_method = "FRED download via src/pull_macro.py"
+path = "./_data/macro/fred_macro.parquet"
+date_col = "date"
+docs = """
+GDP, CPIAUCSL, GS10, TB3MS, BAA, AAA and USREC, pulled by `src/pull_macro.py` (`doit pull:macro`), quarterly GDP carried to months. `macro` turns them into growth, inflation, the term spread and the corporate spread.
+"""
+
+
+[dataframes.bw_sentiment]
+name = "Baker-Wurgler Investor Sentiment"
+description = "The Baker-Wurgler sentiment index, its orthogonalized version and its components, monthly."
+sources = ["Baker and Wurgler"]
+providers = ["Jeffrey Wurgler"]
+provider_links = ["https://github.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex"]
+tags = ["Macroeconomics", "Sentiment", "Raw"]
+access_types = ["Public"]
+pull_method = "Download via src/pull_sentiment.py"
+path = "./_data/bw_sentiment.parquet"
+date_col = "date"
+docs = """
+`SENT` and `SENT_ORTH` (from 1965-07) and the components (`pdnd`, `ripo`, `nipo`, `cefd`, `s` ...), pulled by `src/pull_sentiment.py` (`doit pull_sentiment`). Table 5's sentiment rows and the market-timing predictors use it, through `macro_monthly`.
+"""
+
+
+[dataframes.kozak_signals]
+name = "Kozak's Stock-Level Anomaly Signals"
+description = "Kozak's cross-sectionally ranked anomaly characteristics and excess return of each stock, monthly."
+sources = ["Kozak's Factor Timing data"]
+providers = ["Serhiy Kozak"]
+provider_links = ["https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Raw", "Validation"]
+access_types = ["Public"]
+pull_method = "Download via src/pull_kozak.py"
+path = "./_data/kozak_signals.parquet"
+date_col = "date"
+docs = """
+From `KT_characteristic_signals-05FEB2020.7z` (`doit pull_kozak`): one row per `permno` and month, `re` (excess return) and one column per anomaly signal, ranked and standardized each month. `compare_kozak_signals` checks our signals against it stock by stock.
+"""
+
+
+[dataframes.kozak_managed_portfolios]
+name = "Kozak's Managed Anomaly Portfolios"
+description = "The monthly returns of Kozak, Nagel and Santosh's 55 characteristic-managed anomaly portfolios and the market."
+sources = ["Kozak's Factor Timing data"]
+providers = ["Serhiy Kozak"]
+provider_links = ["https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Raw", "Validation"]
+access_types = ["Public"]
+pull_method = "Download via src/pull_kozak.py"
+path = "./_data/kozak_managed/managed_portfolios_anom_55.csv"
+date_col = "date"
+docs = """
+From `SCS_managed_portfolios-monthly-05FEB2020.7z`: `date` (MM/YYYY), the market excess return `rme`, the equal-weighted return `re_ew`, and `r_<anomaly>` for each managed portfolio. `compare_kozak_signals` compares our managed returns with these.
+"""
+
+
+# ---------------------------------------------------------------------------
+# Raw files that are not tables
+# ---------------------------------------------------------------------------
+
+[files.kozak_ft_deciles]
+name = "Kozak's Factor Timing Decile Files"
+description = "Kozak's monthly decile returns (ret10_*) and book-to-market (bmc10_*) for each of the 50 anomalies: the paper's own data."
+sources = ["Kozak's Factor Timing data"]
+providers = ["Serhiy Kozak"]
+provider_links = ["https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Raw"]
+pull_method = "Download via src/pull_kozak.py"
+path = "./_data/kozak_ft_monthly/FT-17APR19-monthly/*.csv"
+docs = """
+Unpacked from `FT-17APR19-monthly.7z`: 220 CSVs, two per anomaly. `preprocessing.py` reads them as the "Kozak's deciles" source in every table, and `compare_kozak` checks `anomaly_portfolios` against them.
+"""
+
+
+[files.kozak_archives]
+name = "Kozak's Data Archives"
+description = "The .7z archives as downloaded from Kozak's site: the factor timing deciles, the stock-level signals and the managed portfolios."
+sources = ["Kozak's Factor Timing data"]
+providers = ["Serhiy Kozak"]
+provider_links = ["https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Raw"]
+pull_method = "Download via src/pull_kozak.py"
+path = "./_data/*.7z"
+docs = """
+`FT-17APR19-monthly.7z`, `KT_characteristic_signals-05FEB2020.7z` and `SCS_managed_portfolios-monthly-05FEB2020.7z`, kept so the unpacked files can be rebuilt without downloading again.
+"""
+
+
+[files.macro_downloads]
+name = "Macro Predictor Downloads"
+description = "Lettau's cay, Herskovic et al.'s common idiosyncratic volatility, and Shiller's CAPE data, as downloaded."
+sources = ["Lettau", "Herskovic et al.", "Robert Shiller"]
+providers = ["Martin Lettau", "Bernard Herskovic", "Robert Shiller"]
+provider_links = ["https://sites.google.com/view/martinlettau/data", "https://bernardherskovic.com/data", "http://www.econ.yale.edu/~shiller/data.htm"]
+tags = ["Macroeconomics", "Raw"]
+pull_method = "Download via src/pull_macro.py"
+path = "./_data/macro/[ci]*"  # cay_current.csv, civ_time_series.xlsx, ie_data.xls; not fred_macro
+docs = """
+`cay_current.csv` (quarterly cay), `civ_time_series.xlsx` (CIV) and `ie_data.xls` (Shiller's CAPE). `macro` reads them into `macro_monthly`.
+"""
+
+
+# ---------------------------------------------------------------------------
+# Cleaned and built data
+# ---------------------------------------------------------------------------
+
+[dataframes.crsp_monthly_clean]
+name = "CRSP Monthly Stocks (cleaned)"
+description = "Common stocks on NYSE, AMEX and Nasdaq, with delisting-adjusted returns, market equity and its lag."
+sources = ["CRSP"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Returns", "Cleaned"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/clean_crsp.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/CRSP_monthly_clean.parquet"
+date_col = "date"
+docs = """
+`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ thousands) and an `nyse` flag for the breakpoints.
+"""
+
+
+[dataframes.compustat_annual_clean]
+name = "Compustat Annual (cleaned)"
+description = "Annual fundamentals with one fiscal year-end per firm-year and book equity computed."
+sources = ["Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Fundamentals", "Cleaned"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/clean_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/Compustat_annual_clean.parquet"
+date_col = "datadate"
+docs = """
+`compustat_annual` through the filters in `_output/filter_log_compustat.csv` (`doit clean_compustat`), with book equity and the derived items the annual signals need.
+"""
+
+
+[dataframes.compustat_quarterly_clean]
+name = "Compustat Quarterly (cleaned)"
+description = "Quarterly fundamentals with one row per firm-quarter and quarterly book equity computed."
+sources = ["Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Fundamentals", "Cleaned"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/clean_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/Compustat_quarterly_clean.parquet"
+date_col = "datadate"
+docs = """
+`compustat_quarterly` deduplicated by `gvkey` and `datadate` (`_output/filter_log_compustat.csv`), with `se_q`, `ps_q` and quarterly book equity.
+"""
+
+
+[dataframes.crsp_compustat_monthly]
+name = "CRSP-Compustat Merged Monthly"
+description = "Cleaned CRSP stock-months with the latest annual and quarterly fundamentals available at each month."
+sources = ["CRSP", "Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Fundamentals", "Cleaned"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/clean_compustat.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/CRSP_Compustat_monthly.parquet"
+date_col = "date"
+docs = """
+`crsp_monthly_clean` joined through `crsp_compustat_link` to `compustat_annual_clean` (lagged six months past the fiscal year-end) and `compustat_quarterly_clean` (from the report date). The input to every accounting signal in `build_anomaly_portfolios`.
+"""
+
+
+[dataframes.daily_characteristics]
+name = "Daily-Return Characteristics"
+description = "Each stock's monthly idiosyncratic volatility and market beta, estimated from daily returns."
+sources = ["CRSP", "Kenneth French's data library"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Anomalies", "Cleaned"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/daily_characteristics.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/daily_characteristics.parquet"
+date_col = "month"
+docs = """
+From `crsp_daily_stock`, `crsp_daily_index` and `fama_french_factors_daily` (`doit daily_characteristics`): `ivol` and `beta` by `permno` and `month`, for the idiosyncratic-volatility and beta anomalies.
+"""
+
+
+[dataframes.anomaly_portfolios]
+name = "Anomaly Decile Portfolios (our build)"
+description = "Monthly value-weighted decile returns, book-to-market, size and firm counts of the 50 anomalies, built from CRSP and Compustat."
+sources = ["CRSP", "Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Equities", "Anomalies", "Cleaned"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/build_anomaly_portfolios.py"
+restrictions = "WRDS subscribers only"
+path = "./_data/anomaly_portfolios.parquet"
+date_col = "date"
+docs = """
+From `crsp_compustat_monthly`, `daily_characteristics` and `ff49_sic` (`doit build_anomaly_portfolios`): one row per `date`, `anomaly` and `decile` with `ret`, `bm`, `me`, `n_firms` and the mean characteristic `char`, NYSE breakpoints, to 2025. The "our build" source in every table and figure; `compare_kozak` checks it against `kozak_ft_deciles`.
+"""
+
+
+[dataframes.macro_monthly]
+name = "Monthly Macro Predictors"
+description = "The market-timing predictors: D/P, market volatility, GDP growth, inflation, term and corporate spreads, CAPE E/P, sentiment, cay, CIV, and the recession indicator."
+sources = ["CRSP", "FRED", "Baker and Wurgler", "Lettau", "Herskovic et al.", "Robert Shiller"]
+providers = ["Wharton Research Data Services", "Federal Reserve Bank of St. Louis", "Jeffrey Wurgler", "Martin Lettau", "Bernard Herskovic", "Robert Shiller"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://fred.stlouisfed.org/", "https://github.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex", "https://sites.google.com/view/martinlettau/data", "https://bernardherskovic.com/data", "http://www.econ.yale.edu/~shiller/data.htm"]
+tags = ["Macroeconomics", "Cleaned"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/macro.py"
+path = "./_data/macro_monthly.parquet"
+date_col = "date"
+docs = """
+From `crsp_index`, `crsp_daily_index`, `fred_macro`, `bw_sentiment` and `macro_downloads` (`doit macro`), one row per month, each series as known at month end. Tables 5 and 8 and Figure 2's market timing use it.
+"""
+
+
+# ---------------------------------------------------------------------------
+# Data validation (src/clean_*.py, src/compare_kozak*.py, src/validate_data.py)
+# ---------------------------------------------------------------------------
+
+[dataframes.filter_log_crsp]
+name = "CRSP Cleaning Log"
+description = "Rows before, removed and after each filter clean_crsp applies."
+sources = ["CRSP"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Validation"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/clean_crsp.py"
+path = "./_output/filter_log_crsp.csv"
+docs = """
+One row per filter step: `dataset`, `step`, `rows_before`, `rows_removed`, `rows_after`.
+"""
+
+
+[dataframes.filter_log_compustat]
+name = "Compustat Cleaning Log"
+description = "Rows before, removed and after each filter clean_compustat applies to the annual and quarterly files."
+sources = ["Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Validation"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/clean_compustat.py"
+path = "./_output/filter_log_compustat.csv"
+docs = """
+One row per filter step: `dataset` (annual or quarterly), `step`, `rows_before`, `rows_removed`, `rows_after`.
+"""
+
+
+[dataframes.filter_counts]
+name = "Filter Counts (Table V2)"
+description = "Both cleaning logs together: every row the pipeline drops, by dataset and step."
+sources = ["CRSP", "Compustat"]
+providers = ["Wharton Research Data Services"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/"]
+tags = ["Validation"]
+access_types = ["WRDS subscription"]
+pull_method = "Computed by src/validate_data.py"
+path = "./_output/filter_counts.csv"
+docs = """
+`filter_log_crsp` and `filter_log_compustat` stacked, as the report's filter table prints them.
+"""
+
+
+[dataframes.kozak_comparison]
+name = "Our Deciles vs Kozak's"
+description = "For each anomaly: how closely our decile returns, long-short return and bm spread track Kozak's, and whether it passes."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Anomalies", "Validation"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/compare_kozak.py"
+path = "./_output/kozak_comparison.csv"
+docs = """
+`anomaly_portfolios` against `kozak_ft_deciles`, 1974-2017: `months`, `deciles_compared`, `min_decile_ret_corr`, `ls_ret_corr`, `ls_bm_corr`, both long-short means, `median_bm_ratio`, `firm_ratio` and `passes`.
+"""
+
+
+[dataframes.kozak_bm_timing]
+name = "Kozak bm Timing Check"
+description = "Correlation of our long-short bm with Kozak's shifted a month back, not at all, and a month forward, per anomaly."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Anomalies", "Validation"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/compare_kozak.py"
+path = "./_output/kozak_bm_timing.csv"
+docs = """
+`shift_-1`, `shift_+0`, `shift_+1`: the correlation peaks at `shift_+0` when our bm is dated as Kozak dates his, ruling out an off-by-one month.
+"""
+
+
+[dataframes.kozak_signal_comparison]
+name = "Our Signals vs Kozak's Stock-Level Signals"
+description = "For each anomaly: coverage of Kozak's stock-months, rank correlation of the signals, and correlation of the managed-portfolio returns."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Anomalies", "Validation"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/compare_kozak_signals.py"
+path = "./_output/kozak_signal_comparison.csv"
+docs = """
+Our characteristics against `kozak_signals` and `kozak_managed_portfolios`: `long_leg`, `kozak_rises_with`, `kozak_stock_months`, `coverage`, `rank_corr`, `managed_corr`, `managed_corr_his_universe`, `spread_corr_inverse_n`.
+"""
+
+
+[dataframes.validation_checks]
+name = "Data Validation Checks (Table V1)"
+description = "Each validation check, its statistic, value, threshold and whether it passes: the market against Fama-French, our deciles against French's and Kozak's, coverage and gaps."
+sources = ["CRSP", "Compustat", "Kenneth French's data library", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Kenneth French", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html", "https://serhiykozak.com/data-code"]
+tags = ["Validation"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/validate_data.py"
+path = "./_output/validation_checks.csv"
+docs = """
+One row per `check` and `statistic`: `value`, `threshold`, `passes`. `doit validate_data` writes it; the report's Data Validation section prints it.
+"""
+
+
+[dataframes.anomaly_summary]
+name = "Anomaly Summary (Table A2)"
+description = "Each of the 50 anomalies: how it is sorted and rebalanced, its first full month, mean firm count, and how it compares with Kozak's."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Anomalies", "Validation"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/validate_data.py"
+path = "./_output/anomaly_summary.csv"
+docs = """
+`anomaly`, `order`, `paper_name`, `long_leg`, `sort`, `rebalance`, `financials`, `first_full_month`, `mean_firms`, the `kozak_comparison` correlations, `firm_ratio`, `passes`, and `known_failure` (why an anomaly that fails is expected to).
+"""
+
+
+[charts.validation_figure]
+name = "Validation Figure: Our Long-Short Returns vs Kozak's"
+description = "For each anomaly, the correlation of our long-short return and bm spread with Kozak's, against the pass thresholds."
+dataframe = "anomaly_summary"
+tags = ["Anomalies", "Validation"]
+frequency = "Monthly"
+observation_period = "1974-01 to 2017-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Correlation"
+path = "./_output/validation_figure.html"
+docs = """
+From `src/validate_data.py` (`doit validate_data`), the report's Figure V1. The takeaway is in `_output/validation_figure_caption.txt`.
+"""
+
+
+# ---------------------------------------------------------------------------
+# Replication tables (src/table*.py, src/replication_summary.py)
+# Sources: "Paper" (the published numbers), "Kozak's deciles", "Our build",
+# and "Our build, to 2025" (the update).
+# ---------------------------------------------------------------------------
+
+[dataframes.table1]
+name = "Table 1: Variance Explained by the Anomaly PCs"
+description = "The share of variance (%) of each of the first ten PCs of the 50 anomaly long-short returns, and the cumulative 5 and 10, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table1.py"
+path = "./_output/table1.csv"
+docs = """
+Table 1 of Haddad, Kozak and Santosh (2020), `doit table1`. One row per `Source`; `PC1` ... `PC10`, `Cum. 5`, `Cum. 10` in percent.
+"""
+
+
+[dataframes.table2]
+name = "Table 2: Predicting the PCs with Their Own bm"
+description = "Coefficient, Newey-West t, and R2 of the market and PC1-PC5 regressed on their own bm, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Predictability", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table2.py"
+path = "./_output/table2.csv"
+docs = """
+Table 2 of the paper, `doit table2`. One row per `Source` and `Statistic` (`coef`, `t_nw`, R2 in and out of sample ...); columns `MKT`, `PC1` ... `PC5`.
+"""
+
+
+[dataframes.table3]
+name = "Table 3: Predicting Each Anomaly with Its Own bm"
+description = "In- and out-of-sample R2 of each anomaly's long-short return on its own bm, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Anomalies", "Predictability", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table3.py"
+path = "./_output/table3.csv"
+docs = """
+Table 3 of the paper, `doit table3`. The CSV has two header rows: the first names the source (`Paper`, `Kozak`, `Ours`, `Ours, to 2025`), the second the sample (`IS`, `OOS`); the third row labels the index column `Anomaly`. Read it with `pandas.read_csv(path, header=[0, 1], index_col=0)`.
+"""
+
+
+[dataframes.table5]
+name = "Table 5: Out-of-Sample R2 of Alternative Forecasts"
+description = "Total OOS R2 and the mean, median and SD of the anomalies' OOS R2, for each combination of targets, predictors and method, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data", "Baker and Wurgler"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak", "Jeffrey Wurgler"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code", "https://github.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex"]
+tags = ["Equities", "Anomalies", "Predictability", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table5.py"
+path = "./_output/table5.csv"
+docs = """
+Table 5 of the paper, `doit table5`. Two header rows: the group (`Method`, `Paper`, `Kozak`, `Ours`, `Ours, to 2025`) and the field (`targets`, `predictors`, `method`, `note`, `OOS total R2`, `Mean`, `Median`, `SD`); the index is the table's `row`. Read it with `pandas.read_csv(path, header=[0, 1], index_col=0)`.
+"""
+
+
+[dataframes.table6]
+name = "Table 6: Sharpe Ratios of the Timing Strategies"
+description = "In- and out-of-sample Sharpe ratios and information ratios of factor investing, market timing, factor timing, anomaly timing and pure anomaly timing, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table6.py"
+path = "./_output/table6.csv"
+docs = """
+Table 6 of the paper, `doit table6`. One row per `source` and `statistic` (`is_sharpe`, `oos_sharpe`, information ratios ...); one column per strategy.
+"""
+
+
+[dataframes.table7]
+name = "Table 7: Variance of the SDF"
+description = "Mean and standard deviation of the conditional SDF variance under factor investing, market timing and factor timing, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table7.py"
+path = "./_output/table7.csv"
+docs = """
+Table 7 of the paper, `doit table7`. One row per `source` and `statistic` (`mean_var`, `std_var` ...); one column per strategy.
+"""
+
+
+[dataframes.table8]
+name = "Table 8: SDF Variance and Macro Variables"
+description = "Coefficients and t-statistics of the factor timing and market timing SDF variance regressed on each macro variable, by source."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data", "FRED", "Baker and Wurgler", "Lettau", "Herskovic et al."]
+providers = ["Wharton Research Data Services", "Serhiy Kozak", "Federal Reserve Bank of St. Louis", "Jeffrey Wurgler", "Martin Lettau", "Bernard Herskovic"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code", "https://fred.stlouisfed.org/", "https://github.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex", "https://sites.google.com/view/martinlettau/data", "https://bernardherskovic.com/data"]
+tags = ["Equities", "Factor Timing", "Macroeconomics", "Replication"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/table8.py"
+path = "./_output/table8.csv"
+docs = """
+Table 8 of the paper, `doit table8`. One row per `source` and `variable` (from `macro_monthly`): `ft_coef`, `ft_t`, `mt_coef`, `mt_t`.
+"""
+
+
+[dataframes.replication_summary]
+name = "Replication Summary"
+description = "Every replication target: the number we get, the paper's value with its tolerance, whether it passes, and why a known failure fails."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Replication", "Validation"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/replication_summary.py"
+path = "./_output/replication_summary.csv"
+docs = """
+The targets in `src/replication_targets.py` checked against Tables 1-8 (`doit replication_summary`): `table`, `check`, `source`, `value`, `target`, `passes`, `known_failure`, `reason`, `section`. The report's appendix prints it.
+"""
+
+
+# ---------------------------------------------------------------------------
+# Extension: factor timing under portfolio constraints
+# (src/constrained_timing.py, src/timing_bootstrap.py,
+#  src/constrained_timing_report.py)
+# ---------------------------------------------------------------------------
+
+[dataframes.constrained_timing]
+name = "Constrained Timing Performance"
+description = "Sharpe, information ratio, volatility, certainty equivalent, gross exposure and how often the constraint binds, for every design, source, constraint and strategy."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/constrained_timing.py"
+path = "./_output/constrained_timing.csv"
+docs = """
+`doit constrained_timing`. One row per `design` (`is`, `oos`, `post_published`, `post_frozen`, `post_refit`, `real_time`), `source`, `constraint` (none; gross exposure at most 2; 10% volatility; no stock shorted; C3's assets unconstrained), `period` and `strategy`: `gamma`, `months`, `sharpe`, `information_ratio`, `volatility`, `certainty_equivalent`, `model_utility`, `mean_gross_exposure`, `binding_share`.
+"""
+
+
+[dataframes.constrained_timing_leverage_caps]
+name = "Constrained Timing Across Leverage Caps"
+description = "The same performance statistics with the gross-exposure cap set from 1 to higher values."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/constrained_timing.py"
+path = "./_output/constrained_timing_leverage_caps.csv"
+docs = """
+Columns as in `constrained_timing`, `constraint` = `leverage`, one block per `cap`. The report's leverage-cap table reads it.
+"""
+
+
+[dataframes.constrained_timing_monthly]
+name = "Constrained Timing Monthly Returns"
+description = "Each strategy's monthly return, gross exposure, and whether the constraint binds, for every design, source and constraint."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/constrained_timing.py"
+path = "./_output/constrained_timing_monthly.parquet"
+date_col = "month"
+docs = """
+One row per `design`, `source`, `constraint`, `cap`, `strategy` and `month`: `ret`, `gross`, `binds`, `mean_variance`, `gamma`. `timing_bootstrap` resamples it.
+"""
+
+
+[dataframes.constrained_timing_allocations]
+name = "Constrained Timing Allocations"
+description = "Each strategy's mean weight and mean share of gross exposure in the market and each anomaly leg, by design, source and constraint."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/constrained_timing.py"
+path = "./_output/constrained_timing_allocations.parquet"
+docs = """
+One row per `strategy`, `period`, `asset` (`MKT`, `<anomaly>_p1`, `<anomaly>_p10` ...), `design`, `source`, `constraint`, `cap`: `mean_weight`, `mean_share_of_gross`.
+"""
+
+
+[dataframes.timing_bootstrap]
+name = "Timing Bootstrap Intervals"
+description = "Circular block bootstrap 95% intervals for the information ratios and their changes across constraints and periods."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/timing_bootstrap.py"
+path = "./_output/timing_bootstrap.csv"
+docs = """
+From `constrained_timing_monthly` (`doit timing_bootstrap`), 12-month blocks, 5,000 draws. One row per `design`, `source`, `period`, `constraint`, `strategy` and `statistic` (`ir`, `ir_minus_none` ...): `estimate`, `lower`, `upper`, and `share_at_or_below_zero`.
+"""
+
+
+[dataframes.extension_ir]
+name = "Extension Table: Information Ratios Under Constraints"
+description = "Factor investing and factor timing Sharpe ratios, and factor timing's information ratio with its 95% interval, for each constraint and sample."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/constrained_timing_report.py"
+path = "./_output/extension_ir.csv"
+docs = """
+From `constrained_timing` and `timing_bootstrap` (`doit constrained_timing_report`). Two header rows: the sample (source and period) and the statistic (`FI Sharpe`, `FT Sharpe`, `FT inf. ratio [95% CI]`); the index is the `constraint`. Read it with `pandas.read_csv(path, header=[0, 1], index_col=0)`.
+"""
+
+
+[dataframes.extension_real_time]
+name = "Extension Table: Real-Time Information Ratios"
+description = "Factor timing's information ratio before and after 2018 under each constraint, its change, and the change relative to the unconstrained strategy, with 95% intervals."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code"]
+tags = ["Equities", "Factor Timing", "Extension"]
+access_types = ["WRDS subscription", "Public"]
+pull_method = "Computed by src/constrained_timing_report.py"
+path = "./_output/extension_real_time.csv"
+docs = """
+From `constrained_timing` and `timing_bootstrap`. One row per `constraint`; each cell is an estimate with its bootstrap interval, as text.
+"""
+
+
+[charts.extension_ir]
+name = "Extension: Information Ratio by Constraint"
+description = "Factor timing's information ratio over factor investing with its 95% bootstrap interval, for each constraint and sample."
+dataframe = "timing_bootstrap"
+tags = ["Equities", "Factor Timing", "Extension"]
+frequency = "Monthly"
+observation_period = "1974-01 to 2025-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Annualized information ratio"
+path = "./_output/extension_ir.html"
+docs = """
+From `src/constrained_timing_report.py` (`doit constrained_timing_report`). Its caption is in `_output/extension_captions.json`; `extension_ir` is the same numbers as a table.
+"""
+
+
+[charts.extension_real_time]
+name = "Extension: Real-Time Factor Timing"
+description = "Cumulative excess return of real-time factor timing over factor investing under each constraint, before and after the paper's sample ends."
+dataframe = "constrained_timing_monthly"
+tags = ["Equities", "Factor Timing", "Extension"]
+frequency = "Monthly"
+observation_period = "1996-01 to 2025-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Cumulative return"
+path = "./_output/extension_real_time.html"
+docs = """
+From `src/constrained_timing_report.py`. Its caption is in `_output/extension_captions.json`; `extension_real_time` gives the information ratios behind it.
+"""
+
+
+[charts.extension_predictors]
+name = "Extension: The PCs' Predictors"
+description = "The timing predictors (the bm of the market and PC1-PC5) in standard deviations from their 1974-2017 means, with the band the model was fitted on shaded."
+dataframe = "anomaly_portfolios"
+tags = ["Equities", "Factor Timing", "Extension"]
+frequency = "Monthly"
+observation_period = "1974-01 to 2025-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Standard deviations"
+path = "./_output/extension_predictors.html"
+docs = """
+From `src/constrained_timing_report.py`, built from `anomaly_portfolios`. Its caption is in `_output/extension_captions.json`.
+"""
+
+
+[charts.extension_allocations]
+name = "Extension: Where the Constrained Strategies Invest"
+description = "Mean share of gross exposure in the market and the anomaly legs under each constraint."
+dataframe = "constrained_timing_allocations"
+tags = ["Equities", "Factor Timing", "Extension"]
+frequency = "Monthly"
+observation_period = "1974-01 to 2025-12"
+release_lag = "None"
+release_timing = "Rebuilt with the pipeline"
+units = "Share of gross exposure"
+path = "./_output/extension_allocations.html"
+docs = """
+From `src/constrained_timing_report.py`, built from `constrained_timing_allocations`. Its caption is in `_output/extension_captions.json`.
+"""
+
+
+[files.report]
+name = "Final Report (PDF)"
+description = "The written report: replication, update, data validation and the constrained-timing extension."
+sources = ["CRSP", "Compustat", "Kozak's Factor Timing data", "FRED", "Baker and Wurgler"]
+providers = ["Wharton Research Data Services", "Serhiy Kozak", "Federal Reserve Bank of St. Louis", "Jeffrey Wurgler"]
+provider_links = ["https://wrds-www.wharton.upenn.edu/", "https://serhiykozak.com/data-code", "https://fred.stlouisfed.org/", "https://github.com/BWInvestorSentimentIndex/BakerandWurglerInvestorSentimentIndex"]
+tags = ["Report"]
+pull_method = "Compiled by doit compile_latex_docs from reports/report.tex"
+path = "./reports/report.pdf"
+docs = """
+`reports/report.tex` compiled with xelatex (`doit compile_latex_docs`); its tables and figures are the outputs above.
 """

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Methodology &#8212; FINM 32800 Final Project: Factor Timing</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1e83680c" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=b9472d72"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'project_overview/methodology';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/chartbook-freshness.js?v=8268199e"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Factor Timing: Results" href="../cb/notebooks/finm32800_factor_timings/factor_timing_report_ipynb.html" />
+    <link rel="prev" title="Data Sources" href="data_sources.html" /> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+     
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="FINM 32800 Final Project: Factor Timing - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="FINM 32800 Final Project: Factor Timing - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    FINM 32800 Final Project: Factor Timing
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../project_overview.html">Project Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="goals.html">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="data_sources.html">Data Sources</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Methodology</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Notebooks 📖</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cb/notebooks/finm32800_factor_timings/factor_timing_report_ipynb.html">Factor Timing: Results</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Charts 📈</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cb/charts.html">Chart List</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Dataframes 📊</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/anomaly_portfolios.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:anomaly_portfolios</span></code> - Anomaly Decile Portfolios (our build)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/anomaly_summary.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:anomaly_summary</span></code> - Anomaly Summary (Table A2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/bw_sentiment.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:bw_sentiment</span></code> - Baker-Wurgler Investor Sentiment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/compustat_annual.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:compustat_annual</span></code> - Compustat Annual Fundamentals (raw)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/compustat_annual_clean.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:compustat_annual_clean</span></code> - Compustat Annual (cleaned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/compustat_quarterly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:compustat_quarterly</span></code> - Compustat Quarterly Fundamentals (raw)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/compustat_quarterly_clean.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:compustat_quarterly_clean</span></code> - Compustat Quarterly (cleaned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/compustat_short_interest.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:compustat_short_interest</span></code> - Compustat Short Interest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/constrained_timing.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:constrained_timing</span></code> - Constrained Timing Performance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/constrained_timing_allocations.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:constrained_timing_allocations</span></code> - Constrained Timing Allocations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/constrained_timing_leverage_caps.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:constrained_timing_leverage_caps</span></code> - Constrained Timing Across Leverage Caps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/constrained_timing_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:constrained_timing_monthly</span></code> - Constrained Timing Monthly Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_compustat_link.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_compustat_link</span></code> - CRSP-Compustat Link Table</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_compustat_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_compustat_monthly</span></code> - CRSP-Compustat Merged Monthly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_daily_index.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_daily_index</span></code> - CRSP Daily Index Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_daily_stock.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_daily_stock</span></code> - CRSP Daily Stock Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_index.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_index</span></code> - CRSP Monthly Index Returns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_monthly_clean.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_monthly_clean</span></code> - CRSP Monthly Stocks (cleaned)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/crsp_monthly_stock.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:crsp_monthly_stock</span></code> - CRSP Monthly Stock File (raw)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/daily_characteristics.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:daily_characteristics</span></code> - Daily-Return Characteristics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/extension_ir.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:extension_ir</span></code> - Extension Table: Information Ratios Under Constraints</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/extension_real_time.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:extension_real_time</span></code> - Extension Table: Real-Time Information Ratios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/fama_french_factors.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:fama_french_factors</span></code> - Fama-French Factors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/fama_french_factors_daily.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:fama_french_factors_daily</span></code> - Fama-French Factors (daily)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/ff49_sic.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:ff49_sic</span></code> - Fama-French 49 Industry SIC Map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/figure1.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:figure1</span></code> - Figure 1 Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/figure2.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:figure2</span></code> - Figure 2 Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/filter_counts.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:filter_counts</span></code> - Filter Counts (Table V2)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/filter_log_compustat.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:filter_log_compustat</span></code> - Compustat Cleaning Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/filter_log_crsp.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:filter_log_crsp</span></code> - CRSP Cleaning Log</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/fred_macro.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:fred_macro</span></code> - FRED Macro Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/french_deciles.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:french_deciles</span></code> - Kenneth French Anomaly Deciles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/french_value_bm.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:french_value_bm</span></code> - Kenneth French Value Deciles’ Book-to-Market</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/kozak_bm_timing.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:kozak_bm_timing</span></code> - Kozak bm Timing Check</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/kozak_comparison.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:kozak_comparison</span></code> - Our Deciles vs Kozak’s</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/kozak_managed_portfolios.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:kozak_managed_portfolios</span></code> - Kozak’s Managed Anomaly Portfolios</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/kozak_signal_comparison.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:kozak_signal_comparison</span></code> - Our Signals vs Kozak’s Stock-Level Signals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/kozak_signals.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:kozak_signals</span></code> - Kozak’s Stock-Level Anomaly Signals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/macro_monthly.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:macro_monthly</span></code> - Monthly Macro Predictors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/replication_summary.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:replication_summary</span></code> - Replication Summary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table1.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table1</span></code> - Table 1: Variance Explained by the Anomaly PCs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table2.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table2</span></code> - Table 2: Predicting the PCs with Their Own bm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table3.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table3</span></code> - Table 3: Predicting Each Anomaly with Its Own bm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table5.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table5</span></code> - Table 5: Out-of-Sample R2 of Alternative Forecasts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table6.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table6</span></code> - Table 6: Sharpe Ratios of the Timing Strategies</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table7.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table7</span></code> - Table 7: Variance of the SDF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/table8.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:table8</span></code> - Table 8: SDF Variance and Macro Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/timing_bootstrap.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:timing_bootstrap</span></code> - Timing Bootstrap Intervals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/dataframes/finm32800_factor_timings/validation_checks.html">Dataframe: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:validation_checks</span></code> - Data Validation Checks (Table V1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pipeline Files 🗂️</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cb/files/finm32800_factor_timings/kozak_archives.html">Files: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:file/kozak_archives</span></code> - Kozak’s Data Archives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/files/finm32800_factor_timings/kozak_ft_deciles.html">Files: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:file/kozak_ft_deciles</span></code> - Kozak’s Factor Timing Decile Files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/files/finm32800_factor_timings/macro_downloads.html">Files: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:file/macro_downloads</span></code> - Macro Predictor Downloads</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cb/files/finm32800_factor_timings/report.html">Files: <code class="docutils literal notranslate"><span class="pre">finm32800_factor_timings:file/report</span></code> - Final Report (PDF)</a></li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__categories">
+  <h3>
+    <a href="../cb/charts/index/category.html">Categories</a>
+  </h3>
+  <ul>
+     
+    <li>
+      <a href="../cb/charts/index/category/anomalies.html">Anomalies (3)</a>
+    </li>
+      
+    <li>
+      <a href="../cb/charts/index/category/equities.html">Equities (6)</a>
+    </li>
+      
+    <li>
+      <a href="../cb/charts/index/category/extension.html">Extension (4)</a>
+    </li>
+      
+    <li>
+      <a href="../cb/charts/index/category/factor-timing.html">Factor Timing (5)</a>
+    </li>
+      
+    <li>
+      <a href="../cb/charts/index/category/macroeconomics.html">Macroeconomics (1)</a>
+    </li>
+      
+    <li>
+      <a href="../cb/charts/index/category/predictability.html">Predictability (1)</a>
+    </li>
+      
+    <li>
+      <a href="../cb/charts/index/category/validation.html">Validation (1)</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+        <div class="sidebar-primary-item">
+<div class="ablog-sidebar-item ablog__tagcloud">
+  <link
+    rel="stylesheet"
+    href="../_static/ablog/tagcloud.css"
+    type="text/css"
+  />
+  <h3><a href="../cb/charts/index/tag.html">Tags</a></h3>
+  <ul class="ablog-cloud">
+     
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../cb/charts/index/tag/baker-and-wurgler.html">Baker and Wurgler</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-5">
+      <a href="../cb/charts/index/tag/crsp.html">CRSP</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-5">
+      <a href="../cb/charts/index/tag/compustat.html">Compustat</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../cb/charts/index/tag/fred.html">FRED</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../cb/charts/index/tag/herskovic-et-al.html">Herskovic et al.</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-4">
+      <a href="../cb/charts/index/tag/kozaks-factor-timing-data.html">Kozak's Factor Timing data</a>
+    </li>
+      
+    <li class="ablog-cloud ablog-cloud-1">
+      <a href="../cb/charts/index/tag/lettau.html">Lettau</a>
+    </li>
+     
+  </ul>
+</div>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/project_overview/methodology.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Methodology</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#approach">Approach</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steps">Steps</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anomaly-portfolios-portfolios-py-characteristics-py-build-anomaly-portfolios-py">1. Anomaly portfolios (<code class="docutils literal notranslate"><span class="pre">portfolios.py</span></code>, <code class="docutils literal notranslate"><span class="pre">characteristics.py</span></code>, <code class="docutils literal notranslate"><span class="pre">build_anomaly_portfolios.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-validate-data-py-compare-kozak-py-compare-kozak-signals-py">2. Validation (<code class="docutils literal notranslate"><span class="pre">validate_data.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_kozak.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_kozak_signals.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocessing-and-principal-components-preprocessing-py-table-1">3. Preprocessing and principal components (<code class="docutils literal notranslate"><span class="pre">preprocessing.py</span></code>, Table 1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forecasting-predictive-py-tables-2-3-5-figure-1">4. Forecasting (<code class="docutils literal notranslate"><span class="pre">predictive.py</span></code>; Tables 2, 3, 5; Figure 1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#timing-portfolios-and-the-sdf-timing-py-tables-6-8-figure-2">5. Timing portfolios and the SDF (<code class="docutils literal notranslate"><span class="pre">timing.py</span></code>; Tables 6-8; Figure 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#update-and-extension">6. Update and extension</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-notes">Implementation notes</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                   <section class="tex2jax_ignore mathjax_ignore" id="methodology">
+<h1>Methodology<a class="headerlink" href="#methodology" title="Link to this heading">#</a></h1>
+<section id="approach">
+<h2>Approach<a class="headerlink" href="#approach" title="Link to this heading">#</a></h2>
+<p><strong>Two inputs.</strong> Every exhibit runs on the same code twice:</p>
+<ul class="simple">
+<li><p>on <strong>Kozak’s deciles</strong>, the paper’s own portfolios. Here any gap from the
+paper is in our code.</p></li>
+<li><p>on <strong>our build</strong> from CRSP and Compustat. Here any further gap is in our
+data.</p></li>
+</ul>
+<p>On Kozak’s deciles our code reproduces the paper’s tables closely, so the
+remaining differences on our build come from the portfolios, not the
+analysis.</p>
+<p><strong>Samples.</strong> Every estimate (betas, scaling, principal components,
+regression coefficients) comes from the first half of the sample, so the
+second half is truly out of sample.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Use</p></th>
+<th class="head"><p>Period</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Replication sample</p></td>
+<td><p>1974-01 to 2017-12 (528 months)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimation half</p></td>
+<td><p>1974-1995</p></td>
+</tr>
+<tr class="row-even"><td><p>Out-of-sample half</p></td>
+<td><p>1996-2017</p></td>
+</tr>
+<tr class="row-odd"><td><p>Update</p></td>
+<td><p>Same split, out of sample extended to December 2025</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="steps">
+<h2>Steps<a class="headerlink" href="#steps" title="Link to this heading">#</a></h2>
+<section id="anomaly-portfolios-portfolios-py-characteristics-py-build-anomaly-portfolios-py">
+<h3>1. Anomaly portfolios (<code class="docutils literal notranslate"><span class="pre">portfolios.py</span></code>, <code class="docutils literal notranslate"><span class="pre">characteristics.py</span></code>, <code class="docutils literal notranslate"><span class="pre">build_anomaly_portfolios.py</span></code>)<a class="headerlink" href="#anomaly-portfolios-portfolios-py-characteristics-py-build-anomaly-portfolios-py" title="Link to this heading">#</a></h3>
+<p>Each month, the stocks are sorted into deciles on each of the 50
+characteristics defined in <code class="docutils literal notranslate"><span class="pre">data_manual/anomaly_map.csv</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Breakpoints and weights.</strong> Breakpoints come from NYSE stocks. Decile
+returns are value-weighted with the previous month’s market equity.</p></li>
+<li><p><strong>Decile book-to-market.</strong> Total book equity over the total market equity
+of all the decile’s firms (the paper’s footnote 12).</p></li>
+<li><p><strong>Average characteristic.</strong> Each decile’s ME-weighted average
+characteristic is also kept. It is winsorized monthly at 1% and 99% and
+feeds Table 5’s row 13.</p></li>
+<li><p><strong>Rebalancing.</strong> Annual accounting anomalies are formed from data that is
+public by then. Monthly anomalies use information known at the end of the
+previous month.</p></li>
+<li><p><strong>Long leg.</strong> The documentation never says which end is long. We built
+each anomaly both ways and kept the direction whose long-short return
+matches Kozak’s.</p></li>
+</ul>
+</section>
+<section id="validation-validate-data-py-compare-kozak-py-compare-kozak-signals-py">
+<h3>2. Validation (<code class="docutils literal notranslate"><span class="pre">validate_data.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_kozak.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_kozak_signals.py</span></code>)<a class="headerlink" href="#validation-validate-data-py-compare-kozak-py-compare-kozak-signals-py" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Against Fama-French.</strong> Our market return against the Fama-French
+market factor.</p></li>
+<li><p><strong>Against French’s deciles.</strong> Our size, value and momentum deciles
+against Kenneth French’s.</p></li>
+<li><p><strong>Identities</strong>, each to machine precision:</p>
+<ul>
+<li><p>value weights sum to one;</p></li>
+<li><p>about 10% of NYSE stocks fall in each decile at formation;</p></li>
+<li><p>stored returns can be recomputed from the member stocks;</p></li>
+<li><p>portfolio bm equals the ME-weighted average of its stocks’ bm.</p></li>
+</ul>
+</li>
+<li><p><strong>Against Kozak.</strong> Each anomaly’s deciles against Kozak’s, and our
+stock-level characteristics against his signals (median rank correlation
+0.998).</p></li>
+</ul>
+<p>All thresholds were fixed before the checks were first run.</p>
+</section>
+<section id="preprocessing-and-principal-components-preprocessing-py-table-1">
+<h3>3. Preprocessing and principal components (<code class="docutils literal notranslate"><span class="pre">preprocessing.py</span></code>, Table 1)<a class="headerlink" href="#preprocessing-and-principal-components-preprocessing-py-table-1" title="Link to this heading">#</a></h3>
+<p>For each anomaly, we compute:</p>
+<ol class="arabic simple">
+<li><p>the long-short return (decile 10 minus decile 1) and the log bm spread;</p></li>
+<li><p>market-adjusted versions of both, using betas from the first half;</p></li>
+<li><p>rescaled versions with equal first-half variance.</p></li>
+</ol>
+<p>The principal components (PCs) of the 50 adjusted returns are estimated on
+the first half. Each PC’s predictor is the same combination of the adjusted
+bm spreads.</p>
+<p>The market’s excess return is our CRSP value-weighted return minus the
+risk-free rate. Its predictor is the log bm of the market.</p>
+</section>
+<section id="forecasting-predictive-py-tables-2-3-5-figure-1">
+<h3>4. Forecasting (<code class="docutils literal notranslate"><span class="pre">predictive.py</span></code>; Tables 2, 3, 5; Figure 1)<a class="headerlink" href="#forecasting-predictive-py-tables-2-3-5-figure-1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Table 2.</strong> The market and each PC are regressed on their own bm.</p>
+<ul>
+<li><p>Standard errors: Newey-West t-statistics with 24 lags.</p></li>
+<li><p>Inference: a 10,000-draw restricted VAR(1) bootstrap gives the bias and
+p-values; 1,000 placebo predictors give critical values for the
+out-of-sample R².</p></li>
+</ul>
+</li>
+<li><p><strong>Figure 1.</strong> The same regression for all 50 PCs.</p></li>
+<li><p><strong>Table 3.</strong> Each anomaly’s forecast is implied by the five PC forecasts.</p></li>
+<li><p><strong>Table 5.</strong> Alternative forecasters:</p>
+<ul>
+<li><p>OLS, ridge, Lasso, OLS after Lasso, and the three-pass regression
+filter;</p></li>
+<li><p>predictors: own bm, bm of the PCs, characteristic spreads, sentiment,
+and factor momentum.</p></li>
+</ul>
+</li>
+<li><p><strong>R².</strong> Following the paper, R² = 1 − var(r − r̂) / var®.</p></li>
+<li><p><strong>Predictor timing.</strong> The predictor of month m’s return is the bm of
+month m−1. The paper does not say how bm is dated; only this timing
+reproduces its Table 2.</p></li>
+</ul>
+</section>
+<section id="timing-portfolios-and-the-sdf-timing-py-tables-6-8-figure-2">
+<h3>5. Timing portfolios and the SDF (<code class="docutils literal notranslate"><span class="pre">timing.py</span></code>; Tables 6-8; Figure 2)<a class="headerlink" href="#timing-portfolios-and-the-sdf-timing-py-tables-6-8-figure-2" title="Link to this heading">#</a></h3>
+<p><strong>Portfolios.</strong> These are mean-variance portfolios of the market and PC1-PC5,
+w = Σ⁻¹ E[Z]. They use one covariance matrix, the covariance of the
+forecast residuals. Five strategies differ only in their expected returns:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Strategy</p></th>
+<th class="head"><p>Expected returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Factor investing</p></td>
+<td><p>Unconditional means</p></td>
+</tr>
+<tr class="row-odd"><td><p>Market timing</p></td>
+<td><p>The market’s mean replaced by its forecast</p></td>
+</tr>
+<tr class="row-even"><td><p>Factor timing</p></td>
+<td><p>Every forecast</p></td>
+</tr>
+<tr class="row-odd"><td><p>Anomaly timing</p></td>
+<td><p>Every forecast except the market’s</p></td>
+</tr>
+<tr class="row-even"><td><p>Pure anomaly timing</p></td>
+<td><p>The market’s entry set to zero; the PCs’ forecasts minus their means</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Table 6</strong> reports each strategy’s Sharpe ratio, its information ratio
+against factor investing, and its expected utility.</p>
+<p><strong>Table 7</strong> reports the SDF variance, 12 w′Σw, averaged over time.
+<strong>Table 8</strong> regresses it on standardized macro variables, with Newey-West
+t-statistics (6 lags). <strong>Figure 2</strong> plots it with NBER recessions shaded.</p>
+</section>
+<section id="update-and-extension">
+<h3>6. Update and extension<a class="headerlink" href="#update-and-extension" title="Link to this heading">#</a></h3>
+<p><strong>Update.</strong> Tables 2, 3 and 5-8 and Figures 1-2 are rerun on our build
+through December 2025, with the estimation window unchanged.</p>
+<p><strong>Extension</strong> (<code class="docutils literal notranslate"><span class="pre">constrained_timing.py</span></code>, <code class="docutils literal notranslate"><span class="pre">timing_bootstrap.py</span></code>). The
+optimal portfolio is solved again each month under one constraint at a
+time. Each constrained timing strategy is compared with factor investing
+under the same constraint.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Constraint</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C1</p></td>
+<td><p>Gross exposure at most 2 times capital (also 1, 3 and 5)</p></td>
+</tr>
+<tr class="row-odd"><td><p>C2</p></td>
+<td><p>Volatility fixed at 10% a year</p></td>
+</tr>
+<tr class="row-even"><td><p>C3</p></td>
+<td><p>No stock shorted: the 100 decile legs held long, the market free</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Designs.</strong></p>
+<ul class="simple">
+<li><p><strong>Paper’s sample:</strong> in and out of sample, on both inputs.</p></li>
+<li><p><strong>After publication:</strong> 2018-2025, with the published model held fixed.</p></li>
+<li><p><strong>Real time:</strong> re-estimated each January.</p></li>
+</ul>
+<p>Intervals come from a circular block bootstrap (12-month blocks, 5,000
+draws).</p>
+</section>
+</section>
+<section id="implementation-notes">
+<h2>Implementation notes<a class="headerlink" href="#implementation-notes" title="Link to this heading">#</a></h2>
+<p><strong>Departures from the paper.</strong> Each departure, with its evidence, is in
+<a class="reference external" href="https://github.com/colinyaos/finm32800-factor-timings/blob/main/replication_departures.md"><code class="docutils literal notranslate"><span class="pre">replication_departures.md</span></code></a>.
+The main ones:</p>
+<ul class="simple">
+<li><p><strong>Financial firms.</strong> They are excluded from 17 accounting anomalies, as
+in Kozak’s data. The paper says all firms are included.</p></li>
+<li><p><strong>Short interest.</strong> We sort on the previous month’s report. Kozak’s data
+appears to use a report dated inside the holding month, which would be
+look-ahead.</p></li>
+<li><p><strong>Seasonality and earnings surprises.</strong> They follow Kozak’s written
+definitions where his posted data appears to use a different rule.</p></li>
+<li><p><strong>Choices the paper leaves open</strong>, set by matching the paper on Kozak’s
+deciles:</p>
+<ul>
+<li><p>the one-month predictor lag;</p></li>
+<li><p>Table 8’s 6 Newey-West lags;</p></li>
+<li><p>the R² formula, ridge and Lasso tuning, and the bootstrap pairing.</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>Pipeline.</strong> <code class="docutils literal notranslate"><span class="pre">doit</span></code> runs every step from the pulls to the report and this
+site. Each task names its inputs and outputs, so only what changed is
+rebuilt.</p>
+<ul class="simple">
+<li><p>The analysis runs on Kozak’s data in parallel with our build: everything
+after preprocessing needs only the tidy portfolio panel.</p></li>
+<li><p>Pull code is separate from cleaning code, and cleaning code from
+analysis.</p></li>
+<li><p>Unit tests use small hand-built panels. WRDS queries are tested against
+an in-memory database.</p></li>
+</ul>
+<p><strong>Limitations.</strong></p>
+<ul class="simple">
+<li><p><strong>Book-to-market spreads.</strong> Our bm spreads match Kozak’s for only 14 of
+50 anomalies, which weakens our build’s out-of-sample timing results.</p></li>
+<li><p><strong>Data vintages.</strong> Today’s vintages differ from the paper’s.</p></li>
+<li><p><strong>Inferred choices.</strong> Several choices are inferred from the data rather
+than stated in the paper.</p></li>
+<li><p><strong>Trading costs.</strong> The extension ignores them.</p></li>
+</ul>
+</section>
+</section>
+
+<div class="section ablog__blog_comments">
+   
+</div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="data_sources.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data Sources</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../cb/notebooks/finm32800_factor_timings/factor_timing_report_ipynb.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Factor Timing: Results</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#approach">Approach</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steps">Steps</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#anomaly-portfolios-portfolios-py-characteristics-py-build-anomaly-portfolios-py">1. Anomaly portfolios (<code class="docutils literal notranslate"><span class="pre">portfolios.py</span></code>, <code class="docutils literal notranslate"><span class="pre">characteristics.py</span></code>, <code class="docutils literal notranslate"><span class="pre">build_anomaly_portfolios.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-validate-data-py-compare-kozak-py-compare-kozak-signals-py">2. Validation (<code class="docutils literal notranslate"><span class="pre">validate_data.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_kozak.py</span></code>, <code class="docutils literal notranslate"><span class="pre">compare_kozak_signals.py</span></code>)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preprocessing-and-principal-components-preprocessing-py-table-1">3. Preprocessing and principal components (<code class="docutils literal notranslate"><span class="pre">preprocessing.py</span></code>, Table 1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forecasting-predictive-py-tables-2-3-5-figure-1">4. Forecasting (<code class="docutils literal notranslate"><span class="pre">predictive.py</span></code>; Tables 2, 3, 5; Figure 1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#timing-portfolios-and-the-sdf-timing-py-tables-6-8-figure-2">5. Timing portfolios and the SDF (<code class="docutils literal notranslate"><span class="pre">timing.py</span></code>; Tables 6-8; Figure 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#update-and-extension">6. Update and extension</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-notes">Implementation notes</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

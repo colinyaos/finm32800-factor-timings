@@ -22,11 +22,8 @@ from settings import config
 DOIT_CONFIG = {"backend": "sqlite3", "dep_file": "./.doit-db.sqlite"}
 
 
-BASE_DIR = config("BASE_DIR")
 DATA_DIR = config("DATA_DIR")
-MANUAL_DATA_DIR = config("MANUAL_DATA_DIR")
 OUTPUT_DIR = config("OUTPUT_DIR")
-OS_TYPE = config("OS_TYPE")
 
 ## Helpers for handling Jupyter Notebook tasks
 environ["PYDEVD_DISABLE_FILE_VALIDATION"] = "1"
@@ -38,38 +35,7 @@ def jupyter_execute_notebook(notebook_path):
     return f'jupyter nbconvert --execute --to notebook --ClearMetadataPreprocessor.enabled=True --inplace "{notebook_path}"'
 def jupyter_to_html(notebook_path, output_dir=OUTPUT_DIR):
     return f'jupyter nbconvert --to html --output-dir="{output_dir}" "{notebook_path}"'
-def jupyter_to_md(notebook_path, output_dir=OUTPUT_DIR):
-    """Requires jupytext"""
-    return f'jupytext --to markdown --output-dir="{output_dir}" "{notebook_path}"'
-def jupyter_clear_output(notebook_path):
-    """Clear the output of a notebook"""
-    return f'jupyter nbconvert --ClearOutputPreprocessor.enabled=True --ClearMetadataPreprocessor.enabled=True --inplace "{notebook_path}"'
 # fmt: on
-
-
-def mv(from_path, to_path):
-    """Move a file to a folder"""
-    from_path = Path(from_path)
-    to_path = Path(to_path)
-    to_path.mkdir(parents=True, exist_ok=True)
-    if OS_TYPE == "nix":
-        command = f'mv "{from_path}" "{to_path}"'
-    else:
-        command = f'move "{from_path}" "{to_path}"'
-    return command
-
-
-def copy_file(origin_path, destination_path, mkdir=True):
-    """Create a Python action for copying a file."""
-
-    def _copy_file():
-        origin = Path(origin_path)
-        dest = Path(destination_path)
-        if mkdir:
-            dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(origin, dest)
-
-    return _copy_file
 
 
 ##################################
@@ -623,6 +589,83 @@ def task_constrained_timing_report():
 
 
 ###############################################################
+## Notebooks
+###############################################################
+
+# Each is a jupytext script, src/<name>.py. run_notebooks turns it into
+# src/<name>.ipynb, executes it, writes an HTML copy to OUTPUT_DIR, and moves the
+# executed notebook to OUTPUT_DIR, where chartbook.toml's [notebooks] finds it.
+NOTEBOOKS = {
+    "factor_timing_report_ipynb": [
+        OUTPUT_DIR / f"{name}.csv"
+        for name in [
+            "validation_checks",
+            "filter_counts",
+            "anomaly_summary",
+            "table1",
+            "table2",
+            "table3",
+            "table5",
+            "table6",
+            "table7",
+            "table8",
+            "replication_summary",
+            "extension_ir",
+            "extension_real_time",
+            "constrained_timing",
+            "constrained_timing_leverage_caps",
+        ]
+    ]
+    + [
+        OUTPUT_DIR / f"{name}.png"
+        for name in [
+            "validation_figure",
+            "figure1",
+            "figure2",
+            "extension_ir",
+            "extension_real_time",
+            "extension_predictors",
+            "extension_allocations",
+        ]
+    ]
+    + [
+        OUTPUT_DIR / f"{name}_caption.txt"
+        for name in ["validation_figure", "figure1", "figure2"]
+    ]
+    + [OUTPUT_DIR / "extension_captions.json"],
+}
+
+
+def move_file(origin_path, destination_path):
+    """Create a Python action for moving a file (overwriting), on any OS."""
+
+    def _move_file():
+        Path(destination_path).unlink(missing_ok=True)
+        shutil.move(origin_path, destination_path)
+
+    return _move_file
+
+
+def task_run_notebooks():
+    """Execute the notebooks on the pipeline's outputs, keeping them in OUTPUT_DIR"""
+    for name, inputs in NOTEBOOKS.items():
+        script = Path("./src") / f"{name}.py"
+        notebook = Path("./src") / f"{name}.ipynb"
+        yield {
+            "name": name,
+            "actions": [
+                f'jupytext --to notebook --output "{notebook}" "{script}"',
+                jupyter_execute_notebook(notebook),
+                jupyter_to_html(notebook),
+                move_file(notebook, OUTPUT_DIR / notebook.name),
+            ],
+            "file_dep": [script, "./src/settings.py", *inputs],
+            "targets": [OUTPUT_DIR / f"{name}.ipynb", OUTPUT_DIR / f"{name}.html"],
+            "clean": True,
+        }
+
+
+###############################################################
 ## Task below is for LaTeX compilation
 ###############################################################
 
@@ -788,6 +831,22 @@ def task_run_pytest():
         "verbosity": 2,
     }
 
+
+
+def task_chart_html():
+    """Wrap each chart PNG in a self-contained HTML page, the form ChartBook embeds"""
+    import chart_html
+
+    return {
+        "actions": ["python ./src/chart_html.py"],
+        "targets": [OUTPUT_DIR / f"{name}.html" for name in chart_html.CHARTS],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/chart_html.py",
+            *[OUTPUT_DIR / f"{name}.png" for name in chart_html.CHARTS],
+        ],
+        "clean": True,
+    }
 
 
 def task_chartbook_docs():
