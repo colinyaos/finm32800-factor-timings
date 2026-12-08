@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat"
 category: "Equities, Factor Timing, Extension"
 ---
@@ -9,7 +9,7 @@ The timing predictors (the bm of the market and PC1-PC5) in standard deviations 
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-07T23:49:01+00:00" title="2026-12-07 23:49 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T06:11:54+00:00" title="2026-12-08 06:11 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/extension_predictors`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/extension_predictors.html`                                                                 |
-| Content                        | `sha256:a84de55316469eba712b361050d7744269a55f838e62c5be636a91c1f6796ec1` · 292,139 bytes                                                               |
+| Content                        | `sha256:81f9cee0ac0fd7e195ee788c09b5e4c24c38f797e469d39619a8ebdebd6253ce` · 292,124 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:anomaly_portfolios`: now at `sha256:ca71d9ea6221…`
+- `finm32800_factor_timings:anomaly_portfolios`: now at `sha256:c5844d9150ff…`
 
 
 

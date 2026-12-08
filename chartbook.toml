@@ -22,8 +22,8 @@ build = "doit"
 
 
 [notebooks.factor_timing_report]
-name = "Factor Timing: Results"
-description = "Every table and figure of the report, in the report's order (data validation, replication and update, the constrained-timing extension, the appendix), read from the pipeline's outputs."
+name = "Factor Timing: A Tour of the Data and the Results"
+description = "A tour of the cleaned data (stocks, fundamentals, the 50 anomaly portfolios, the macro predictors) and of the analysis code (the anomaly PCs and the own-bm regression), then every table and figure of the report in its order."
 path = "./_output/factor_timing_report_ipynb.ipynb"
 
 
@@ -441,7 +441,7 @@ restrictions = "WRDS subscribers only"
 path = "./_data/CRSP_monthly_clean.parquet"
 date_col = "date"
 docs = """
-`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ thousands) and an `nyse` flag for the breakpoints.
+`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ millions) and an `nyse` flag for the breakpoints.
 """
 
 

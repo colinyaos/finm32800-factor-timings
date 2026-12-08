@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T00:00:36+00:00" title="2026-12-08 00:00 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:10+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
 ```
 
 
@@ -40,7 +40,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:kozak_signal_comparison`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/kozak_signal_comparison.csv`                                                                 |
-| Content                        | `sha256:f377fe261a2505bd70a6bb83decdd8bfa7e2b542ee0c09abdaaf6a1e141388c5` · 3,066 bytes · 50 rows · 9 columns                                                               |
+| Content                        | `sha256:acdef7bfea0aa47e425fb80357b7f06916915a1f34f3922f84f55aa7e0810354` · 3,015 bytes · 50 rows · 9 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 9 columns documented                                             |
 

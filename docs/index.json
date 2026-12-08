@@ -1,6 +1,6 @@
 {
   "schema": "chartbook/index/v1",
-  "generated_at": "2026-12-08T20:10:47Z",
+  "generated_at": "2026-12-08T22:09:42Z",
   "generator": {
     "name": "chartbook",
     "version": "0.5.1"
@@ -99,7 +99,7 @@
       ],
       "docs": {
         "path": "./README.md",
-        "content_hash": "sha256:ee19e91c4f9c14297abe0ad1602af66d626091da1b81da343712677643bc17e5"
+        "content_hash": "sha256:3c7fe40465857a2cf62757997b4f804c6fc178596d462a5fadef994a7e09bbbb"
       },
       "site_dir": {
         "path": "docs_src/site"
@@ -111,7 +111,7 @@
         "project_overview/goals.md",
         "project_overview/methodology.md"
       ],
-      "code_changed_at": "2026-12-08T20:09:45Z"
+      "code_changed_at": "2026-12-08T22:09:20Z"
     },
     {
       "kind": "Dataframe",
@@ -128,9 +128,9 @@
       "location": {
         "kind": "file",
         "path": "./_data/anomaly_portfolios.parquet",
-        "modified_at": "2026-12-07T23:49:01Z"
+        "modified_at": "2026-12-08T06:11:54Z"
       },
-      "content_hash": "sha256:ca71d9ea6221ce2e3459de48deef0b978b049d45a7bc3057ee2f8af6a8c9aa24",
+      "content_hash": "sha256:c5844d9150ff92a9c3df0511087af36c04b7a6f81286503d8e51608b02adf6b9",
       "size_bytes": 12913127,
       "glimpse": "Rows: 352941\nColumns: 8\n$ date    <datetime[ns]> 1963-07-01 00:00:00, 1963-07-01 00:00:00, 1963-07-01 00:00:00, 1963-07-01 00:00:00, 1963-07-01 00:00:00\n$ anomaly          <str> 'size', 'size', 'size', 'size', 'size'\n$ decile           <i64> 1, 2, 3, 4, 5\n$ ret              <f64> 0.003446091300351691, -0.00451306781326895, -0.014580268206814285, -0.012510702820144012, -0.01980394718688355\n$ bm               <f64> 0.4217247573530962, 0.449040135426229, 0.44436814307961153, 0.4492324790335342, 0.4340012146361015\n$ me               <f64> 250966.421, 51624.046875, 28884.0035, 16413.949, 11025.2156875\n$ n_firms          <i64> 121, 117, 125, 123, 127\n$ char             <f64> 1778.3598432675165, 459.21327477509755, 237.58220647090423, 136.227800020087, 87.6733900683103\n\n",
       "last_dates": {
@@ -315,10 +315,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/anomaly_summary.csv",
-        "modified_at": "2026-12-08T00:02:00Z"
+        "modified_at": "2026-12-08T06:15:28Z"
       },
-      "content_hash": "sha256:73713cf488133a16bd0126fb0c288e8827e29ffe3ba167d87f8273a085978200",
-      "size_bytes": 12744,
+      "content_hash": "sha256:b4e20f5ad18cf2095947dcdeba47fc970f40f47f80ca2ba8143f842ecb62a87d",
+      "size_bytes": 12693,
       "glimpse": "Rows: 50\nColumns: 15\n$ anomaly              <str> 'size', 'value', 'prof', 'valprof', 'fscore'\n$ order                <i64> 1, 2, 3, 4, 5\n$ paper_name           <str> 'Size', 'Value (A)', 'Gross profitability', 'Value-profitability', 'F-score'\n$ long_leg             <str> 'low', 'high', 'high', 'high', 'high'\n$ sort                 <str> 'deciles', 'deciles', 'deciles', 'deciles', 'binary'\n$ rebalance            <str> 'annual', 'annual', 'annual', 'monthly', 'annual'\n$ financials           <str> 'kept', 'excluded', 'excluded', 'excluded', 'kept'\n$ first_full_month     <str> '1963-07-01', '1963-07-01', '1963-07-01', '1963-07-01', '1963-07-01'\n$ mean_firms           <f64> 4956.72537878788, 3603.5416666666665, 3853.625, 3599.4507575757575, 4576.636363636364\n$ min_decile_ret_corr  <f64> 0.9998895122754354, 0.982217883924025, 0.979747185419881, 0.909149225292874, 0.9873050876328536\n$ ls_ret_corr          <f64> 0.9998067860362926, 0.9881019449068484, 0.9548686785987406, 0.9438258253185744, 0.822489226972957\n$ ls_bm_corr           <f64> 0.9555674326111854, 0.8647523006014964, 0.5408577235035017, 0.740616254468481, 0.802652315903655\n$ firm_ratio           <f64> 1.006567215147347, 1.0273955578948248, 1.127725365930988, 1.0912894102045776, 0.9032498260363736\n$ passes              <bool> True, False, False, False, False\n$ known_failure        <str> null, \"log bm spread correlates 0.87 with Kozak's: our decile-1 bm is 20-50% below his in 1990-2000 and 2012-2017 although the decile holds the same firms (return correlation 0.98). In July our decile-1 bm is 0.99x Ken French's (median, 1974-2017) and Kozak's 1.18x (validate_data.py). Not explained by book equity timing (annual, quarterly, updated monthly) or by how stock bm is aggregated (sum, all ME, equal weights)\", \"returns match Kozak's but the log bm spread correlates 0.54; the same gap as value (see there), cause open\", 'worst decile 0.91, log bm spread 0.74 (see value)', \"long-short return 0.82: Kozak's share of firms in p10 drifts over time, so no fixed F-score cut matches his binary sort\"\n\n",
       "last_dates": {
         "min": "N/A",
@@ -639,7 +639,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/bw_sentiment.parquet",
-        "modified_at": "2026-12-07T23:31:00Z"
+        "modified_at": "2026-12-08T06:05:56Z"
       },
       "content_hash": "sha256:567e3d263dac0e2c20330690ae31623db36d6753d1b9adac81b14cbe748ca867",
       "size_bytes": 83468,
@@ -950,7 +950,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/Compustat.parquet",
-        "modified_at": "2026-12-05T18:15:28Z"
+        "modified_at": "2026-12-07T03:45:19Z"
       },
       "content_hash": "sha256:73821bdc93144578e9e174aca1322fceea4b7c6aace2dca181297d04b66b2d19",
       "size_bytes": 62318646,
@@ -1694,7 +1694,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/Compustat_annual_clean.parquet",
-        "modified_at": "2026-12-05T21:55:10Z"
+        "modified_at": "2026-12-07T03:47:49Z"
       },
       "content_hash": "sha256:f3cb9172f70d58127f59e2e702b37ec030ba226bcb5440c2241c0492a80c83b2",
       "size_bytes": 64757020,
@@ -2492,10 +2492,10 @@
       "location": {
         "kind": "file",
         "path": "./_data/Compustat_quarterly.parquet",
-        "modified_at": "2026-12-05T18:16:56Z"
+        "modified_at": "2026-12-07T03:45:47Z"
       },
-      "content_hash": "sha256:950f33a284be7b933ef63dd779a0568369df2e88619ba5789a967b148181b343",
-      "size_bytes": 60839346,
+      "content_hash": "sha256:1d553fcaa8810a7fdcc5c3ab43ba4e7b1699b860a29a0350e935614d99a5076c",
+      "size_bytes": 60839348,
       "glimpse": "Rows: 2145019\nColumns: 13\n$ gvkey                      <str> '001000', '001000', '001000', '001000', '001000'\n$ datadate          <datetime[ns]> 1966-03-31 00:00:00, 1966-06-30 00:00:00, 1966-09-30 00:00:00, 1966-12-31 00:00:00, 1967-03-31 00:00:00\n$ fyearq                     <i64> 1966, 1966, 1966, 1966, 1967\n$ fqtr                       <i64> 1, 2, 3, 4, 1\n$ rdq               <datetime[ns]> null, null, null, null, null\n$ seqq                       <f64> null, null, null, null, null\n$ ceqq                       <f64> null, null, null, null, null\n$ pstkq                      <f64> null, null, null, null, null\n$ txditcq                    <f64> null, null, null, null, null\n$ atq                        <f64> null, null, null, null, null\n$ ltq                        <f64> null, null, null, null, null\n$ ibq                        <f64> null, null, null, 0.141, null\n$ __index_level_0__          <i64> 0, 1, 2, 3, 4\n\n",
       "last_dates": {
         "min": "N/A (large file)",
@@ -2768,10 +2768,10 @@
       "location": {
         "kind": "file",
         "path": "./_data/Compustat_quarterly_clean.parquet",
-        "modified_at": "2026-12-05T21:55:13Z"
+        "modified_at": "2026-12-07T03:47:50Z"
       },
-      "content_hash": "sha256:133f29789f7fb37f52186f0455cd11a9466b03118598d0dde4159f5843c7e1d3",
-      "size_bytes": 68936760,
+      "content_hash": "sha256:716ef0485712d80c6d3fcda88ae20a67235bc7edb09a701f2d75ec280be47562",
+      "size_bytes": 68935310,
       "glimpse": "Rows: 2137538\nColumns: 17\n$ gvkey                 <str> '001000', '001000', '001000', '001000', '001000'\n$ datadate     <datetime[ns]> 1966-03-31 00:00:00, 1966-06-30 00:00:00, 1966-09-30 00:00:00, 1966-12-31 00:00:00, 1967-03-31 00:00:00\n$ fyearq                <i64> 1966, 1966, 1966, 1966, 1967\n$ fqtr                  <i64> 1, 2, 3, 4, 1\n$ rdq          <datetime[ns]> null, null, null, null, null\n$ seqq                  <f64> null, null, null, null, null\n$ ceqq                  <f64> null, null, null, null, null\n$ pstkq                 <f64> null, null, null, null, null\n$ txditcq               <f64> null, null, null, null, null\n$ atq                   <f64> null, null, null, null, null\n$ ltq                   <f64> null, null, null, null, null\n$ ibq                   <f64> null, null, null, 0.141, null\n$ se_q                  <f64> null, null, null, null, null\n$ ps_q                  <f64> 0.0, 0.0, 0.0, 0.0, 0.0\n$ beq                   <f64> null, null, null, null, null\n$ rdq_fallback         <bool> True, True, True, True, True\n$ avail_month  <datetime[ns]> 1966-07-01 00:00:00, 1966-10-01 00:00:00, 1967-01-01 00:00:00, 1967-04-01 00:00:00, 1967-07-01 00:00:00\n\n",
       "last_dates": {
         "min": "N/A (large file)",
@@ -3116,7 +3116,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/Compustat_short_interest.parquet",
-        "modified_at": "2026-12-05T18:20:05Z"
+        "modified_at": "2026-12-07T03:47:09Z"
       },
       "content_hash": "sha256:5d8c6ab5e9d832f14909d0b63115d784e6c25b270633c3c144e613c2830e940b",
       "size_bytes": 48591363,
@@ -3247,11 +3247,11 @@
       "location": {
         "kind": "file",
         "path": "./_output/constrained_timing.csv",
-        "modified_at": "2026-12-08T19:45:27Z"
+        "modified_at": "2026-12-08T13:01:11Z"
       },
-      "content_hash": "sha256:1ce762046eb8eb4ada9b09fec3045dae3bf2e1ecfe62ab9511e5fb1342ffabc0",
-      "size_bytes": 53282,
-      "glimpse": "Rows: 275\nColumns: 15\n$ design               <str> 'is', 'is', 'is', 'is', 'is'\n$ source               <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint           <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ cap                  <f64> null, null, null, null, null\n$ period               <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ strategy             <str> 'factor_investing', 'market_timing', 'factor_timing', 'anomaly_timing', 'pure_anomaly_timing'\n$ gamma                <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762\n$ months               <i64> 528, 528, 528, 528, 528\n$ sharpe               <f64> 1.229211418828314, 1.181472392689482, 1.19701677527474, 1.1980952350240412, 0.7373259043548346\n$ information_ratio    <f64> null, -0.19798844993874454, 0.418987930697776, 0.43897640805647, 0.43897640805647165\n$ volatility           <f64> 0.097422314878119, 0.10289134936873437, 0.17834311842227832, 0.17667129581161567, 0.12466185609059233\n$ certainty_equivalent <f64> 0.05908881651330188, 0.05389729161739186, 0.010185277787525718, 0.0121681882887698, -0.00741347040554606\n$ model_utility        <f64> 1.525196281033878, 1.562261773528862, 2.7278791518778, 2.7079183948014958, 1.182722113767618\n$ mean_gross_exposure  <f64> 3.6729487011816713, 3.7401751811288486, 5.34213000484186, 5.289687067652845, 3.62190655008956\n$ binding_share        <f64> 1.0, 1.0, 1.0, 1.0, 1.0\n\n",
+      "content_hash": "sha256:8af43788e633c70b3fecb962d4b0b62e2170f5679569c81e63c8e389197a9f3c",
+      "size_bytes": 53161,
+      "glimpse": "Rows: 275\nColumns: 15\n$ design               <str> 'is', 'is', 'is', 'is', 'is'\n$ source               <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint           <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ cap                  <f64> null, null, null, null, null\n$ period               <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ strategy             <str> 'factor_investing', 'market_timing', 'factor_timing', 'anomaly_timing', 'pure_anomaly_timing'\n$ gamma                <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762\n$ months               <i64> 528, 528, 528, 528, 528\n$ sharpe               <f64> 1.2292114188283108, 1.1814723926894806, 1.1970167752747394, 1.1980952350240432, 0.7373259043548385\n$ information_ratio    <f64> null, -0.1979884499387298, 0.41898793069778, 0.438976408056477, 0.43897640805647525\n$ volatility           <f64> 0.0974223148781181, 0.10289134936873341, 0.1783431184222773, 0.17667129581161445, 0.12466185609059166\n$ certainty_equivalent <f64> 0.0590888165133016, 0.053897291617391874, 0.010185277787526759, 0.012168188288771462, -0.00741347040554502\n$ model_utility        <f64> 1.5251962810338846, 1.562261773528862, 2.7278791518777976, 2.7079183948014927, 1.182722113767616\n$ mean_gross_exposure  <f64> 3.672948701181724, 3.740175181128873, 5.342130004842, 5.289687067652995, 3.621906550089676\n$ binding_share        <f64> 1.0, 1.0, 1.0, 1.0, 1.0\n\n",
       "last_dates": {
         "min": "N/A",
         "max": "N/A"
@@ -3572,11 +3572,11 @@
       "location": {
         "kind": "file",
         "path": "./_output/constrained_timing_allocations.parquet",
-        "modified_at": "2026-12-08T19:45:27Z"
+        "modified_at": "2026-12-08T13:01:11Z"
       },
-      "content_hash": "sha256:2ca7f654504e6b40efa969e1ff231567e583f212ebfc54fcc287ba8bb346d1f6",
-      "size_bytes": 345602,
-      "glimpse": "Rows: 19525\nColumns: 9\n$ strategy            <str> 'factor_investing', 'factor_investing', 'factor_investing', 'factor_investing', 'factor_investing'\n$ period              <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ asset               <str> 'MKT', 'size_p1', 'size_p10', 'value_p1', 'value_p10'\n$ mean_weight         <f64> -0.00757075521055647, -0.0815077797064625, 0.02578131078136742, -0.030001448733257715, 0.04863958988287744\n$ mean_share_of_gross <f64> 0.0020612199696992068, 0.022191374380001346, 0.007019240637113405, 0.00816821882745202, 0.013242654292239022\n$ design              <str> 'is', 'is', 'is', 'is', 'is'\n$ source              <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint          <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ cap                 <f64> null, null, null, null, null\n\n",
+      "content_hash": "sha256:37a2da17aa5304c80eebd0aa413bb322ebd5bd6d7c8e11528a2d9a2393563d51",
+      "size_bytes": 341185,
+      "glimpse": "Rows: 19525\nColumns: 9\n$ strategy            <str> 'factor_investing', 'factor_investing', 'factor_investing', 'factor_investing', 'factor_investing'\n$ period              <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ asset               <str> 'MKT', 'size_p1', 'size_p10', 'value_p1', 'value_p10'\n$ mean_weight         <f64> -0.00757075521058427, -0.0815077797064598, 0.025781310781366754, -0.03000144873326595, 0.04863958988287876\n$ mean_share_of_gross <f64> 0.002061219969706735, 0.02219137438000013, 0.00701924063711308, 0.00816821882745409, 0.013242654292239113\n$ design              <str> 'is', 'is', 'is', 'is', 'is'\n$ source              <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint          <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ cap                 <f64> null, null, null, null, null\n\n",
       "last_dates": {
         "min": "N/A",
         "max": "N/A"
@@ -3789,11 +3789,11 @@
       "location": {
         "kind": "file",
         "path": "./_output/constrained_timing_leverage_caps.csv",
-        "modified_at": "2026-12-08T19:45:27Z"
+        "modified_at": "2026-12-08T13:01:11Z"
       },
-      "content_hash": "sha256:cbe0e938528a31b6eab934a2656e85978a5c230ac825d1c9761bd824d2feff58",
-      "size_bytes": 43574,
-      "glimpse": "Rows: 220\nColumns: 15\n$ design               <str> 'is', 'is', 'is', 'is', 'is'\n$ source               <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint           <str> 'leverage', 'leverage', 'leverage', 'leverage', 'leverage'\n$ cap                  <f64> 1.0, 1.0, 1.0, 1.0, 1.0\n$ period               <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ strategy             <str> 'factor_investing', 'market_timing', 'factor_timing', 'anomaly_timing', 'pure_anomaly_timing'\n$ gamma                <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762\n$ months               <i64> 528, 528, 528, 528, 528\n$ sharpe               <f64> 1.0314256906050425, 0.910206359644899, 1.1537999369424468, 1.1881185967595485, 0.6463081815180647\n$ information_ratio    <f64> null, -0.129246450220442, 0.537077199736832, 0.611752535937657, 0.5545108883226577\n$ volatility           <f64> 0.0340482903634139, 0.04070057011162302, 0.03841636787708344, 0.03585762030623383, 0.0328311384360374\n$ certainty_equivalent <f64> 0.027708534392846373, 0.026457922319424232, 0.0348918999472488, 0.03438492477627425, 0.014329581914774143\n$ model_utility        <f64> 0.7096062968342597, 0.7411113471711523, 0.9393892002913465, 0.915496694995678, 0.538245780323044\n$ mean_gross_exposure  <f64> 0.9999999999968174, 0.999999999982469, 0.9999999999796356, 0.999999999985765, 0.9993632890215967\n$ binding_share        <f64> 1.0, 1.0, 1.0, 1.0, 0.990530303030303\n\n",
+      "content_hash": "sha256:2ad89aa2dfe456cbe93c6dcc22ba586c4cd2a7271d4eebf8547a2abbbe21ca40",
+      "size_bytes": 43482,
+      "glimpse": "Rows: 220\nColumns: 15\n$ design               <str> 'is', 'is', 'is', 'is', 'is'\n$ source               <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint           <str> 'leverage', 'leverage', 'leverage', 'leverage', 'leverage'\n$ cap                  <f64> 1.0, 1.0, 1.0, 1.0, 1.0\n$ period               <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ strategy             <str> 'factor_investing', 'market_timing', 'factor_timing', 'anomaly_timing', 'pure_anomaly_timing'\n$ gamma                <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762\n$ months               <i64> 528, 528, 528, 528, 528\n$ sharpe               <f64> 1.0314256906050425, 0.9102063596456367, 1.153799936936621, 1.1881185967480339, 0.6463081815188605\n$ information_ratio    <f64> null, -0.1292464502185857, 0.537077199726956, 0.611752535918606, 0.554510888323233\n$ volatility           <f64> 0.0340482903634139, 0.04070057011162806, 0.03841636787705853, 0.03585762030624974, 0.032831138436051954\n$ certainty_equivalent <f64> 0.02770853439284638, 0.026457922319456227, 0.0348918999470085, 0.034384924775873, 0.014329581914803569\n$ model_utility        <f64> 0.7096062968342595, 0.741111347171152, 0.9393892002913465, 0.9154966949956773, 0.538245780323044\n$ mean_gross_exposure  <f64> 0.9999999999968177, 0.999999999982468, 0.9999999999796365, 0.9999999999857637, 0.9993632890215977\n$ binding_share        <f64> 1.0, 1.0, 1.0, 1.0, 0.990530303030303\n\n",
       "last_dates": {
         "min": "N/A",
         "max": "N/A"
@@ -4114,11 +4114,11 @@
       "location": {
         "kind": "file",
         "path": "./_output/constrained_timing_monthly.parquet",
-        "modified_at": "2026-12-08T19:45:27Z"
+        "modified_at": "2026-12-08T13:01:11Z"
       },
-      "content_hash": "sha256:0ea6d6ae05856b3e407f68378828fd8e8c751fe5b583ab34facb64efb6b28a2b",
-      "size_bytes": 2371510,
-      "glimpse": "Rows: 99840\nColumns: 11\n$ design                 <str> 'is', 'is', 'is', 'is', 'is'\n$ source                 <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint             <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ cap                    <f64> null, null, null, null, null\n$ strategy               <str> 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'anomaly_timing'\n$ month         <datetime[ns]> 1974-01-01 00:00:00, 1974-02-01 00:00:00, 1974-03-01 00:00:00, 1974-04-01 00:00:00, 1974-05-01 00:00:00\n$ ret                    <f64> 0.22819743175612, 0.08051266552093424, 0.0009282436367290334, 0.01082660553608944, -0.11378079626603917\n$ gross                  <f64> 7.376928164019303, 7.81285827945136, 6.781672003203528, 6.8608773396226965, 6.87212373227395\n$ binds                 <bool> True, True, True, True, True\n$ mean_variance          <f64> 0.030303751103447168, 0.0316117854254542, 0.023314005885028837, 0.023527374494611727, 0.0241859715810665\n$ gamma                  <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762\n\n",
+      "content_hash": "sha256:ed6524dac07b9c624b3a4174cba736d7c9c8adfcfd71791a28d39a6f6d5f01dc",
+      "size_bytes": 2363606,
+      "glimpse": "Rows: 99840\nColumns: 11\n$ design                 <str> 'is', 'is', 'is', 'is', 'is'\n$ source                 <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ constraint             <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ cap                    <f64> null, null, null, null, null\n$ strategy               <str> 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'anomaly_timing'\n$ month         <datetime[ns]> 1974-01-01 00:00:00, 1974-02-01 00:00:00, 1974-03-01 00:00:00, 1974-04-01 00:00:00, 1974-05-01 00:00:00\n$ ret                    <f64> 0.22819743175611878, 0.0805126655209331, 0.000928243636728692, 0.010826605536087663, -0.11378079626604026\n$ gross                  <f64> 7.376928164020075, 7.812858279450657, 6.781672003204136, 6.8608773396233, 6.8721237322746\n$ binds                 <bool> True, True, True, True, True\n$ mean_variance          <f64> 0.03030375110344715, 0.03161178542545426, 0.023314005885028858, 0.0235273744946118, 0.02418597158106647\n$ gamma                  <f64> 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762, 12.783293370406762\n\n",
       "last_dates": {
         "min": "2025-12-01 00:00:00",
         "max": "2025-12-01 00:00:00"
@@ -4358,7 +4358,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/CRSP_Comp_Link_Table.parquet",
-        "modified_at": "2026-12-05T18:20:07Z"
+        "modified_at": "2026-12-07T03:47:10Z"
       },
       "content_hash": "sha256:e47317a3f8c9f45d9c53fd7e013ad18f02b329c0a0c3d50ff43de9f8024c623b",
       "size_bytes": 781161,
@@ -4535,7 +4535,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/CRSP_Compustat_monthly.parquet",
-        "modified_at": "2026-12-05T21:55:42Z"
+        "modified_at": "2026-12-07T03:47:54Z"
       },
       "content_hash": "sha256:3e42d17a94aa3d927cf62f707e72e63f0792402ec0e78fc1b3ceaebcc9785523",
       "size_bytes": 262182403,
@@ -5892,7 +5892,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/CRSP_daily_index.parquet",
-        "modified_at": "2026-12-05T18:18:48Z"
+        "modified_at": "2026-12-07T03:33:37Z"
       },
       "content_hash": "sha256:94c84813288a020833f9e65964e910b32282221faf1891e9389ff8cf6ca5035b",
       "size_bytes": 611517,
@@ -5988,7 +5988,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/crsp_daily/crsp_daily_*.parquet",
-        "modified_at": "2026-12-05T19:51:23Z"
+        "modified_at": "2026-12-07T03:44:41Z"
       },
       "content_hash": "sha256:f6cce0bf649fb155f51bb53742dbc3144e4f38b6f344d89c41ce5abaf4c419eb",
       "size_bytes": 752567304,
@@ -6483,7 +6483,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/CRSP_MSIX.parquet",
-        "modified_at": "2026-12-05T18:18:49Z"
+        "modified_at": "2026-12-07T03:33:37Z"
       },
       "content_hash": "sha256:1cc8bd4349d5735ea2307b2e36f1c51e655a68607ca982d363d1875b52bee4e4",
       "size_bytes": 391558,
@@ -7153,7 +7153,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/CRSP_monthly_clean.parquet",
-        "modified_at": "2026-12-05T21:54:32Z"
+        "modified_at": "2026-12-07T03:47:26Z"
       },
       "content_hash": "sha256:d11a6b9d8cd219fd7c6eef5e8f202e04c83e7ccc1d3a1c1d7aefeaf1313b0c98",
       "size_bytes": 123455807,
@@ -7250,8 +7250,8 @@
         "Cleaned"
       ],
       "docs": {
-        "text": "`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ thousands) and an `nyse` flag for the breakpoints.\n",
-        "content_hash": "sha256:3b7719a4662824cc1a0fca9f142b45728ae75e3c3b97f7a40bcaddbf95913e21"
+        "text": "`crsp_monthly_stock` through the filters in `_output/filter_log_crsp.csv` (`doit clean_crsp`): common shares, the three main exchanges, one row per `permno` and `month`. Adds `me` and `lag_me` (market equity, in $ millions) and an `nyse` flag for the breakpoints.\n",
+        "content_hash": "sha256:abb239fb35fc9a69e341c0f82b6eb4d7fb4ab82c471502225eb485cda3ebdf93"
       }
     },
     {
@@ -7465,7 +7465,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/CRSP_monthly_stock.parquet",
-        "modified_at": "2026-12-05T18:18:46Z"
+        "modified_at": "2026-12-07T03:33:36Z"
       },
       "content_hash": "sha256:21a58df9ae6a156218a3fb28c3c6fecc7482bfc45296bc248ac3bf1079801385",
       "size_bytes": 109045948,
@@ -7849,10 +7849,10 @@
       "location": {
         "kind": "file",
         "path": "./_data/daily_characteristics.parquet",
-        "modified_at": "2026-12-05T21:59:26Z"
+        "modified_at": "2026-12-07T03:49:30Z"
       },
-      "content_hash": "sha256:e3b6944958a7e633889a34ce81e9863d012810b79a1024bcfb601427038be6a9",
-      "size_bytes": 60584791,
+      "content_hash": "sha256:60ea9306aa562ef6e14039d91db8cb39794bb3ad75290524c936ec6d538ad37e",
+      "size_bytes": 60584778,
       "glimpse": "Rows: 4139834\nColumns: 4\n$ permno          <i64> 10000, 10000, 10000, 10000, 10000\n$ month  <datetime[ns]> 1986-01-01 00:00:00, 1986-02-01 00:00:00, 1986-03-01 00:00:00, 1986-04-01 00:00:00, 1986-05-01 00:00:00\n$ ivol            <f64> null, 0.055969675904440734, 0.0513568366980169, 0.0339921231960108, 0.036445121710402276\n$ beta            <f64> null, null, null, null, null\n\n",
       "last_dates": {
         "min": "N/A (large file)",
@@ -7964,10 +7964,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/extension_ir.csv",
-        "modified_at": "2026-12-08T19:45:49Z"
+        "modified_at": "2026-12-08T13:01:18Z"
       },
-      "content_hash": "sha256:b86ed72b7b86861c8674a7a626a1b55392855668a44ef851cddebf4df20ae725",
-      "size_bytes": 1118,
+      "content_hash": "sha256:9ae12a1c86f715fff32d85868ac15091ce97a306007cb1aa92a9271fe91f9c52",
+      "size_bytes": 1110,
       "glimpse": "Rows: 7\nColumns: 10\n$ column_1                                           <str> null, 'constraint', 'C0 None', 'C1 Gross exposure at most 2', 'C2 Volatility fixed at 10%'\n$ Paper's sample, Kozak's deciles, 1996-2017         <str> 'FI Sharpe', null, '0.76', '0.92', '0.76'\n$ Paper's sample, Kozak's deciles, 1996-2017_duplic… <str> 'FT Sharpe', null, '0.81', '1.10', '0.94'\n$ Paper's sample, Kozak's deciles, 1996-2017_duplic… <str> 'FT inf. ratio [95% CI]', null, '0.32 [-0.13, 0.79]', '0.65 [0.14, 1.12]', '0.57 [0.00, 1.11]'\n$ Paper's sample, our build, 1996-2017               <str> 'FI Sharpe', null, '0.72', '0.86', '0.72'\n$ Paper's sample, our build, 1996-2017_duplicated_0  <str> 'FT Sharpe', null, '0.56', '0.73', '0.62'\n$ Paper's sample, our build, 1996-2017_duplicated_1  <str> 'FT inf. ratio [95% CI]', null, '0.03 [-0.45, 0.56]', '0.25 [-0.17, 0.63]', '0.13 [-0.36, 0.62]'\n$ After publication, our build, 2018-2025            <str> 'FI Sharpe', null, '0.79', '0.74', '0.79'\n$ After publication, our build, 2018-2025_duplicate… <str> 'FT Sharpe', null, '0.32', '-0.06', '0.26'\n$ After publication, our build, 2018-2025_duplicate… <str> 'FT inf. ratio [95% CI]', null, '-0.44 [-1.13, 0.24]', '-0.66 [-1.33, 0.05]', '-0.59 [-1.26, 0.09]'\n\n",
       "last_dates": {
         "min": "N/A",
@@ -8073,10 +8073,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/extension_real_time.csv",
-        "modified_at": "2026-12-08T19:45:49Z"
+        "modified_at": "2026-12-08T13:01:18Z"
       },
-      "content_hash": "sha256:8431ca23e866d5958f66723566e7bc4c2ca26ecb4798d960d6726642ad9f1f8c",
-      "size_bytes": 750,
+      "content_hash": "sha256:d0eee56ed55d65629787bc3de4c4750b0e7228f11d55ba003b411a0935053962",
+      "size_bytes": 744,
       "glimpse": "Rows: 5\nColumns: 6\n$ constraint                <str> 'C0 None', 'C1 Gross exposure at most 2', 'C2 Volatility fixed at 10%', 'C3 No stock shorted', \"C3's assets, unconstrained\"\n$ Inf. ratio 1996-2017      <str> '0.18 [-0.20, 0.53]', '0.35 [-0.02, 0.70]', '0.22 [-0.15, 0.59]', '0.26 [-0.11, 0.61]', '0.24 [-0.13, 0.58]'\n$ Inf. ratio 2018-2025      <str> '-0.33 [-1.12, 0.42]', '-0.62 [-1.31, 0.10]', '-0.51 [-1.24, 0.24]', '-0.33 [-1.12, 0.19]', '-0.22 [-1.01, 0.54]'\n$ Change after 2018         <str> '-0.51 [-1.38, 0.34]', '-0.97 [-1.74, -0.17]', '-0.74 [-1.55, 0.10]', '-0.60 [-1.44, 0.06]', '-0.46 [-1.33, 0.37]'\n$ Change minus C0's         <str> '--', '-0.46 [-0.77, -0.14]', '-0.23 [-0.47, 0.03]', '-0.09 [-0.60, 0.22]', '0.05 [-0.16, 0.29]'\n$ Kozak's deciles 1996-2017 <str> '0.65 [0.14, 0.99]', '0.84 [0.34, 1.21]', '0.78 [0.19, 1.16]', '0.54 [0.04, 0.90]', '0.58 [0.09, 0.92]'\n\n",
       "last_dates": {
         "min": "N/A",
@@ -8166,7 +8166,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/FF_FACTORS.parquet",
-        "modified_at": "2026-12-05T18:20:11Z"
+        "modified_at": "2026-12-07T03:44:44Z"
       },
       "content_hash": "sha256:8b0bd2ecb272c48149639dea75f09557570c89d6072e418f6662bf7e0256f0e7",
       "size_bytes": 34088,
@@ -8296,7 +8296,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/FF_FACTORS_daily.parquet",
-        "modified_at": "2026-12-05T18:20:12Z"
+        "modified_at": "2026-12-07T03:44:45Z"
       },
       "content_hash": "sha256:19d8f560a728618a39cdb440666d6c54d374ba6c62d057d92a2ef710ca77fbe9",
       "size_bytes": 357852,
@@ -8428,7 +8428,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/FF49_SIC.parquet",
-        "modified_at": "2026-12-05T18:20:12Z"
+        "modified_at": "2026-12-07T03:44:45Z"
       },
       "content_hash": "sha256:262ff45ae684255098fe8d80ab04f425465dd5e5427488c895bd1328853e5d08",
       "size_bytes": 9507,
@@ -8532,10 +8532,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/figure1.csv",
-        "modified_at": "2026-12-08T19:43:38Z"
+        "modified_at": "2026-12-08T06:15:40Z"
       },
-      "content_hash": "sha256:535e0a9e83b48097143f6ebb9a7fddc5aa4cec1a3f7cf3122b25639a1342aa7a",
-      "size_bytes": 5122,
+      "content_hash": "sha256:42c5ba3a84ad2b56ea1b9f43273b2bfd2364f7886a8d69af0bcb1eac2852d9ff",
+      "size_bytes": 4968,
       "glimpse": "Rows: 153\nColumns: 5\n$ source         <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ series         <str> 'MKT', 'PC1', 'PC2', 'PC3', 'PC4'\n$ r2             <f64> 0.2802, 4.0381, 0.6126, 0.5137, 3.8987\n$ oos_r2         <f64> 1.0038, 4.9412, 0.8417, 0.4483, 4.5707\n$ variance_share <f64> null, 25.5637, 12.5713, 10.3638, 6.6489\n\n",
       "last_dates": {
         "min": "N/A",
@@ -8677,10 +8677,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/figure2.csv",
-        "modified_at": "2026-12-08T19:44:16Z"
+        "modified_at": "2026-12-08T06:15:55Z"
       },
-      "content_hash": "sha256:1249d92601d3e2bcd4f1e3493fa35a894b2cf7262d12b2f0c54f28c636a11900",
-      "size_bytes": 65225,
+      "content_hash": "sha256:af2bfd8fd447694e5310fa539557dc6b36aa77172a4fa0eef21d5e0fde26671c",
+      "size_bytes": 63544,
       "glimpse": "Rows: 1680\nColumns: 5\n$ source    <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ date      <str> '1974-01-01', '1974-02-01', '1974-03-01', '1974-04-01', '1974-05-01'\n$ ft        <f64> 9.8955, 10.357, 7.6868, 7.7612, 7.9627\n$ mt        <f64> 2.417, 2.009, 1.4494, 1.1368, 1.1347\n$ recession <f64> 1.0, 1.0, 1.0, 1.0, 1.0\n\n",
       "last_dates": {
         "min": "N/A",
@@ -8835,10 +8835,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/filter_counts.csv",
-        "modified_at": "2026-12-08T00:02:00Z"
+        "modified_at": "2026-12-08T06:15:28Z"
       },
-      "content_hash": "sha256:d523d4c892f1e79e5a3bf7a15f2dfdee8cdb1c7a73cb5ed1dc102720a2f8d072",
-      "size_bytes": 1145,
+      "content_hash": "sha256:2c82b87973b0fc8fb61e34e5e9f5b7b650e1a70259819a342359855aee8236ff",
+      "size_bytes": 1124,
       "glimpse": "Rows: 20\nColumns: 5\n$ dataset      <str> 'crsp', 'crsp', 'crsp', 'crsp', 'crsp'\n$ step         <str> 'sharetype in {NS}', 'securitytype in {EQTY}', 'securitysubtype in {COM}', 'usincflg in {Y}', 'issuertype in {ACOR, CORP}'\n$ rows_before  <i64> 4536181, 4265131, 4265131, 4265131, 4005460\n$ rows_removed <i64> 271050, 0, 0, 259671, 71872\n$ rows_after   <i64> 4265131, 4265131, 4265131, 4005460, 3933588\n\n",
       "last_dates": {
         "min": "N/A",
@@ -8974,10 +8974,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/filter_log_compustat.csv",
-        "modified_at": "2026-12-05T21:55:42Z"
+        "modified_at": "2026-12-07T03:47:54Z"
       },
-      "content_hash": "sha256:b053e6643c12368599586bf1cc75275004ff7d1da48ea56dd114008d9f437585",
-      "size_bytes": 672,
+      "content_hash": "sha256:88369a620da53c753e8b70e240722fb20f0466ea7921ce10378b590f29b73b30",
+      "size_bytes": 660,
       "glimpse": "Rows: 11\nColumns: 5\n$ dataset      <str> 'annual', 'quarterly', 'quarterly', 'link', 'link'\n$ step         <str> 'two year-ends in one calendar year', 'duplicate gvkey-datadate', 'public after a later record', 'linktype in {LC, LU}', 'linkprim in {P, C}'\n$ rows_before  <i64> 593219, 2145019, 2143419, 40884, 33324\n$ rows_removed <i64> 1339, 1600, 5881, 7560, 0\n$ rows_after   <i64> 591880, 2143419, 2137538, 33324, 33324\n\n",
       "last_dates": {
         "min": "N/A",
@@ -9112,10 +9112,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/filter_log_crsp.csv",
-        "modified_at": "2026-12-05T21:54:32Z"
+        "modified_at": "2026-12-07T03:47:26Z"
       },
-      "content_hash": "sha256:7f7f9bbce7970e9699e305554a63abac3497e1773a9326ac1d80698f5962d3d2",
-      "size_bytes": 523,
+      "content_hash": "sha256:5ae36eac87529d802ae1c24b0346f9ce3db9cb71d43d88533a47822ab9ab624e",
+      "size_bytes": 513,
       "glimpse": "Rows: 9\nColumns: 5\n$ dataset      <str> 'crsp', 'crsp', 'crsp', 'crsp', 'crsp'\n$ step         <str> 'sharetype in {NS}', 'securitytype in {EQTY}', 'securitysubtype in {COM}', 'usincflg in {Y}', 'issuertype in {ACOR, CORP}'\n$ rows_before  <i64> 4536181, 4265131, 4265131, 4265131, 4005460\n$ rows_removed <i64> 271050, 0, 0, 259671, 71872\n$ rows_after   <i64> 4265131, 4265131, 4265131, 4005460, 3933588\n\n",
       "last_dates": {
         "min": "N/A",
@@ -9250,7 +9250,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/macro/fred_macro.parquet",
-        "modified_at": "2026-12-08T02:28:35Z"
+        "modified_at": "2026-12-08T06:05:53Z"
       },
       "content_hash": "sha256:fd1a8acc7e7524f326be9570480f568b2a9f8352947fd611067fa5669843737e",
       "size_bytes": 48690,
@@ -9434,7 +9434,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/French_deciles.parquet",
-        "modified_at": "2026-12-05T20:35:09Z"
+        "modified_at": "2026-12-07T03:44:47Z"
       },
       "content_hash": "sha256:699e1eef7cf82a078957d2b5c6e799e7bcab6fe7821f1a3f8765724272eb9412",
       "size_bytes": 151258,
@@ -9566,7 +9566,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/French_value_bm.parquet",
-        "modified_at": "2026-12-05T20:35:09Z"
+        "modified_at": "2026-12-07T03:44:47Z"
       },
       "content_hash": "sha256:f149212854f76a15b1c29481d66d91187dfe49e24f683e343c9d5c129650a538",
       "size_bytes": 10893,
@@ -9671,11 +9671,11 @@
       "location": {
         "kind": "file",
         "path": "./_output/kozak_bm_timing.csv",
-        "modified_at": "2026-12-07T23:49:17Z"
+        "modified_at": "2026-12-08T06:11:58Z"
       },
-      "content_hash": "sha256:157dd8cb48e076a0c17a03fa82014d08c9138b402f8eb15d0e47d3fb67654d61",
-      "size_bytes": 3428,
-      "glimpse": "Rows: 50\nColumns: 4\n$ anomaly  <str> 'accruals', 'age', 'aturnover', 'betaarb', 'cfp'\n$ shift_-1 <f64> 0.035181988940511326, -0.00931333044498111, 0.0659250347647002, 0.1625094493061664, 0.0013364087238559228\n$ shift_+0 <f64> 0.713903290239263, 0.3019779583203535, 0.49590591145, 0.6218509437132613, 0.3172203556183103\n$ shift_+1 <f64> 0.013119772935249107, 0.040940069202514, 0.05995266017002046, 0.0946596553783268, 0.00015255335944535143\n\n",
+      "content_hash": "sha256:2877dcd3d428807057bff8f1806a60dee34417bfa439fd3e95578bc289d1e70a",
+      "size_bytes": 3382,
+      "glimpse": "Rows: 50\nColumns: 4\n$ anomaly  <str> 'accruals', 'age', 'aturnover', 'betaarb', 'cfp'\n$ shift_-1 <f64> 0.035181988940511326, -0.00931333044498111, 0.0659250347647002, 0.16250944930616643, 0.0013364087238559226\n$ shift_+0 <f64> 0.713903290239263, 0.3019779583203535, 0.49590591145, 0.6218509437132613, 0.31722035561831025\n$ shift_+1 <f64> 0.013119772935249107, 0.040940069202514, 0.05995266017002046, 0.0946596553783268, 0.00015255335944534926\n\n",
       "last_dates": {
         "min": "N/A",
         "max": "N/A"
@@ -9769,10 +9769,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/kozak_comparison.csv",
-        "modified_at": "2026-12-07T23:49:17Z"
+        "modified_at": "2026-12-08T06:11:58Z"
       },
-      "content_hash": "sha256:b33131cbf1a06ecd3fe0c0bd049d488c618a8a2264710a7e5c04f867b83f4c9d",
-      "size_bytes": 7994,
+      "content_hash": "sha256:8610786a994fc96643aa7fdf8ac254e73b2a625c2c18639ed3810195b9481b7f",
+      "size_bytes": 7943,
       "glimpse": "Rows: 50\nColumns: 11\n$ anomaly              <str> 'accruals', 'age', 'aturnover', 'betaarb', 'cfp'\n$ months               <i64> 528, 528, 528, 528, 528\n$ deciles_compared     <i64> 10, 10, 10, 10, 10\n$ min_decile_ret_corr  <f64> 0.9914405176266065, 0.962531282728108, 0.9965181811632835, 0.8425142387010244, 0.9251512407084846\n$ ls_ret_corr          <f64> 0.9411015615828817, 0.994219030413994, 0.994668979607845, 0.913367231808191, 0.8364997786296167\n$ ls_bm_corr           <f64> 0.851694110997045, 0.8732289009780897, 0.828940493032494, 0.8978805548805163, 0.5985736678707366\n$ ls_mean_ours         <f64> 0.00301875326007077, 0.0008151798468157077, 0.004286030197316984, -9.768866635349765e-05, 0.005315971962977446\n$ ls_mean_kozak        <f64> 0.003338695381060606, 0.0005640774138257575, 0.004140830057386365, 0.0006726745490530305, 0.004924275642234847\n$ median_bm_ratio      <f64> 0.9316384790319076, 0.9076041691667683, 0.930635877789058, 0.890008052327638, 0.9171301733628103\n$ firm_ratio           <f64> 1.1067550340209193, 0.9935497541124895, 1.0660261349602593, 1.00331270436939, 1.1004756347403615\n$ passes              <bool> False, False, False, False, False\n\n",
       "last_dates": {
         "min": "N/A",
@@ -11103,10 +11103,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/kozak_signal_comparison.csv",
-        "modified_at": "2026-12-08T00:00:36Z"
+        "modified_at": "2026-12-08T06:15:10Z"
       },
-      "content_hash": "sha256:f377fe261a2505bd70a6bb83decdd8bfa7e2b542ee0c09abdaaf6a1e141388c5",
-      "size_bytes": 3066,
+      "content_hash": "sha256:acdef7bfea0aa47e425fb80357b7f06916915a1f34f3922f84f55aa7e0810354",
+      "size_bytes": 3015,
       "glimpse": "Rows: 50\nColumns: 9\n$ anomaly                   <str> 'size', 'value', 'mom', 'prof', 'valprof'\n$ long_leg                  <str> 'low', 'high', 'high', 'high', 'high'\n$ kozak_rises_with          <str> 'high', 'high', 'high', 'high', 'high'\n$ kozak_stock_months        <i64> 579049, 541415, 572228, 544285, 442801\n$ coverage                  <f64> 0.9995, 0.8233, 0.9996, 0.8269, 0.9933\n$ rank_corr                 <f64> 1.0, 0.9955, 0.9996, 0.9997, 0.9698\n$ managed_corr              <f64> 0.2669, 0.802, 0.7545, 0.2824, 0.7423\n$ managed_corr_his_universe <f64> 1.0, 0.9773, 1.0, 0.7871, 0.9729\n$ spread_corr_inverse_n     <f64> 1.0, 1.0, 1.0, 1.0, 0.9998\n\n",
       "last_dates": {
         "min": "N/A",
@@ -11319,7 +11319,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/kozak_signals.parquet",
-        "modified_at": "2026-12-07T23:30:57Z"
+        "modified_at": "2026-12-08T06:06:24Z"
       },
       "content_hash": "sha256:e4db539d86efacad11b38d221377b83a5521db1fefd2cbd02b7b74aebca10a3f",
       "size_bytes": 230065987,
@@ -12387,9 +12387,9 @@
       "location": {
         "kind": "file",
         "path": "./_data/macro_monthly.parquet",
-        "modified_at": "2026-12-08T19:42:55Z"
+        "modified_at": "2026-12-08T06:05:58Z"
       },
-      "content_hash": "sha256:cd67e4428243c719b852a172d4ed316ac28b9039e5e416d184250ab1c2323b49",
+      "content_hash": "sha256:1eb1516c41f0528a72977d5214378a1489a713778dece3b7252fd8dde31a116b",
       "size_bytes": 105603,
       "glimpse": "Rows: 2065\nColumns: 12\n$ dp                   <f64> null, null, null, null, null\n$ mkt_vol              <f64> null, null, null, null, null\n$ gdp_growth           <f64> null, null, null, null, null\n$ inflation            <f64> null, null, null, null, null\n$ term_spread          <f64> null, null, null, null, null\n$ corp_spread          <f64> null, null, null, null, null\n$ cape_ep              <f64> null, null, null, null, null\n$ sentiment            <f64> null, null, null, null, null\n$ cay                  <f64> null, null, null, null, null\n$ civ                  <f64> null, null, null, null, null\n$ recession            <f64> 1.0, 0.0, 0.0, 0.0, 0.0\n$ date        <datetime[ns]> 1854-12-01 00:00:00, 1855-01-01 00:00:00, 1855-02-01 00:00:00, 1855-03-01 00:00:00, 1855-04-01 00:00:00\n\n",
       "last_dates": {
@@ -12659,10 +12659,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/replication_summary.csv",
-        "modified_at": "2026-12-08T19:44:23Z"
+        "modified_at": "2026-12-08T06:15:58Z"
       },
-      "content_hash": "sha256:3299724b5c4676c116afa179ac4d59eec851a3424fd74ba4f7e21c38b95ee5be",
-      "size_bytes": 4827,
+      "content_hash": "sha256:822b22510f72c6ff07f5b37b76e836ddd833118488d5f1137fab5c0bd81dc31b",
+      "size_bytes": 4778,
       "glimpse": "Rows: 48\nColumns: 9\n$ table          <str> 'Table 1', 'Table 1', 'Table 1', 'Table 1', 'Table 1'\n$ check          <str> 'Table 1 PC1 share (%)', 'Table 1 PC2 share (%)', 'Table 1 PC3 share (%)', 'Table 1 PC4 share (%)', 'Table 1 PC5 share (%)'\n$ source         <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ value          <f64> 25.5637, 12.5713, 10.3638, 6.6489, 4.8053\n$ target         <str> '25.8 +/- 1.0', '12.4 +/- 1.0', '10.3 +/- 1.0', '6.7 +/- 1.0', '4.8 +/- 1.0'\n$ passes        <bool> True, True, True, True, True\n$ known_failure <bool> False, False, False, False, False\n$ reason         <str> null, null, null, null, null\n$ section        <str> null, null, null, null, null\n\n",
       "last_dates": {
         "min": "N/A",
@@ -12875,10 +12875,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table1.csv",
-        "modified_at": "2026-12-08T19:42:58Z"
+        "modified_at": "2026-12-08T06:15:29Z"
       },
-      "content_hash": "sha256:c77e267b871537d2dce642c77f20bee0a232cafb070437808eaa496de28974a4",
-      "size_bytes": 294,
+      "content_hash": "sha256:658fc43e369753ea166dc2ca6340694554a0e3d422264565d374d4d937d9365e",
+      "size_bytes": 290,
       "glimpse": "Rows: 3\nColumns: 13\n$ Source  <str> 'Paper', \"Kozak's deciles\", 'Our build'\n$ PC1     <f64> 25.8, 25.56, 25.74\n$ PC2     <f64> 12.4, 12.57, 14.2\n$ PC3     <f64> 10.3, 10.36, 10.22\n$ PC4     <f64> 6.7, 6.65, 6.51\n$ PC5     <f64> 4.8, 4.81, 5.32\n$ PC6     <f64> 4.0, 4.02, 3.57\n$ PC7     <f64> 3.6, 3.57, 3.46\n$ PC8     <f64> 2.8, 2.77, 2.63\n$ PC9     <f64> 2.2, 2.17, 2.27\n$ PC10    <f64> 2.1, 2.11, 2.06\n$ Cum. 5  <f64> 60.0, 59.95, 61.99\n$ Cum. 10 <f64> 74.7, 74.6, 75.98\n\n",
       "last_dates": {
         "min": "N/A",
@@ -13136,10 +13136,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table2.csv",
-        "modified_at": "2026-12-08T19:43:32Z"
+        "modified_at": "2026-12-08T06:15:37Z"
       },
-      "content_hash": "sha256:a930e41fdc8d3d60cd0639403d8dd5d3d2e17c4291afcb045e83d32ecbbf916b",
-      "size_bytes": 2249,
+      "content_hash": "sha256:88d8074e2dfadc257783308df8db9eba8ad82acdc6b1a51f931f863c14713eb4",
+      "size_bytes": 2212,
       "glimpse": "Rows: 36\nColumns: 8\n$ Source    <str> 'Paper', 'Paper', 'Paper', 'Paper', 'Paper'\n$ Statistic <str> 'coef', 't_nw', 'bias', 'p_value', 'r2'\n$ MKT       <f64> 0.76, 1.24, 0.68, 0.35, 0.29\n$ PC1       <f64> 4.32, 4.31, 0.36, 0.0, 3.96\n$ PC2       <f64> 1.62, 1.81, 0.16, 0.1, 0.74\n$ PC3       <f64> 1.8, 2.01, 0.18, 0.07, 0.56\n$ PC4       <f64> 4.86, 3.74, 0.1, 0.0, 3.59\n$ PC5       <f64> 1.56, 0.78, 0.08, 0.48, 0.5\n\n",
       "last_dates": {
         "min": "N/A",
@@ -13336,10 +13336,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table3.csv",
-        "modified_at": "2026-12-08T19:43:47Z"
+        "modified_at": "2026-12-08T06:15:43Z"
       },
-      "content_hash": "sha256:c512df1cf6029aeea6d13fe535be7fe5be36b79e8e9969af742f3ad79cfdd7d7",
-      "size_bytes": 3932,
+      "content_hash": "sha256:750f957169c0d8f4ac10f5b674922b66c297f69efb46ee0b73a5fd4ee5221cae",
+      "size_bytes": 3875,
       "glimpse": "Rows: 56\nColumns: 9\n$ Source                     <str> 'Sample', 'Anomaly', '1. Size', '2. Value (A)', '3. Gross profitability'\n$ Paper                      <str> 'IS', null, '3.800', '1.800', '-2.200'\n$ Paper_duplicated_0         <str> 'OOS', null, '4.500', '1.900', '-4.700'\n$ Kozak                      <str> 'IS', null, '3.711', '1.830', '-2.404'\n$ Kozak_duplicated_0         <str> 'OOS', null, '4.329', '1.836', '-4.693'\n$ Ours                       <str> 'IS', null, '2.821', '1.315', '-0.614'\n$ Ours_duplicated_0          <str> 'OOS', null, '4.362', '-0.486', '-5.760'\n$ Ours, to 2025              <str> 'IS', null, '-0.173', '0.926', '0.450'\n$ Ours, to 2025_duplicated_0 <str> 'OOS', null, '0.414', '-2.124', '-5.337'\n\n",
       "last_dates": {
         "min": "N/A",
@@ -13526,10 +13526,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table5.csv",
-        "modified_at": "2026-12-08T19:43:56Z"
+        "modified_at": "2026-12-08T06:15:46Z"
       },
-      "content_hash": "sha256:f0678dfa26a8f84ef721329fe364fdd8b421782ab10afbec1606749b70d25a16",
-      "size_bytes": 2622,
+      "content_hash": "sha256:a79057fde1a394edb05d5b2edd1f9f4ca842131286ceea4fa23a73839be921a2",
+      "size_bytes": 2602,
       "glimpse": "Rows: 19\nColumns: 21\n$ column_1                   <str> null, 'row', '1', '2', '3'\n$ Method                     <str> 'targets', null, '50 Anom', '5 PCs', '5 PCs'\n$ Method_duplicated_0        <str> 'predictors', null, 'BM of Anom', 'Own BM', 'BM of PCs'\n$ Method_duplicated_1        <str> 'method', null, 'OLS', 'OLS', 'Ridge 1DoF'\n$ Method_duplicated_2        <str> 'note', null, null, null, null\n$ Paper                      <str> 'OOS total R2', null, '-133.730', '0.930', '0.010'\n$ Paper_duplicated_0         <str> 'Mean', null, '-161.910', '1.000', '0.020'\n$ Paper_duplicated_1         <str> 'Median', null, '-123.120', '0.690', '0.020'\n$ Paper_duplicated_2         <str> 'SD', null, '129.750', '1.690', '0.090'\n$ Kozak                      <str> 'OOS total R2', null, '-159.275', '0.936', '0.198'\n$ Kozak_duplicated_0         <str> 'Mean', null, '-202.575', '0.996', '0.236'\n$ Kozak_duplicated_1         <str> 'Median', null, '-118.817', '0.652', '0.136'\n$ Kozak_duplicated_2         <str> 'SD', null, '203.773', '1.703', '0.451'\n$ Ours                       <str> 'OOS total R2', null, '-133.860', '1.135', '0.190'\n$ Ours_duplicated_0          <str> 'Mean', null, '-162.748', '1.100', '0.247'\n$ Ours_duplicated_1          <str> 'Median', null, '-123.063', '1.162', '0.214'\n$ Ours_duplicated_2          <str> 'SD', null, '129.802', '2.120', '0.578'\n$ Ours, to 2025              <str> 'OOS total R2', null, '-197.261', '0.124', '0.095'\n$ Ours, to 2025_duplicated_0 <str> 'Mean', null, '-234.183', '-0.134', '0.105'\n$ Ours, to 2025_duplicated_1 <str> 'Median', null, '-192.277', '0.062', '0.104'\n$ Ours, to 2025_duplicated_2 <str> 'SD', null, '173.477', '1.573', '0.391'\n\n",
       "last_dates": {
         "min": "N/A",
@@ -13907,10 +13907,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table6.csv",
-        "modified_at": "2026-12-08T19:44:01Z"
+        "modified_at": "2026-12-08T06:15:48Z"
       },
-      "content_hash": "sha256:7765f6eee64c508d6ef79ecc140da031a3d6c7d1a42c0aaf1631aef33377db7f",
-      "size_bytes": 1156,
+      "content_hash": "sha256:e0cc371dd311e153d104ad474f3672841cca126c03ba99d70f09c339e7b19b36",
+      "size_bytes": 1135,
       "glimpse": "Rows: 20\nColumns: 7\n$ source              <str> 'Paper', 'Paper', 'Paper', 'Paper', 'Paper'\n$ statistic           <str> 'is_sharpe', 'oos_sharpe', 'is_ir', 'oos_ir', 'expected_utility'\n$ factor_investing    <f64> 1.27, 0.76, null, null, 1.66\n$ market_timing       <f64> 1.23, 0.63, -0.17, -0.64, 1.69\n$ factor_timing       <f64> 1.19, 0.87, 0.36, 0.42, 2.96\n$ anomaly_timing      <f64> 1.19, 0.96, 0.37, 0.6, 2.92\n$ pure_anomaly_timing <f64> 0.71, 0.77, 0.35, 0.59, 1.26\n\n",
       "last_dates": {
         "min": "N/A",
@@ -14088,10 +14088,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table7.csv",
-        "modified_at": "2026-12-08T19:44:05Z"
+        "modified_at": "2026-12-08T06:15:50Z"
       },
-      "content_hash": "sha256:dc211e445a2ab59d22b69eede4f86456366a33c54d13ee9c496277c25d9e5415",
-      "size_bytes": 369,
+      "content_hash": "sha256:01a84ecea23d492136bacca54de4fa6a4352abdedc00829ccdda0c937898e282",
+      "size_bytes": 360,
       "glimpse": "Rows: 8\nColumns: 5\n$ source           <str> 'Paper', 'Paper', \"Kozak's deciles\", \"Kozak's deciles\", 'Our build'\n$ statistic        <str> 'mean_var', 'std_var', 'mean_var', 'std_var', 'mean_var'\n$ factor_investing <f64> 1.67, null, 1.634, null, 1.558\n$ market_timing    <f64> 1.71, 0.29, 1.671, 0.283, 1.599\n$ factor_timing    <f64> 2.96, 2.17, 2.927, 2.139, 2.637\n\n",
       "last_dates": {
         "min": "N/A",
@@ -14233,10 +14233,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/table8.csv",
-        "modified_at": "2026-12-08T19:44:10Z"
+        "modified_at": "2026-12-08T06:15:52Z"
       },
-      "content_hash": "sha256:7875275db8f09f3908cb12b8045260ce770316120bdeac96a17dffd023848d37",
-      "size_bytes": 1566,
+      "content_hash": "sha256:813d8937dfa0cc85775c47d6497dc921972c1a601e1eb941a93e6ae622c92acf",
+      "size_bytes": 1533,
       "glimpse": "Rows: 32\nColumns: 6\n$ source   <str> 'Paper', 'Paper', 'Paper', 'Paper', 'Paper'\n$ variable <str> 'dp', 'gdp_growth', 'mkt_vol', 'sentiment', 'civ'\n$ ft_coef  <f64> -0.01, -0.37, 0.44, -0.15, 0.49\n$ ft_t     <f64> 0.03, 1.6, 2.48, 0.6, 2.19\n$ mt_coef  <f64> 0.22, -0.34, 0.3, -0.25, -0.07\n$ mt_t     <f64> 2.86, 4.93, 5.37, 3.35, 0.97\n\n",
       "last_dates": {
         "min": "N/A",
@@ -14409,11 +14409,11 @@
       "location": {
         "kind": "file",
         "path": "./_output/timing_bootstrap.csv",
-        "modified_at": "2026-12-08T19:45:46Z"
+        "modified_at": "2026-12-08T13:01:16Z"
       },
-      "content_hash": "sha256:59511777387af372b103d12c25a4456cd7e626ca8cb39084d7f9cc703b848f00",
-      "size_bytes": 86796,
-      "glimpse": "Rows: 652\nColumns: 10\n$ design                 <str> 'is', 'is', 'is', 'is', 'is'\n$ source                 <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ period                 <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ constraint             <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ strategy               <str> 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'factor_timing', 'factor_timing'\n$ statistic              <str> 'ir', 'ir_minus_none', 'sharpe_minus_none', 'ir', 'ir_minus_none'\n$ estimate               <f64> 0.43897640805647065, 0.0344931604269127, 0.00970647055455598, 0.418987930697774, 0.030959282814599975\n$ lower                  <f64> 0.167117455694354, -0.07982647013303966, -0.0842723905925202, 0.140269536528826, -0.0828139548297906\n$ upper                  <f64> 0.745201967238917, 0.136523360315934, 0.0959915209525013, 0.7315941783573986, 0.1306289767348234\n$ share_at_or_below_zero <f64> 0.002, 0.2478, 0.4036, 0.0028, 0.2752\n\n",
+      "content_hash": "sha256:21f4f6d31c76f92eb80d68c63a4d146879bb6b9334ebaa83181259c1abcb89e1",
+      "size_bytes": 86147,
+      "glimpse": "Rows: 652\nColumns: 10\n$ design                 <str> 'is', 'is', 'is', 'is', 'is'\n$ source                 <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'\n$ period                 <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'\n$ constraint             <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'\n$ strategy               <str> 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'factor_timing', 'factor_timing'\n$ statistic              <str> 'ir', 'ir_minus_none', 'sharpe_minus_none', 'ir', 'ir_minus_none'\n$ estimate               <f64> 0.4389764080564754, 0.034493160426918024, 0.00970647055455709, 0.41898793069777585, 0.0309592828146022\n$ lower                  <f64> 0.167117455694357, -0.07982647013302745, -0.08427239059251625, 0.1402695365288499, -0.08281395482979036\n$ upper                  <f64> 0.745201967238912, 0.1365233603159272, 0.0959915209525029, 0.7315941783573964, 0.1306289767348308\n$ share_at_or_below_zero <f64> 0.002, 0.2478, 0.4036, 0.0028, 0.2752\n\n",
       "last_dates": {
         "min": "N/A",
         "max": "N/A"
@@ -14644,10 +14644,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/validation_checks.csv",
-        "modified_at": "2026-12-08T00:01:59Z"
+        "modified_at": "2026-12-08T06:15:27Z"
       },
-      "content_hash": "sha256:c4f15ade68cd3690c7b8fd7f55be4e19bf90d053b38aa41824520c1db530686a",
-      "size_bytes": 2778,
+      "content_hash": "sha256:47d20dc561f5ab373d333a180aa0714b56b6a90f2123f8bc276a15e520098832",
+      "size_bytes": 2751,
       "glimpse": "Rows: 26\nColumns: 5\n$ check      <str> 'Market vs Fama-French', 'Market vs Fama-French', 'size deciles vs French', 'size deciles vs French', 'value deciles vs French'\n$ statistic  <str> 'correlation of monthly excess returns', 'mean absolute difference, per month', 'lowest decile return correlation', 'long-short return correlation', 'lowest decile return correlation'\n$ value      <str> '0.9999865678230553', '0.00015352042994895028', '0.9991035284008517', '0.9987659911841854', '0.9067584104986273'\n$ threshold  <str> '>= 0.99', '<= 0.002', '>= 0.95', '>= 0.9', '>= 0.95'\n$ passes    <bool> True, True, True, True, False\n\n",
       "last_dates": {
         "min": "N/A",
@@ -14790,10 +14790,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/extension_allocations.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:a0da123bb492ea2db494c5621efb2e6b7dc6a660b4d3b7a4fc415000cf727d57",
-      "size_bytes": 394757,
+      "content_hash": "sha256:a31ac6d868f7835193061985dd2f10ff3f2d7e9dc697783a5f9fa65293a34ea0",
+      "size_bytes": 394742,
       "inputs": [
         "finm32800_factor_timings:constrained_timing_allocations"
       ],
@@ -14827,10 +14827,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/extension_ir.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:1318420d449e6cca762ac6d84e71389b09c2cd8baffa675c120ac5b743095c02",
-      "size_bytes": 91131,
+      "content_hash": "sha256:0b406e55067b11a1ae711e0f3b6ee541e091817414b4cfce0e0eb6a10c9efed8",
+      "size_bytes": 91116,
       "inputs": [
         "finm32800_factor_timings:timing_bootstrap"
       ],
@@ -14864,10 +14864,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/extension_predictors.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:a84de55316469eba712b361050d7744269a55f838e62c5be636a91c1f6796ec1",
-      "size_bytes": 292139,
+      "content_hash": "sha256:81f9cee0ac0fd7e195ee788c09b5e4c24c38f797e469d39619a8ebdebd6253ce",
+      "size_bytes": 292124,
       "inputs": [
         "finm32800_factor_timings:anomaly_portfolios"
       ],
@@ -14901,10 +14901,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/extension_real_time.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:b69c0691ebb519794c340168fac80a273635a9dc6fd0d8a3cbaf92a401b1a000",
-      "size_bytes": 303969,
+      "content_hash": "sha256:99f572237219ad9a71ad34652d9b5313430ae45981bd28d570525df904684300",
+      "size_bytes": 303954,
       "inputs": [
         "finm32800_factor_timings:constrained_timing_monthly"
       ],
@@ -14938,10 +14938,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/figure1.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:e3a5713148fc73559f2019d181ae7dad35cfd4345070b84f6c972c64b6f1895d",
-      "size_bytes": 269785,
+      "content_hash": "sha256:67e98a6e92827ff8430163d552bbfac001636c50667e38e6bf8f4c414e4f282b",
+      "size_bytes": 269770,
       "inputs": [
         "finm32800_factor_timings:figure1"
       ],
@@ -14975,10 +14975,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/figure2.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:28579e63af96a9ed936e14ec16d2a5e567ad3af192f1b8eaab0c42078a0375cc",
-      "size_bytes": 872557,
+      "content_hash": "sha256:6d5a9b8bce4dc99c5473164a3aaf237d86df20a38912f44f583eb96e63b50f8c",
+      "size_bytes": 872542,
       "inputs": [
         "finm32800_factor_timings:figure2"
       ],
@@ -15013,10 +15013,10 @@
       "location": {
         "kind": "file",
         "path": "./_output/validation_figure.html",
-        "modified_at": "2026-12-08T19:46:51Z"
+        "modified_at": "2026-12-08T21:46:30Z"
       },
-      "content_hash": "sha256:11e60068557727c18c89404cfbf9cdc87a1e9cd8843dc0274b129f1c14fb16fd",
-      "size_bytes": 244813,
+      "content_hash": "sha256:7b667c37da09f7a9573196c80d4ce49ac96fe28b9e0258b47f08de1278b3a68d",
+      "size_bytes": 244798,
       "inputs": [
         "finm32800_factor_timings:anomaly_summary"
       ],
@@ -15044,15 +15044,15 @@
         "name": "factor_timing_report"
       },
       "pipeline": "finm32800_factor_timings",
-      "name": "Factor Timing: Results",
-      "description": "Every table and figure of the report, in the report's order (data validation, replication and update, the constrained-timing extension, the appendix), read from the pipeline's outputs.",
+      "name": "Factor Timing: A Tour of the Data and the Results",
+      "description": "A tour of the cleaned data (stocks, fundamentals, the 50 anomaly portfolios, the macro predictors) and of the analysis code (the anomaly PCs and the own-bm regression), then every table and figure of the report in its order.",
       "location": {
         "kind": "file",
         "path": "./_output/factor_timing_report_ipynb.ipynb",
-        "modified_at": "2026-12-08T19:46:08Z"
+        "modified_at": "2026-12-08T22:09:28Z"
       },
-      "content_hash": "sha256:9f29380ba8586a6e63f6c21e355d1cc11794920d9e2e128a99dbe30ea8d991c9",
-      "size_bytes": 2878418
+      "content_hash": "sha256:36fccd739d170485cf5eadbf40cd7d0e2d365425f56bb412697674513691c707",
+      "size_bytes": 3346832
     },
     {
       "kind": "File",
@@ -15069,7 +15069,7 @@
       "location": {
         "kind": "file",
         "path": "./_data/*.7z",
-        "modified_at": "2026-12-07T23:30:57Z"
+        "modified_at": "2026-12-08T06:06:24Z"
       },
       "content_hash": "sha256:485d64624f3c4f47af3ccd14f5cdcf60d82e2f881db57a531028ed6c79d65b5e",
       "size_bytes": 109047057,
@@ -16279,10 +16279,10 @@
       "location": {
         "kind": "file",
         "path": "./_data/macro/[ci]*",
-        "modified_at": "2026-12-08T02:28:37Z"
+        "modified_at": "2026-12-08T06:05:55Z"
       },
-      "content_hash": "sha256:3f5447cbc562587ba1928d64b1af97c48983fbdd3211d0ac256e390ee224db1a",
-      "size_bytes": 1758960,
+      "content_hash": "sha256:27394a04c4aa5a488fc8e7ed083394a4ce8572766a6f1fd14e1fec1051c99928",
+      "size_bytes": 1758688,
       "file_count": 3,
       "extensions": {
         ".csv": 1,
@@ -16292,8 +16292,8 @@
       "files": [
         {
           "path": "cay_current.csv",
-          "size_bytes": 17999,
-          "content_hash": "sha256:41c48e2a4e2ce405ba17022c93b4fe64fa1416ec2496da1ff9b1bcd5732694b7"
+          "size_bytes": 17727,
+          "content_hash": "sha256:340c2be0fd34599995800299728aa6c53d53440d1e56924c66904a5b7078da32"
         },
         {
           "path": "civ_time_series.xlsx",
@@ -16351,10 +16351,10 @@
       "location": {
         "kind": "file",
         "path": "./reports/report.pdf",
-        "modified_at": "2026-12-08T19:46:49Z"
+        "modified_at": "2026-12-08T22:09:39Z"
       },
-      "content_hash": "sha256:36a707ed127c56859c7fda38881cc2d468fb9ac54055b4fd6463957a8ccb19ec",
-      "size_bytes": 1948636,
+      "content_hash": "sha256:eb481a23196d956f65fc193691cd15fb99a70fa5347162d3e864e9e3a1286e00",
+      "size_bytes": 1951163,
       "file_count": 1,
       "extensions": {
         ".pdf": 1
@@ -16362,8 +16362,8 @@
       "files": [
         {
           "path": "report.pdf",
-          "size_bytes": 1948636,
-          "content_hash": "sha256:36a707ed127c56859c7fda38881cc2d468fb9ac54055b4fd6463957a8ccb19ec"
+          "size_bytes": 1951163,
+          "content_hash": "sha256:eb481a23196d956f65fc193691cd15fb99a70fa5347162d3e864e9e3a1286e00"
         }
       ],
       "provider_links": [

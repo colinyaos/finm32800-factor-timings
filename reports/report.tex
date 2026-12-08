@@ -15,7 +15,7 @@
 \maketitle
 
 \section{Introduction}
-We replicate \citet{haddad2020factor}, reproducing the calculations using both the author's own data (published on their website) and fresh pulls from CRSP and other data sources. Overall, we found success in replicating the authors' work, with some limitations as the authors did not fully disclose their methodology when comparing their preferred approach to other alternatives. Some of the constraints which we introduced to extend the paper also turned out to be computationally expensive and required some approximation and optimization to be practical. 
+We replicate \citet{haddad2020factor}, reproducing the calculations using both the author's own data (published on their website) and fresh pulls from CRSP and other data sources. Overall, we found success in replicating the authors' work, with some limitations as the authors did not fully disclose their methodology when building some portfolios or comparing their preferred approach to other alternatives. Some of the constraints which we introduced to extend the paper also turned out to be computationally expensive and required some approximation and optimization to be practical. 
 
 \section{Data}
 
@@ -347,5 +347,14 @@ Re-estimated each January, our build, 1996--2025. Shares of gross exposure count
 \setlength{\tabcolsep}{3pt}
 \input{\PathToOutput/report/anomalies.tex}
 }
+
+\section{Conclusion}
+
+We replicated the main findings or \citet{haddad2020factor}: that principal component factors are to some extent predictable by book-to-market ratio over the time period which they studied. However, \citet{haddad2020factor} are somewhat vague on how they calculate book-to-market ratio, resulting in some discrepancies between our analysis relying on our reconstructions of book-to-market ratio compared with \citet{haddad2020factor}'s own book-to-market ratio analyses. 
+
+When we extended the analysis using new data up to the present day, the predictability mostly vanished and the portfolios attempting this trade were no longer better than the original factors. This is not entirely unexpected: a possible explanation is that if it were possible to trade this effectively, market participants would have traded on this exact result and stock prices would therefore reflect this information, making this relationship no longer informative or profitable to trade. Alternatively, the underlying relation between principal components and book-to-market ratio may have changed, potentially requiring different analysis to trade effectively. 
+
+The constraints we added for portfolio construction improved performance during the period which \citet{haddad2020factor} found predictive power, and hurt performance in the period after publication. We attribute this to effective risk management during the in-sample period, and for the out-of-sample period the constraints cannot improve a relationship which after publication is no longer informative. 
+
 
 \end{document}

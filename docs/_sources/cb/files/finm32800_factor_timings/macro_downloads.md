@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Files updated <time class="cb-relative-time" datetime="2026-12-08T02:28:37+00:00" title="2026-12-08 02:28 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Files updated <time class="cb-relative-time" datetime="2026-12-08T06:05:55+00:00" title="2026-12-08 06:05 UTC">2026-12-08</time></p>
 ```
 
 
@@ -16,7 +16,7 @@
 
 | File | Size |
 |------|------|
-| `cay_current.csv` | 17.6 KB |
+| `cay_current.csv` | 17.3 KB |
 | `civ_time_series.xlsx` | 72.7 KB |
 | `ie_data.xls` | 1.6 MB |
 
@@ -95,7 +95,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | File `finm32800_factor_timings:file/macro_downloads`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_data/macro/[ci]*`                                                                 |
-| Content                        | `sha256:3f5447cbc562587ba1928d64b1af97c48983fbdd3211d0ac256e390ee224db1a` · 1,758,960 bytes · 3 files                                                               |
+| Content                        | `sha256:27394a04c4aa5a488fc8e7ed083394a4ce8572766a6f1fd14e1fec1051c99928` · 1,758,688 bytes · 3 files                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 

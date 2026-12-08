@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-05T21:55:13+00:00" title="2026-12-05 21:55 UTC">2026-12-05</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T03:47:50+00:00" title="2026-12-07 03:47 UTC">2026-12-07</time></p>
 ```
 
 
@@ -48,7 +48,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:compustat_quarterly_clean`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_data/Compustat_quarterly_clean.parquet`                                                                 |
-| Content                        | `sha256:133f29789f7fb37f52186f0455cd11a9466b03118598d0dde4159f5843c7e1d3` · 68,936,760 bytes · 2,137,538 rows · 17 columns                                                               |
+| Content                        | `sha256:716ef0485712d80c6d3fcda88ae20a67235bc7edb09a701f2d75ec280be47562` · 68,935,310 bytes · 2,137,538 rows · 17 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 16 columns documented                                             |
 

@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:46+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:16+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
 ```
 
 
@@ -21,9 +21,9 @@ $ period                 <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017
 $ constraint             <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'
 $ strategy               <str> 'anomaly_timing', 'anomaly_timing', 'anomaly_timing', 'factor_timing', 'factor_timing'
 $ statistic              <str> 'ir', 'ir_minus_none', 'sharpe_minus_none', 'ir', 'ir_minus_none'
-$ estimate               <f64> 0.43897640805647065, 0.0344931604269127, 0.00970647055455598, 0.418987930697774, 0.030959282814599975
-$ lower                  <f64> 0.167117455694354, -0.07982647013303966, -0.0842723905925202, 0.140269536528826, -0.0828139548297906
-$ upper                  <f64> 0.745201967238917, 0.136523360315934, 0.0959915209525013, 0.7315941783573986, 0.1306289767348234
+$ estimate               <f64> 0.4389764080564754, 0.034493160426918024, 0.00970647055455709, 0.41898793069777585, 0.0309592828146022
+$ lower                  <f64> 0.167117455694357, -0.07982647013302745, -0.08427239059251625, 0.1402695365288499, -0.08281395482979036
+$ upper                  <f64> 0.745201967238912, 0.1365233603159272, 0.0959915209525029, 0.7315941783573964, 0.1306289767348308
 $ share_at_or_below_zero <f64> 0.002, 0.2478, 0.4036, 0.0028, 0.2752
 
 
@@ -41,7 +41,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:timing_bootstrap`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/timing_bootstrap.csv`                                                                 |
-| Content                        | `sha256:59511777387af372b103d12c25a4456cd7e626ca8cb39084d7f9cc703b848f00` · 86,796 bytes · 652 rows · 10 columns                                                               |
+| Content                        | `sha256:21f4f6d31c76f92eb80d68c63a4d146879bb6b9334ebaa83181259c1abcb89e1` · 86,147 bytes · 652 rows · 10 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 10 columns documented                                             |
 

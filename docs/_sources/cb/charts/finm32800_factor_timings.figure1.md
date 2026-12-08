@@ -1,5 +1,5 @@
 ---
-date: "2026-12-08 13:46:51"
+date: "2026-12-08 15:46:30"
 tags: "CRSP, Compustat, Kozak's Factor Timing data"
 category: "Equities, Anomalies, Predictability"
 ---
@@ -9,7 +9,7 @@ In- and out-of-sample R2 of the market and the 50 anomaly PCs on their own bm, a
 
 
 ```{raw} html
-<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T19:46:51+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T19:43:38+00:00" title="2026-12-08 19:43 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Chart updated <time class="cb-relative-time" datetime="2026-12-08T21:46:30+00:00" title="2026-12-08 21:46 UTC">2026-12-08</time> · Data updated <time class="cb-relative-time" datetime="2026-12-08T06:15:40+00:00" title="2026-12-08 06:15 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,13 +39,13 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Chart `finm32800_factor_timings:chart/figure1`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/figure1.html`                                                                 |
-| Content                        | `sha256:e3a5713148fc73559f2019d181ae7dad35cfd4345070b84f6c972c64b6f1895d` · 269,785 bytes                                                               |
+| Content                        | `sha256:67e98a6e92827ff8430163d552bbfac001636c50667e38e6bf8f4c414e4f282b` · 269,770 bytes                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 
 
 **Made from:**
 
-- `finm32800_factor_timings:figure1`: now at `sha256:535e0a9e83b4…`
+- `finm32800_factor_timings:figure1`: now at `sha256:42c5ba3a84ad…`
 
 
 

@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T19:45:27+00:00" title="2026-12-08 19:45 UTC">2026-12-08</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T13:01:11+00:00" title="2026-12-08 13:01 UTC">2026-12-08</time></p>
 ```
 
 
@@ -18,8 +18,8 @@ Columns: 9
 $ strategy            <str> 'factor_investing', 'factor_investing', 'factor_investing', 'factor_investing', 'factor_investing'
 $ period              <str> '1974-2017', '1974-2017', '1974-2017', '1974-2017', '1974-2017'
 $ asset               <str> 'MKT', 'size_p1', 'size_p10', 'value_p1', 'value_p10'
-$ mean_weight         <f64> -0.00757075521055647, -0.0815077797064625, 0.02578131078136742, -0.030001448733257715, 0.04863958988287744
-$ mean_share_of_gross <f64> 0.0020612199696992068, 0.022191374380001346, 0.007019240637113405, 0.00816821882745202, 0.013242654292239022
+$ mean_weight         <f64> -0.00757075521058427, -0.0815077797064598, 0.025781310781366754, -0.03000144873326595, 0.04863958988287876
+$ mean_share_of_gross <f64> 0.002061219969706735, 0.02219137438000013, 0.00701924063711308, 0.00816821882745409, 0.013242654292239113
 $ design              <str> 'is', 'is', 'is', 'is', 'is'
 $ source              <str> 'kozak', 'kozak', 'kozak', 'kozak', 'kozak'
 $ constraint          <str> 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained', 'legs_unconstrained'
@@ -40,7 +40,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:constrained_timing_allocations`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_output/constrained_timing_allocations.parquet`                                                                 |
-| Content                        | `sha256:2ca7f654504e6b40efa969e1ff231567e583f212ebfc54fcc287ba8bb346d1f6` · 345,602 bytes · 19,525 rows · 9 columns                                                               |
+| Content                        | `sha256:37a2da17aa5304c80eebd0aa413bb322ebd5bd6d7c8e11528a2d9a2393563d51` · 341,185 bytes · 19,525 rows · 9 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 9 columns documented                                             |
 

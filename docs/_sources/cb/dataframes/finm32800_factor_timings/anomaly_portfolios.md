@@ -2,7 +2,7 @@
 
 
 ```{raw} html
-<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-07T23:49:01+00:00" title="2026-12-07 23:49 UTC">2026-12-07</time></p>
+<p class="cb-freshness">Data updated <time class="cb-relative-time" datetime="2026-12-08T06:11:54+00:00" title="2026-12-08 06:11 UTC">2026-12-08</time></p>
 ```
 
 
@@ -39,7 +39,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 |--------------------------------|--------------------------------------------------------------------------------------|
 | What                           | Dataframe `finm32800_factor_timings:anomaly_portfolios`, of pipeline `finm32800_factor_timings`     |
 | Where                          | `./_data/anomaly_portfolios.parquet`                                                                 |
-| Content                        | `sha256:ca71d9ea6221ce2e3459de48deef0b978b049d45a7bc3057ee2f8af6a8c9aa24` · 12,913,127 bytes · 352,941 rows · 8 columns                                                               |
+| Content                        | `sha256:c5844d9150ff92a9c3df0511087af36c04b7a6f81286503d8e51608b02adf6b9` · 12,913,127 bytes · 352,941 rows · 8 columns                                                               |
 | Built by                       | `doit` in `finm32800_factor_timings`                                 |
 | Series                         | 7 columns documented                                             |
 
