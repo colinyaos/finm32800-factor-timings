@@ -20,6 +20,9 @@ of the month), as built by ``clean_crsp.py`` and ``clean_compustat.py``:
   value weight and the formation-date ME.
 - ``nyse``: True for NYSE stocks, whose characteristics set the breakpoints.
 - ``be`` (optional): book equity, for the deciles' book-to-market ratio.
+- ``raw_char`` (optional): the characteristic before it is signed, for the
+  deciles' average characteristic (Table 5, row 13); see
+  ``winsorize_by_month``.
 
 Rules:
 
@@ -58,10 +61,14 @@ Rules:
     such a stock's bm as zero. It is measured at formation,
     so ``bm`` in month m was known before m began and predicts ``ret`` in
     the same row;
-  - ``n_firms``: the number of stocks.
+  - ``n_firms``: the number of stocks;
+  - ``char``: the ``lag_me``-weighted average ``raw_char`` (``char`` if
+    there is no ``raw_char``), in the holding month's row. Under annual
+    rebalancing it is each month's current value, so it is "at time t" as
+    the paper's example (``log ME_1,t - log ME_10,t``) has it.
 
 Output, the tidy portfolio panel that every later step reads:
-``date | anomaly | decile | ret | bm | me | n_firms``, with ``date`` the first
+``date | anomaly | decile | ret | bm | me | n_firms | char``, with ``date`` the first
 of the holding month. ``long_short`` turns it into the paper's long-short
 anomaly returns (decile 10 minus decile 1) and log book-to-market spreads.
 """
@@ -74,8 +81,22 @@ PERCENTILES = np.arange(10, 100, 10)
 PERCENTILE_METHOD = "averaged_inverted_cdf"
 MIN_NYSE = 10
 BP_COLUMNS = [f"bp{k}" for k in range(1, N_DECILES)]
-TIDY_COLUMNS = ["date", "anomaly", "decile", "ret", "bm", "me", "n_firms"]
+TIDY_COLUMNS = ["date", "anomaly", "decile", "ret", "bm", "me", "n_firms", "char"]
 FORMATION_MONTH = 7  # annual rebalancing: sort in July, hold July to June
+CHAR_WINSOR = 0.01  # tails clipped before averaging characteristics
+
+
+def winsorize_by_month(values, months, q=CHAR_WINSOR):
+    """Clip ``values`` each month at its ``q`` and ``1 - q`` quantiles.
+
+    For averaging characteristics only, never for sorting: a few stocks can
+    have absurd values (cash-flow duration compounds a book-equity growth
+    rate over 15 years and reaches 1e18 when prior book equity is tiny),
+    which leave ranks alone but swamp a decile's average.
+    """
+    grouped = values.groupby(months)
+    low, high = grouped.transform("quantile", q), grouped.transform("quantile", 1 - q)
+    return values.clip(low, high)
 
 
 def sort_universe(panel):
@@ -159,27 +180,31 @@ def form_portfolios(panel, method="deciles", rebalance="monthly", min_nyse=MIN_N
 
 
 def decile_statistics(members):
-    """Value-weighted return, ME, book-to-market and firm count per month and decile.
+    """Value-weighted return, ME, book-to-market, firm count and characteristic.
 
     ``members`` are the panel rows in a portfolio (``form_portfolios``). Only
     stocks with a return and a positive ``lag_me`` count.
     """
     df = members[members["ret"].notna() & (members["lag_me"] > 0)]
     be = df["be"] if "be" in df else pd.Series(np.nan, index=df.index)
+    char = df["raw_char"] if "raw_char" in df else df["char"]
     df = df.assign(
         weighted_ret=df["ret"] * df["lag_me"],
         be_pos=be.where(be > 0, 0.0),
+        weighted_char=char * df["lag_me"],
     )
     stats = df.groupby(["month", "decile"]).agg(
         weighted_ret=("weighted_ret", "sum"),
         me=("lag_me", "sum"),
         be=("be_pos", "sum"),
         n_firms=("permno", "size"),
+        weighted_char=("weighted_char", "sum"),
     )
     stats["ret"] = stats["weighted_ret"] / stats["me"]
     # NaN, not zero, when no stock has positive BE: its log is undefined
     stats["bm"] = (stats["be"] / stats["me"]).where(stats["be"] > 0)
-    return stats[["ret", "bm", "me", "n_firms"]].reset_index()
+    stats["char"] = stats["weighted_char"] / stats["me"]
+    return stats[["ret", "bm", "me", "n_firms", "char"]].reset_index()
 
 
 def build_portfolios(

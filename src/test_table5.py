@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 
 import preprocessing
+import pull_sentiment
 import table3
 import table5
 
@@ -20,6 +21,16 @@ def test_factor_momentum_uses_only_the_previous_months():
     assert signal.isna().tolist() == [True, True, False, False, False, False]
     # row 3 sees rows 1-2 (mean -2), row 4 rows 2-3 (mean -2), row 5 rows 3-4
     assert signal.iloc[2:].tolist() == [1.0, 0.0, 0.0, 1.0]
+
+
+def test_constant_predictor_forecasts_the_fitted_mean():
+    # a binary anomaly's characteristic spread is always 1 - 0
+    rng = np.random.default_rng(1)
+    y = rng.normal(size=200)
+    x = np.ones(200)
+    fit_rows = np.arange(200) < 100
+    out = table5.predictive.forecast(table5.predictive.ols_forecaster, x, y, fit_rows)
+    assert out == pytest.approx(np.full(200, y[:100].mean()))
 
 
 def test_pooled_forecasts_share_one_slope():
@@ -33,13 +44,33 @@ def test_pooled_forecasts_share_one_slope():
     )
 
 
+def test_sentiment_predictor_uses_the_previous_month_end():
+    months = pd.date_range("2000-01-01", periods=4, freq="MS")
+    sentiment = pd.Series([1.0, 2.0, 3.0, 4.0], index=months)
+    out = table5.sentiment_predictor(sentiment, months)
+    assert out.isna().tolist() == [True, False, False, False]
+    assert out.iloc[1:].tolist() == [1.0, 2.0, 3.0]  # end of m - 1 on row m
+
+
+def test_unavailable_rows():
+    class Inputs:
+        char = None
+
+    rows = table5.unavailable_rows(Inputs)
+    assert rows == {table5.CHARACTERISTIC_ROW, *table5.SENTIMENT_ROWS}
+    Inputs.char = pd.DataFrame()
+    assert table5.unavailable_rows(Inputs, pd.Series(dtype=float)) == set()
+
+
 @pytest.mark.parametrize("source", preprocessing.SOURCES)
 def test_table5_data(source):
     inputs = preprocessing.build_inputs(source)
-    table = table5.table5(inputs)
-    available = table.drop(index=list(table5.NOT_AVAILABLE))
-    assert np.isfinite(available.to_numpy()).all()
-    assert table.loc[list(table5.NOT_AVAILABLE)].isna().all().all()
+    sentiment = pull_sentiment.load_sentiment()[table5.SENTIMENT_INDEX]
+    table = table5.table5(inputs, sentiment)
+    skipped = sorted(table5.unavailable_rows(inputs, sentiment))
+    assert skipped == ([table5.CHARACTERISTIC_ROW] if source == "kozak" else [])
+    assert np.isfinite(table.drop(index=skipped).to_numpy()).all()
+    assert table.loc[skipped].isna().all().all()
     # row 2 is the main method, Table 3's OOS column
     _, total = table3.anomaly_r2(inputs)
     assert table.loc[2, "total"] == pytest.approx(total["oos"])

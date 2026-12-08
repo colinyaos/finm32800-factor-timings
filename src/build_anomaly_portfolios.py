@@ -106,15 +106,19 @@ def build_anomaly(panel, anomaly, anomaly_map=None, sign=None):
     leg is being settled.
     """
     spec = characteristics.ANOMALIES[anomaly]
+    raw = spec.characteristic(panel)
     if sign is None:
-        char = characteristics.sorting_characteristic(panel, anomaly, anomaly_map)
-    else:
-        char = sign * spec.characteristic(panel)
+        low = characteristics.long_leg(anomaly, anomaly_map) == "low"
+        sign = -1 if low else 1
     keep = (panel["month"] >= FIRST_MONTH) & (panel["month"] <= END_DATE)
     if spec.exclude_financials:
         # Out of the sort, the breakpoints and the portfolios alike
         keep &= ~characteristics.is_financial(panel)
-    sortable = panel.assign(char=char)[keep]
+    sortable = panel.assign(char=sign * raw, raw_char=raw)[keep]
+    in_sort = sortable["char"].notna() & (sortable["lag_me"] > 0)
+    sortable.loc[in_sort, "raw_char"] = portfolios.winsorize_by_month(
+        sortable.loc[in_sort, "raw_char"], sortable.loc[in_sort, "month"]
+    )
     return portfolios.build_portfolios(
         sortable, anomaly, method=spec.method, rebalance=spec.rebalance
     )

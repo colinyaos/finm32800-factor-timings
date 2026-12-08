@@ -118,6 +118,8 @@ def test_decile_statistics():
             "ret": [0.10, -0.02],
             "lag_me": [1.0, 3.0],
             "be": [2.0, -1.0],
+            "char": [-5.0, -9.0],  # signed: the long leg is the low end
+            "raw_char": [5.0, 9.0],
         }
     )
     stats = portfolios.decile_statistics(members).iloc[0]
@@ -126,6 +128,20 @@ def test_decile_statistics():
     # the paper's footnote 12: B adds its ME but no book equity
     assert stats["bm"] == pytest.approx(2.0 / 4.0)
     assert stats["n_firms"] == 2
+    # the ME-weighted average of the unsigned characteristic
+    assert stats["char"] == pytest.approx((1 * 5.0 + 3 * 9.0) / 4)
+    without_raw = portfolios.decile_statistics(members.drop(columns="raw_char"))
+    assert without_raw["char"].iloc[0] == pytest.approx((1 * -5.0 + 3 * -9.0) / 4)
+
+
+def test_winsorize_by_month_clips_each_month_separately():
+    values = pd.Series([1.0, 2.0, 3.0, 1e18, 10.0, 20.0, 30.0, 40.0])
+    months = pd.Series([JAN] * 4 + [JAN + pd.offsets.MonthBegin()] * 4)
+    out = portfolios.winsorize_by_month(values, months, q=0.25)
+    first = values[:4].quantile([0.25, 0.75])
+    assert out[:4].tolist() == pytest.approx(values[:4].clip(*first).tolist())
+    assert out[3] < 1e18
+    assert out[4:].min() > 10.0 and out[4:].max() < 40.0
 
 
 def test_stock_without_return_is_left_out_of_the_statistics():

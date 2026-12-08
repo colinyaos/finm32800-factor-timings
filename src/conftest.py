@@ -18,12 +18,17 @@ import pull_compustat
 import pull_crsp
 import pull_fama_french
 import pull_kozak
+import pull_sentiment
 import validate_data
 from settings import config
 
 DATA_DIR = Path(config("DATA_DIR"))
 OUTPUT_DIR = Path(config("OUTPUT_DIR"))
 FT_SIZE = DATA_DIR / pull_kozak.FT_DIRNAME / pull_kozak.FT_CSV_SUBDIR / "ret10_size.csv"
+KOZAK_SIGNALS = [
+    DATA_DIR / pull_kozak.SIGNALS_PARQUET,
+    DATA_DIR / pull_kozak.MANAGED_DIRNAME / pull_kozak.MANAGED_CSV,
+]
 
 # What preprocessing.build_inputs reads, for both sources
 REPLICATION_INPUTS = [
@@ -39,6 +44,10 @@ REPLICATION_INPUTS = [
 REQUIRED_DATA = {
     "test_pull_kozak.py": ([FT_SIZE], "doit pull_kozak"),
     "test_anomaly_map.py::test_kozak_names_exist": ([FT_SIZE], "doit pull_kozak"),
+    "test_compare_kozak_signals.py::test_signals_rebuild_kozak_managed_returns_data": (
+        KOZAK_SIGNALS,
+        "doit pull_kozak",
+    ),
     "test_pull_compustat.py::test_annual_data": (
         [DATA_DIR / pull_compustat.ANNUAL_PARQUET],
         "doit pull:compustat",
@@ -124,12 +133,20 @@ REQUIRED_DATA = {
             "test_figure1.py::test_figure1_meets_targets_data",
             "test_table2.py::test_table2_meets_targets_data",
             "test_table3.py::test_table3_meets_targets_data",
-            "test_table5.py::test_table5_data",
             "test_table6.py::test_table6_meets_targets_data",
             "test_table7.py::test_table7_meets_targets_data",
             "test_constrained_timing.py::test_unconstrained_runs_reproduce_table6_data",
         )
     },
+    "test_table5.py::test_table5_data": (
+        [*REPLICATION_INPUTS, DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
+        "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french"
+        " pull_sentiment",
+    ),
+    "test_pull_sentiment.py::test_sentiment_data": (
+        [DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
+        "doit pull_sentiment",
+    ),
 }
 
 

@@ -53,6 +53,15 @@ months), with every estimate taken from the first half (1974-01 to
 
 The market itself is neither adjusted nor rescaled: Table 2 predicts the
 excess market return with the log market bm.
+
+Characteristic spreads (Table 5, row 13), for ``"ours"`` only: each
+anomaly's ME-weighted average characteristic of decile 10 minus decile 1
+(``portfolios.decile_statistics``), in logs of the two averages for size,
+as in the paper's example (``log ME_1,t - log ME_10,t``, up to sign), raw
+for the rest; lagged as the bm spreads are, neither market-adjusted (there
+is no market characteristic) nor rescaled (OLS forecasts do not depend on
+scale). Kozak's decile files have no characteristics (his stock-level signals
+are ranks, ``compare_kozak_signals.py``), so ``char`` is None there.
 """
 
 from dataclasses import dataclass
@@ -76,6 +85,7 @@ SOURCES = ("ours", "kozak")
 PREDICTOR_LAG = 1  # months between a bm row and the return it predicts
 MARKET = "MKT"
 SIZE_ANOMALY = "size"  # its deciles give the market bm
+LOG_CHAR_SPREAD = (SIZE_ANOMALY,)  # spread of the log averages, not raw
 N_FACTORS = 5  # PCs in the paper's main analysis
 MARKET_COLUMNS = ["month", "ret", "lag_me"]
 
@@ -105,6 +115,8 @@ class FactorInputs:
         eigenvectors: one column per PC, one row per anomaly.
         pc_ret: PC returns, ``ret_adj @ eigenvectors``.
         pc_bm: each PC's own bm, ``bm_adj @ eigenvectors``.
+        char: characteristic spreads, decile 10 minus 1, lagged; None for
+            ``"kozak"``.
     """
 
     source: str
@@ -122,6 +134,7 @@ class FactorInputs:
     eigenvectors: pd.DataFrame
     pc_ret: pd.DataFrame
     pc_bm: pd.DataFrame
+    char: pd.DataFrame | None = None
 
     @property
     def dates(self):
@@ -216,19 +229,23 @@ def preprocess(
     split=SPLIT_DATE,
     end=REPLICATION_END,
     lag=PREDICTOR_LAG,
+    char=None,
 ):
     """Steps 3-6 of the module docstring on in-memory series.
 
     ``ret`` and ``bm`` are frames of long-short returns and log bm spreads
     (one column per anomaly), ``mkt_ret`` and ``mkt_bm`` Series, all indexed
     by month (first of the month) with ``bm`` and ``mkt_bm`` *not yet
-    lagged* and covering the month before ``start``.
+    lagged* and covering the month before ``start``. ``char`` (optional)
+    holds characteristic spreads, not yet lagged, like ``bm``.
     """
     months = sample_months(start, end)
     ret = in_sample(ret, months, "anomaly returns")
     bm = in_sample(lag_predictors(bm, lag), months, "anomaly bm spreads")
     mkt_ret = in_sample(mkt_ret, months, "market return")
     mkt_bm = in_sample(lag_predictors(mkt_bm, lag), months, "market bm")
+    if char is not None:
+        char = in_sample(lag_predictors(char, lag), months, "characteristic spreads")
     first_half = pd.Series(months < pd.Timestamp(split), index=months)
 
     beta = first_half_betas(ret, mkt_ret, first_half)
@@ -255,6 +272,7 @@ def preprocess(
         eigenvectors=eigenvectors,
         pc_ret=ret_adj @ eigenvectors,
         pc_bm=bm_adj @ eigenvectors,
+        char=char,
     )
 
 
@@ -279,6 +297,21 @@ def market_log_bm(size_deciles):
     return np.log(totals["bme"] / totals["me"]).rename(MARKET)
 
 
+def characteristic_spreads(tidy, anomalies):
+    """Decile 10 minus decile 1 average characteristic, per date and anomaly.
+
+    Logs of the two averages for ``LOG_CHAR_SPREAD``, raw differences for
+    the rest.
+    """
+    ends = tidy[tidy["decile"].isin([1, portfolios.N_DECILES])]
+    wide = ends.pivot_table(index="date", columns=["anomaly", "decile"], values="char")
+    low, high = wide.xs(1, axis=1, level="decile"), wide.xs(10, axis=1, level="decile")
+    logged = [a for a in LOG_CHAR_SPREAD if a in high]
+    spread = high - low
+    spread[logged] = np.log(high[logged]) - np.log(low[logged])
+    return spread[anomalies]
+
+
 def kozak_deciles(anomaly, kind, data_dir=DATA_DIR):
     """One of Kozak's files as a frame: one row per date, columns 1-10."""
     df = pull_kozak.load_ft_portfolios(anomaly, kind, data_dir).set_index("date")
@@ -287,7 +320,7 @@ def kozak_deciles(anomaly, kind, data_dir=DATA_DIR):
 
 
 def load_kozak(anomalies, data_dir=DATA_DIR):
-    """Kozak's long-short returns, log bm spreads and market log bm."""
+    """Kozak's long-short returns, log bm spreads and market log bm; no char."""
     ret, bm = {}, {}
     for anomaly in anomalies:
         r = kozak_deciles(anomaly, "ret10", data_dir)
@@ -302,17 +335,17 @@ def load_kozak(anomalies, data_dir=DATA_DIR):
         axis=1,
     )
     size = size.rename_axis(["date", "decile"]).reset_index()
-    return pd.DataFrame(ret), pd.DataFrame(bm), market_log_bm(size)
+    return pd.DataFrame(ret), pd.DataFrame(bm), market_log_bm(size), None
 
 
 def load_ours(anomalies, data_dir=DATA_DIR):
-    """Our long-short returns, log bm spreads and market log bm."""
+    """Our long-short returns, log bm spreads, market log bm and char spreads."""
     tidy = build_anomaly_portfolios.load_anomaly_portfolios(data_dir)
     ls = portfolios.long_short(tidy[tidy["anomaly"].isin(anomalies)])
     ret = ls.pivot(index="date", columns="anomaly", values="ret")[anomalies]
     bm = ls.pivot(index="date", columns="anomaly", values="bm")[anomalies]
     size = tidy[tidy["anomaly"] == SIZE_ANOMALY]
-    return ret, bm, market_log_bm(size)
+    return ret, bm, market_log_bm(size), characteristic_spreads(tidy, anomalies)
 
 
 def load_market_return(data_dir=DATA_DIR):
@@ -336,6 +369,8 @@ def build_inputs(source, data_dir=DATA_DIR, split=SPLIT_DATE, end=REPLICATION_EN
         raise ValueError(f"source must be one of {SOURCES}, not {source!r}")
     anomalies = anomaly_names()
     load = load_kozak if source == "kozak" else load_ours
-    ret, bm, mkt_bm = load(anomalies, data_dir)
+    ret, bm, mkt_bm, char = load(anomalies, data_dir)
     market = load_market_return(data_dir)
-    return preprocess(ret, bm, market, mkt_bm, source=source, split=split, end=end)
+    return preprocess(
+        ret, bm, market, mkt_bm, source=source, split=split, end=end, char=char
+    )
