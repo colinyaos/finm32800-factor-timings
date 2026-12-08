@@ -4,6 +4,9 @@ description = "Factor timing paper replication"
 maintainer = "Colin Yao"
 contributors = ["Colin Yao"]
 os_compatibility = ["Windows", "Linux", "macOS"]
+repo_url = "https://github.com/colinyaos/finm32800-factor-timings"
+# Where .github/workflows/deploy_pages.yml publishes docs/ (GitHub Pages)
+site_url = "https://colinyaos.github.io/finm32800-factor-timings/"
 # The ChartBook this project needs: an older one stops, and says how to upgrade
 requires_chartbook = ">=0.5.1"
 
