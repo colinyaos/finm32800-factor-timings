@@ -627,6 +627,41 @@ def task_constrained_timing_report():
 ###############################################################
 
 
+REPORT_PANELS = [
+    "table1_replication",
+    "table2_replication",
+    "table2_update",
+    "table3_panels",
+    "table5_replication",
+    "table5_update",
+    "table6_replication",
+    "table6_update",
+    "table7_replication",
+    "table7_update",
+    "table8_replication",
+    "table8_update",
+    "extension_ir",
+    "extension_real_time",
+]
+
+
+def task_report_exhibits():
+    """The report's table panels, from the tables' and the extension's CSVs"""
+    tables = ["table1", "table2", "table3", "table5", "table6", "table7", "table8"]
+    return {
+        "actions": ["python ./src/report_exhibits.py"],
+        "targets": [OUTPUT_DIR / "report" / f"{name}.tex" for name in REPORT_PANELS],
+        "file_dep": [
+            "./src/settings.py",
+            "./src/report_exhibits.py",
+            *[OUTPUT_DIR / f"{name}.csv" for name in tables],
+            OUTPUT_DIR / "extension_ir.csv",
+            OUTPUT_DIR / "extension_real_time.csv",
+        ],
+        "clean": True,
+    }
+
+
 def task_compile_latex_docs():
     """Compile the LaTeX documents to PDFs"""
     file_dep = [
@@ -634,6 +669,19 @@ def task_compile_latex_docs():
         "./reports/my_article_header.sty",
         "./reports/my_common_header.sty",
         "./reports/bibliography.bib",
+        *[OUTPUT_DIR / "report" / f"{name}.tex" for name in REPORT_PANELS],
+        *sorted(Path("./assets/paper").glob("*.png")),
+        OUTPUT_DIR / "figure1.png",
+        OUTPUT_DIR / "figure2.png",
+        *[
+            OUTPUT_DIR / f"{name}.png"
+            for name in [
+                "extension_ir",
+                "extension_real_time",
+                "extension_predictors",
+                "extension_allocations",
+            ]
+        ],
     ]
     targets = ["./reports/report.pdf"]
 

@@ -13,11 +13,199 @@
 \maketitle
 
 \section{Introduction}
-We replicate \citet{haddad2020factor}.
+We replicate \citet{haddad2020factor}, reproducing the calculations using both the author's own data (published on their website) and fresh pulls from CRSP and other data sources. Overall, we found success in replicating the authors' work, with some limitations as the authors did not fully disclose their methodology when comparing their preferred approach to other alternatives. There were some issues with not having up-to-date data as well - the authors used some publicly available sentiment data \citep{baker2006investor} as a point for comparison, but the data set only covered the years () and so was unavailable for our extension. 
 
 \section{Data}
 
+Kozak maintains replication data for the anomaly portfolios we are investigating and some selected characteristics of these portfolios for analysis. We replicate the data sets based on our own data sources as well. Every table is therefore produced twice: once on the authors' published portfolios, which tests our code, and once on portfolios we build from the raw data, which tests our data. The data come from four groups of sources: WRDS, for the stock and accounting data from which we build the anomalies; Kenneth French's Data Library; published research data, both the authors' own and the series their tables relate the anomalies to; and FRED. Each source is pulled by a script in the pipeline, and the sources hosted on GitHub are pinned to a fixed commit, so every pull returns the same file. No pull keeps data past the pipeline's cutoff of October 2026.
+
+\subsection{WRDS}
+
+\paragraph{CRSP.} The market data come from the CRSP stock files in their current (CIZ, version 2) format. The monthly stock file, from 1925, gives returns, prices, shares outstanding, trading volume and the cumulative share adjustment factor, together with the exchange, share type and SIC code of each security. We keep ordinary common shares listed on the NYSE, AMEX and NASDAQ, aggregate market equity to the firm, and use the previous month's market equity as each stock's value weight and NYSE stocks to set the decile breakpoints. The full history is kept because several characteristics look back up to 60 months and firm age counts months since a stock's first appearance in CRSP. In the CIZ format, delisting returns are already included in the monthly return; we checked this against the legacy files, so no separate delisting table is needed. The daily stock file, from 1963 (about 86 million rows), gives the daily returns for idiosyncratic volatility and market beta. The daily CRSP value- and equal-weighted index returns are used for the beta arbitrage anomaly and for the realized market volatility of Table~8, and the monthly index file for the aggregate dividend--price ratio.
+
+\paragraph{Compustat.} The accounting data come from the Compustat annual and quarterly fundamentals, from 1959, so that characteristics lagged by several years exist when the sample starts in 1974. Book equity follows \citet{fama1992cross}. Annual data are lagged so that they are public when used: fiscal year $t-1$ is used from July of year $t$ to June of year $t+1$. Quarterly data are used from their report date. Short interest comes from the Compustat supplemental short interest files. The current file starts only in 2006, so the legacy file (1973 to 2024) is pulled as well. Compustat firms are matched to CRSP stocks through the CRSP--Compustat Merged link table, using only links valid at each date.
+
+\paragraph{Fama--French factors.} The monthly and daily Fama--French factors on WRDS provide the risk-free rate, which turns market returns into excess returns, and the daily three factors against which idiosyncratic volatility is measured.
+
+\subsection{Kenneth French's Data Library}
+
+The definitions of the Fama--French 49 industries (\texttt{Siccodes49}) assign each stock to an industry by its SIC code, for industry momentum and the industry-relative reversals. French's decile portfolios formed on size, book-to-market and prior 12--2 month returns are used only to validate our own deciles, not as inputs.
+
+\subsection{The Anomalies}
+
+The 50 anomalies of \citet{haddad2020factor} are listed in a hand-built file kept in the repository (\texttt{anomaly\_map.csv}), originally from Kozak's website. For each anomaly it gives the definition, following the documentation that accompanies Kozak's data; the raw inputs it needs; and which end of the characteristic forms the long decile. The documentation does not state the direction for any of the 50, so we settled each one by building the anomaly both ways and keeping the direction whose long-short return matches the authors'.
+
+\subsection{Published Research Data}
+
+\paragraph{The authors' portfolios.} Kozak's website posts the monthly data of \citet{haddad2020factor}: value-weighted decile returns, decile book-to-market ratios, total market capitalization and firm counts for 55 anomalies, from July 1963 to mid-2018. These are the paper's own portfolios. We use them to test our implementation of every table and to validate the portfolios we build. The same site posts the stock-level characteristic signals behind the anomalies (July 1963 to December 2019, about 1,100 of the larger stocks a month) and the returns of the portfolios managed on them, from \citet{kozak2020shrinking}. A signal is the stock's cross-sectional rank of the characteristic, not its value, so these files cannot give the characteristic spreads of Table~5. Instead, they validate our stock-level characteristics: the median monthly rank correlation of ours with theirs is 0.998.
+
+\paragraph{Investor sentiment.} The investor sentiment index of \citet{baker2006investor} is used in Table~5 and Table~8. We pull the authors' current file (the March 2026 update, monthly from July 1965 to December 2025) from their GitHub repository. The index is re-estimated over the full sample at each update, so its past values differ from the vintage the paper used, and the current vintage is built from five proxies rather than the original six, having dropped NYSE turnover.
+
+\paragraph{Macroeconomic conditions.} Table~8 and Figure~2 relate the variance of the stochastic discount factor to the state of the economy. Besides the FRED series below, they use the consumption--wealth ratio cay of \citet{lettau2001consumption}, from Martin Lettau's data page (quarterly, through 2019); the common idiosyncratic volatility of \citet{herskovic2016common}, from Bernard Herskovic's site (monthly, through mid-2020); and Robert Shiller's cyclically adjusted price--earnings ratio, from which we take the earnings--price ratio \citep{shiller2015irrational}.
+
+\subsection{FRED}
+
+From the Federal Reserve Bank of St.\ Louis we take real GDP, for GDP growth; the consumer price index, for inflation; the 10-year and 3-month Treasury yields, for the term spread; Moody's BAA and AAA corporate bond yields, for the default spread; and the NBER recession indicator, which marks the recessions shaded in Figure~2.
+
+\subsection{Sample Period}
+
+The replication uses the paper's sample, January 1974 to December 2017. Its first half (1974--1995) is the estimation period and its second half (1996--2017) the out-of-sample period. The update extends our own portfolios to December 2025, the last month that every input of our build covers. Two limits follow from the sources. The authors' portfolios end in 2018, so the update is on our build only. cay and common idiosyncratic volatility end in 2019 and 2020, which limits how far Table~8 and Figure~2 can be extended.
+
+
+
 \section{Results}
+
+Each exhibit below has three panels. Panel A is the original, as published in \citet{haddad2020factor}. Panel B is our reproduction over the paper's sample, 1974--2017, first on the authors' own portfolios (Kozak's deciles) and then on the portfolios we build from CRSP and Compustat. Panel C is the update: our build extended to December 2025, with the paper's method and split unchanged, so that everything estimated on 1974--1995 stays fixed and the out-of-sample period becomes 1996--2025. The authors' portfolios end in 2018, so the update uses our build only. Tables and figures are numbered as in the paper. Section~\ref{sec:extension} then sets the portfolio constraints we introduce beside the paper's original results. The numbers in Panels B and C are read from the pipeline's latest run (\texttt{src/report\_exhibits.py}).
+
+\newcommand{\paperpanel}[2][0.8\textwidth]{%
+  \textbf{Panel A: Original} \\[3pt]
+  \includegraphics[width=#1]{\PathToAssets/paper/paper_#2.png}}
+\newcommand{\ourpanel}[3][\textheight]{%
+  \textbf{#2} \\[3pt]
+  \adjustbox{max width=\textwidth, max totalheight=#1}{\input{\PathToOutput/report/#3.tex}}}
+
+\clearpage
+\subsection{The factor structure of anomalies}
+
+\setcounter{table}{0}
+\begin{table}[H]
+\centering
+\caption{Percentage of variance explained by anomaly PCs. The authors conclude that the 50 anomaly returns have a strong factor structure, with five principal components explaining 60\% of their variance; Kozak's deciles reproduce this exactly (60.0\%) and our build closely (62.0\%), and no update is needed, because the PCs use only 1974--1995 and are therefore unchanged by later data.}
+\label{tab:table1}
+\paperpanel{table1}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table1_replication}
+\end{table}
+
+\clearpage
+\subsection{Predicting the dominant components}
+
+\begin{table}[H]
+\centering
+\caption{Predicting dominant equity components with BE/ME ratios. The authors conclude that the largest anomaly PCs, PC1 and PC4 above all, are strongly predictable by their own book-to-market ratios, out of sample as well as in sample, while the market is not significantly predictable; Kozak's deciles reproduce this closely (PC1 $t=4.34$, OOS $R^2$ 4.94\%), our build keeps PC1 ($t=4.37$) but moves strength from PC4 to PC2, and through 2025 PC1's predictability disappears ($t=1.56$, OOS $R^2$ $-3.62$\%) while PC2 and PC4 stay significant.}
+\label{tab:table2}
+\paperpanel[0.5\textwidth]{table2}
+
+\vspace{6pt}
+\ourpanel[0.30\textheight]{Panel B: Reproduction, 1974--2017}{table2_replication}
+
+\vspace{6pt}
+\ourpanel[0.16\textheight]{Panel C: Update, 1974--2025}{table2_update}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\caption{Predictability of equity PCs with own bm ratios. The authors conclude that predictability is concentrated in the few largest PCs, while the many small PCs, which explain little of the variance, show little out-of-sample predictability; both reproductions show the same pattern (mean OOS $R^2$ of PC1--PC5 2.17\% and 1.84\%, against $-0.26$\% and $-0.03$\% for PC6--PC50), which weakens but holds through 2025 (0.38\% against $-0.25$\%).}
+\label{fig:figure1}
+\paperpanel[0.7\textwidth]{figure1}
+
+\vspace{8pt}
+\textbf{Panels B and C: Reproduction, 1974--2017 (top: Kozak's deciles; middle: our build), and update, 1974--2025 (bottom)} \\[3pt]
+\includegraphics[height=0.56\textheight]{\PathToOutput/figure1.png}
+\end{figure}
+
+\clearpage
+\subsection{Predicting individual anomalies}
+
+\begin{table}[H]
+\centering
+\caption{Predicting individual anomaly returns: $R^2$ (\%). The authors conclude that the forecasts of five PCs imply substantial predictability of individual anomalies, a total out-of-sample $R^2$ of 0.93\%; Kozak's deciles match the paper anomaly by anomaly (total 0.94\%, correlation 1.00), our build gives a similar total (1.14\%) with a looser match (correlation 0.87), and through 2025 the total falls to 0.12\%.}
+\label{tab:table3}
+\paperpanel[0.56\textwidth]{table3}
+
+\vspace{8pt}
+\textbf{Panels B and C: Reproduction, 1974--2017, and update, 1974--2025} \\[3pt]
+\scriptsize
+\adjustbox{max width=\textwidth, max totalheight=0.42\textheight}{\input{\PathToOutput/report/table3_panels.tex}}
+\end{table}
+
+\clearpage
+\subsection{Alternative forecasting methods}
+
+\setcounter{table}{4}
+\begin{table}[H]
+\centering
+\caption{Out-of-sample $R^2$ of various forecasting methods. The authors conclude that their restricted approach, the five largest PCs each forecast by its own bm ratio (row 2), beats alternatives that use more predictors or less structure, which overfit badly; both reproductions agree that row 2 is the best row (0.94 on Kozak's deciles, 1.14 on our build), apart from three rows whose methods the paper leaves underspecified (3, 12 and 13), but through 2025 row 2 falls to 0.12, behind the sentiment and pooled regressions.}
+\label{tab:table5}
+\paperpanel[0.62\textwidth]{table5}
+
+\vspace{8pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table5_replication}
+\end{table}
+
+\begin{table}[H]
+\ContinuedFloat
+\centering
+\caption{Out-of-sample $R^2$ of various forecasting methods, continued.}
+\ourpanel[0.45\textheight]{Panel C: Update, 1974--2025}{table5_update}
+\end{table}
+
+\clearpage
+\subsection{The economic value of factor timing}
+
+\begin{table}[H]
+\centering
+\caption{Performance of various portfolio strategies. The authors conclude that factor timing is valuable, nearly doubling the expected utility of static factor investing (2.96 against 1.66) with an out-of-sample information ratio of 0.42; Kozak's deciles reproduce this (2.93 against 1.63, information ratio 0.32), our build shows the same in-sample gain (2.64 against 1.56) but almost no out-of-sample value (information ratio 0.03), and through 2025 the out-of-sample information ratio is zero.}
+\label{tab:table6}
+\paperpanel[0.85\textwidth]{table6}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table6_replication}
+
+\vspace{10pt}
+\ourpanel{Panel C: Update, 1974--2025}{table6_update}
+\end{table}
+
+\clearpage
+\subsection{The variance of the SDF}
+
+\begin{table}[H]
+\centering
+\caption{Variance of the SDF. The authors conclude that timing the factors implies a far more variable stochastic discount factor than timing the market or holding the factors statically (average variance 2.96 against 1.71 and 1.67, standard deviation 2.17 against 0.29); both reproductions keep this ordering (Kozak's deciles 2.93, 1.67 and 1.63; our build 2.64, 1.60 and 1.56), with less variation over time on our build (standard deviation 1.48), and through 2025 the gap narrows (2.09 against 1.40 and 1.39).}
+\label{tab:table7}
+\paperpanel[0.85\textwidth]{table7}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table7_replication}
+
+\vspace{10pt}
+\ourpanel{Panel C: Update, 1974--2025}{table7_update}
+\end{table}
+
+\clearpage
+\begin{figure}[H]
+\centering
+\caption{Conditional variance of SDFs. The authors conclude that the factor timing SDF variance swings widely and is higher in recessions (4.9 against 2.7 in expansions), while the market timing variance barely moves; both reproductions agree (Kozak's deciles 4.71 against 2.65, our build 3.86 against 2.45), and through 2025 the pattern weakens (2.59 against 2.02), with the largest spike since 1974 coming after the 2020 recession rather than during it.}
+\label{fig:figure2}
+\paperpanel[0.65\textwidth]{figure2}
+
+\vspace{8pt}
+\textbf{Panels B and C: Reproduction, 1974--2017 (top: Kozak's deciles; middle: our build), and update, 1974--2025 (bottom)} \\[3pt]
+\includegraphics[height=0.54\textheight]{\PathToOutput/figure2.png}
+\end{figure}
+
+\clearpage
+\begin{table}[H]
+\centering
+\caption{SDF variance and macroeconomic variables. The authors conclude that the factor timing SDF variance rises with inflation and with market and idiosyncratic volatility and falls with the term premium, so it captures economic conditions that the market timing SDF, driven by conventional market predictors, does not; every significant factor timing sign holds on both reproductions and in the update (which ends in 2019, when cay and CIV end), the one exception being market timing's slope on market volatility, which is negative on Kozak's deciles and on our build alike.}
+\label{tab:table8}
+\paperpanel[0.62\textwidth]{table8}
+
+\vspace{10pt}
+\ourpanel{Panel B: Reproduction, 1974--2017}{table8_replication}
+
+\vspace{10pt}
+\ourpanel{Panel C: Update, 1974--2019}{table8_update}
+\end{table}
+
+\clearpage
+\subsection{Extension: factor timing under portfolio constraints}
+\label{sec:extension}
+
+%EXTENSION%
+
 
 \bibliographystyle{jpe}
 \bibliography{bibliography}
