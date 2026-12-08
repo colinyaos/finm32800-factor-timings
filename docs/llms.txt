@@ -2,7 +2,7 @@
 
 > A ChartBook pipeline, `finm32800_factor_timings`.
 
-What it says of itself: “Factor timing paper replication”
+What it says of itself: “Replication of Haddad, Kozak and Santosh (2020), Factor Timing, on the authors' portfolios and our own CRSP/Compustat build, updated to 2025 and extended to constrained portfolios”
 
 Each line links a page of this site, relative to this file, then gives the record's ID and, in quotation marks, what its owner wrote of it. Every record, with its fields, inputs and content hashes, is in [index.json](index.json).
 
@@ -10,7 +10,7 @@ An ID is `pipeline:name` for a dataframe, `pipeline:chart/name` for a chart, `pi
 
 ## Pipelines
 
-- [FINM 32800 Final Project: Factor Timing](index.html): `finm32800_factor_timings`. “Factor timing paper replication”
+- [FINM 32800 Final Project: Factor Timing](index.html): `finm32800_factor_timings`. “Replication of Haddad, Kozak and Santosh (2020), Factor Timing, on the authors' portfolios and our own CRSP/Compustat build, updated to 2025 and extended to constrained portfolios”
 
 ## Dataframes
 

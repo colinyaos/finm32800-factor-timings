@@ -122,7 +122,7 @@ What this is, where it is, what made it and from what, as `index.json` records i
 | Pipeline Name                   | FINM 32800 Final Project: Factor Timing                       |
 |---------------------------------|--------------------------------------------------------|
 | Pipeline ID                     | [finm32800_factor_timings](../../../index.md)              |
-| Maintainer                      | Colin Yao               |
+| Maintainer                      | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu               |
 | Contributors                    | Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu |
 | Repository                     | https://github.com/colinyaos/finm32800-factor-timings                  |
 | Pipeline Web Page               | <a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a> |

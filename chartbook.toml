@@ -3,8 +3,8 @@
 # the git remote, so pages read finm32800_factor_timings:<name>
 id = "finm32800_factor_timings"
 name = "FINM 32800 Final Project: Factor Timing"
-description = "Factor timing paper replication"
-maintainer = "Colin Yao"
+description = "Replication of Haddad, Kozak and Santosh (2020), Factor Timing, on the authors' portfolios and our own CRSP/Compustat build, updated to 2025 and extended to constrained portfolios"
+maintainer = "Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu"
 contributors = ["Colin Yao", "Aaron Jay", "Sverrir Hákonarson", "Charlie Wu"]
 os_compatibility = ["Windows", "Linux", "macOS"]
 repo_url = "https://github.com/colinyaos/finm32800-factor-timings"

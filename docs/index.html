@@ -491,8 +491,8 @@
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting">Formatting</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-directory-structure">General Directory Structure</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-and-output-storage">Data and Output Storage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#directory-structure">Directory Structure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-and-the-env-file">Settings and the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naming-conventions">Naming Conventions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies-and-virtual-environments">Dependencies and Virtual Environments</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-uv">Working with <code class="docutils literal notranslate"><span class="pre">uv</span></code></a></li>
@@ -512,7 +512,7 @@
                 <article class="bd-article">
                    <section class="tex2jax_ignore mathjax_ignore" id="finm-32800-final-project-factor-timing">
 <h1>FINM 32800 Final Project: Factor Timing<a class="headerlink" href="#finm-32800-final-project-factor-timing" title="Link to this heading">#</a></h1>
-<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-08T19:46:15+00:00" title="2026-12-08 19:46 UTC">2026-12-08</time></p><p>Last updated: 2026-12-08 19:47:10 UTC</p>
+<p class="cb-freshness">Code updated <time class="cb-relative-time" datetime="2026-12-08T20:09:45+00:00" title="2026-12-08 20:09 UTC">2026-12-08</time></p><p>Last updated: 2026-12-08 20:10:57 UTC</p>
 <div class="toctree-wrapper compound">
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Notes</span></p>
 <ul>
@@ -619,7 +619,7 @@
 <td><p><a class="reference internal" href="#"><span class="std std-doc">finm32800_factor_timings</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Maintainer</p></td>
-<td><p>Colin Yao</p></td>
+<td><p>Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu</p></td>
 </tr>
 <tr class="row-even"><td><p>Contributors</p></td>
 <td><p>Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu</p></td>
@@ -631,7 +631,7 @@
 <td><p><a href="https://colinyaos.github.io/finm32800-factor-timings/">Pipeline Web Page</a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Date of Last Code Update</p></td>
-<td><p>2026-12-08 19:46:15 UTC</p></td>
+<td><p>2026-12-08 20:09:45 UTC</p></td>
 </tr>
 <tr class="row-even"><td><p>OS Compatibility</p></td>
 <td><p>Windows, Linux, macOS</p></td>
@@ -737,8 +737,6 @@ still beat PC6-PC50: average IS R2 0.98% against 0.55% (through 2017:
 </section>
 <section id="extension">
 <h2>Extension<a class="headerlink" href="#extension" title="Link to this heading">#</a></h2>
-<p><em>Draft for the team to edit. It records what we agreed with the instructor:
-the behavior of the “optimum” portfolio under constraints.</em></p>
 <p><strong>The paper’s claim.</strong> Haddad, Kozak and Santosh (2020) show that the bm
 spreads of the market and of the first five principal components of 50
 anomalies predict their returns. A mean-variance portfolio that times them
@@ -830,8 +828,7 @@ chartbook<span class="w"> </span>run
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">chartbook</span> <span class="pre">run</span></code> runs <code class="docutils literal notranslate"><span class="pre">doit</span></code> (every task in <code class="docutils literal notranslate"><span class="pre">dodo.py</span></code> but the tests), whose final task renders
-the documentation site into <code class="docutils literal notranslate"><span class="pre">docs/</span></code>. Open it with <code class="docutils literal notranslate"><span class="pre">chartbook</span> <span class="pre">docs</span> <span class="pre">open</span></code>.
-And that’s it!</p>
+the documentation site into <code class="docutils literal notranslate"><span class="pre">docs/</span></code>. Open it with <code class="docutils literal notranslate"><span class="pre">chartbook</span> <span class="pre">docs</span> <span class="pre">open</span></code>.</p>
 <section id="other-commands">
 <h3>Other commands<a class="headerlink" href="#other-commands" title="Link to this heading">#</a></h3>
 <section id="rerun-the-constrained-timing-extension">
@@ -897,68 +894,84 @@ ruff<span class="w"> </span>format<span class="w"> </span>.<span class="w"> </sp
 <li><p><code class="docutils literal notranslate"><span class="pre">--select</span> <span class="pre">I</span></code> targets only import sorting rules (isort-compatible)</p></li>
 </ul>
 </section>
-<section id="general-directory-structure">
-<h3>General Directory Structure<a class="headerlink" href="#general-directory-structure" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">assets</span></code> folder is used for things like hand-drawn figures or other
-pictures that were not generated from code. These things cannot be easily
-recreated if they are deleted.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">_output</span></code> folder, on the other hand, contains dataframes and figures that are
-generated from code. The entire folder should be able to be deleted, because
-the code can be run again, which would again generate all of the contents.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">data_manual</span></code> is for data that cannot be easily recreated. This data
-should be version controlled. Anything in the <code class="docutils literal notranslate"><span class="pre">_data</span></code> folder or in
-the <code class="docutils literal notranslate"><span class="pre">_output</span></code> folder should be able to be recreated by running the code
-and can safely be deleted.</p></li>
-<li><p>I’m using the <code class="docutils literal notranslate"><span class="pre">doit</span></code> Python module as a task runner. It works like <code class="docutils literal notranslate"><span class="pre">make</span></code> and
-the associated <code class="docutils literal notranslate"><span class="pre">Makefile</span></code>s. To rerun the code, install <code class="docutils literal notranslate"><span class="pre">doit</span></code>
-(<a class="reference external" href="https://pydoit.org/">https://pydoit.org/</a>) and execute the command <code class="docutils literal notranslate"><span class="pre">doit</span></code> in the project’s
-folder, where <code class="docutils literal notranslate"><span class="pre">dodo.py</span></code> is. Note that doit is very flexible and can be used to run code
-commands from the command prompt, thus making it suitable for projects that
-use scripts written in multiple different programming languages.</p></li>
-<li><p>I’m using the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file as a container for absolute paths that are private
-to each collaborator in the project. You can also use it for private
-credentials, if needed. It should not be tracked in Git. That is all it
-holds: secrets and machine facts (API keys, <code class="docutils literal notranslate"><span class="pre">WRDS_USERNAME</span></code>, <code class="docutils literal notranslate"><span class="pre">DATA_DIR</span></code>).
-Anything that changes what is computed lives in a committed file, so that
-two people with different <code class="docutils literal notranslate"><span class="pre">.env</span></code> files who build the same commit get the
-same bytes. The data window, <code class="docutils literal notranslate"><span class="pre">START_DATE</span></code> and <code class="docutils literal notranslate"><span class="pre">END_DATE</span></code>, is committed in
-<code class="docutils literal notranslate"><span class="pre">src/settings.py</span></code>; <code class="docutils literal notranslate"><span class="pre">END_DATE</span></code> is the pipeline’s cutoff, and moving it is a
-commit.</p></li>
-</ul>
+<section id="directory-structure">
+<h3>Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Folder or file</p></th>
+<th class="head"><p>What it holds</p></th>
+<th class="head"><p>In Git</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">src/</span></code></p></td>
+<td><p>Pull, cleaning, portfolio, analysis and report scripts, with their tests (<code class="docutils literal notranslate"><span class="pre">test_*.py</span></code>)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dodo.py</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">doit</span></code> tasks: every step from the data pulls to the report and site</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data_manual/</span></code></p></td>
+<td><p>Data that cannot be pulled: <code class="docutils literal notranslate"><span class="pre">anomaly_map.csv</span></code>, the 50 anomalies’ definitions</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_data/</span></code></p></td>
+<td><p>Raw and cleaned data. Every file is rebuilt by <code class="docutils literal notranslate"><span class="pre">doit</span></code></p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_output/</span></code></p></td>
+<td><p>Tables, figures and captions. Every file is rebuilt by <code class="docutils literal notranslate"><span class="pre">doit</span></code></p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reports/</span></code></p></td>
+<td><p>The LaTeX report (<code class="docutils literal notranslate"><span class="pre">report.tex</span></code>), its bibliography and style files</p></td>
+<td><p>Yes (the PDF is rebuilt)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs_src/</span></code></p></td>
+<td><p>The site’s written pages (project overview, goals, data sources, methodology)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/</span></code></p></td>
+<td><p>The built ChartBook site, published by GitHub Pages</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replication_TODO.md</span></code>, <code class="docutils literal notranslate"><span class="pre">replication_departures.md</span></code></p></td>
+<td><p>The replication plan, and every place we depart from the paper</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Anything in <code class="docutils literal notranslate"><span class="pre">_data/</span></code> or <code class="docutils literal notranslate"><span class="pre">_output/</span></code> can be deleted and rebuilt by running
+<code class="docutils literal notranslate"><span class="pre">doit</span></code>.</p>
 </section>
-<section id="data-and-output-storage">
-<h3>Data and Output Storage<a class="headerlink" href="#data-and-output-storage" title="Link to this heading">#</a></h3>
-<p>I’ll often use a separate folder for storing data. Any data in the data folder
-can be deleted and recreated by rerunning the PyDoit command (the pulls are in
-the <a class="reference external" href="http://dodo.py">dodo.py</a> file). Any data that cannot be automatically recreated should be
-stored in the “data_manual” folder. Because of the risk of manually-created data
-getting changed or lost, I prefer to keep it under version control if I can.
-Thus, data in the “_data” folder is excluded from Git (see the .gitignore file),
-while the “data_manual” folder is tracked by Git.</p>
-<p>Output is stored in the “_output” directory. This includes dataframes, charts, and
-rendered notebooks. When the output is small enough, I’ll keep this under
-version control. I like this because I can keep track of how dataframes change as my
-analysis progresses, for example.</p>
-<p>Of course, the _data directory and _output directory can be kept elsewhere on the
-machine. To make this easy, I always include the ability to customize these
-locations by defining the path to these directories in environment variables,
-which I intend to be defined in the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file, though they can also simply be
-defined on the command line or elsewhere. The <code class="docutils literal notranslate"><span class="pre">settings.py</span></code> is responsible for
-loading these environment variables and doing some preprocessing on them.
-The <code class="docutils literal notranslate"><span class="pre">settings.py</span></code> file is the entry point for all other scripts to these
-definitions. That is, all code that references these variables and others are
-loaded by importing <code class="docutils literal notranslate"><span class="pre">config</span></code>.</p>
+<section id="settings-and-the-env-file">
+<h3>Settings and the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file<a class="headerlink" href="#settings-and-the-env-file" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">src/settings.py</span></code> is the one place that defines paths and dates. Every
+script reads them from it (<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">settings</span> <span class="pre">import</span> <span class="pre">config</span></code>).</p>
+<ul class="simple">
+<li><p><strong>Committed in <code class="docutils literal notranslate"><span class="pre">src/settings.py</span></code>:</strong> everything that changes what is
+computed, so two people who build the same commit get the same results.
+This includes the data window (<code class="docutils literal notranslate"><span class="pre">START_DATE</span></code>, and <code class="docutils literal notranslate"><span class="pre">END_DATE</span></code>, the
+pipeline’s cutoff) and the replication dates (<code class="docutils literal notranslate"><span class="pre">REPLICATION_START</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SPLIT_DATE</span></code>, <code class="docutils literal notranslate"><span class="pre">REPLICATION_END</span></code>, <code class="docutils literal notranslate"><span class="pre">UPDATE_END</span></code>).</p></li>
+<li><p><strong>Kept in <code class="docutils literal notranslate"><span class="pre">.env</span></code>, which is not tracked:</strong> secrets and machine-specific
+settings, such as <code class="docutils literal notranslate"><span class="pre">WRDS_USERNAME</span></code>, or <code class="docutils literal notranslate"><span class="pre">DATA_DIR</span></code> and <code class="docutils literal notranslate"><span class="pre">OUTPUT_DIR</span></code> if you
+keep data outside the repository.</p></li>
+</ul>
 </section>
 <section id="naming-conventions">
 <h3>Naming Conventions<a class="headerlink" href="#naming-conventions" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">pull_</span></code> vs <code class="docutils literal notranslate"><span class="pre">load_</span></code></strong>: Files or functions that pull data from an external
-data source are prepended with “pull_”, as in “pull_fred.py”. Functions that
-load data that has been cached in the “<em>data” folder are prepended with “load</em>”.
-For example, inside of the <code class="docutils literal notranslate"><span class="pre">pull_compustat.py</span></code> file there is both a
-<code class="docutils literal notranslate"><span class="pre">pull_annual</span></code> function and a <code class="docutils literal notranslate"><span class="pre">load_annual</span></code> function. The first pulls from
-the web, whereas the other loads cached data from the “_data” directory.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">pull_</span></code> vs <code class="docutils literal notranslate"><span class="pre">load_</span></code>.</strong> A <code class="docutils literal notranslate"><span class="pre">pull_</span></code> function or file downloads data from
+its source (WRDS, FRED, Kozak’s site); a <code class="docutils literal notranslate"><span class="pre">load_</span></code> function reads the copy
+already saved in <code class="docutils literal notranslate"><span class="pre">_data/</span></code>. For example, <code class="docutils literal notranslate"><span class="pre">src/pull_compustat.py</span></code> has
+<code class="docutils literal notranslate"><span class="pre">pull_annual</span></code>, which queries WRDS, and <code class="docutils literal notranslate"><span class="pre">load_annual</span></code>, which reads the
+saved file.</p></li>
+<li><p><strong>Separate steps.</strong> Pull code, cleaning code and analysis code live in
+separate files: <code class="docutils literal notranslate"><span class="pre">pull_*.py</span></code>, <code class="docutils literal notranslate"><span class="pre">clean_*.py</span></code>, then the portfolio builder and
+the <code class="docutils literal notranslate"><span class="pre">table*.py</span></code> and <code class="docutils literal notranslate"><span class="pre">figure*.py</span></code> scripts.</p></li>
 </ul>
 </section>
 <section id="dependencies-and-virtual-environments">
@@ -1043,8 +1056,8 @@ uv<span class="w"> </span>sync
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting">Formatting</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-directory-structure">General Directory Structure</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-and-output-storage">Data and Output Storage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#directory-structure">Directory Structure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#settings-and-the-env-file">Settings and the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naming-conventions">Naming Conventions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dependencies-and-virtual-environments">Dependencies and Virtual Environments</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#working-with-uv">Working with <code class="docutils literal notranslate"><span class="pre">uv</span></code></a></li>
@@ -1066,7 +1079,7 @@ uv<span class="w"> </span>sync
   <div class="footer-item">
     
 <p class="component-author">
-By Colin Yao
+By Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu
 </p>
 
   </div>
@@ -1076,7 +1089,7 @@ By Colin Yao
 
   <p class="copyright">
     
-      © Copyright 2026, Colin Yao.
+      © Copyright 2026, Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu.
       <br/>
     
   </p>

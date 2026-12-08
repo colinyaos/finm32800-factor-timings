@@ -1,6 +1,6 @@
 {
   "schema": "chartbook/index/v1",
-  "generated_at": "2026-12-08T19:47:00Z",
+  "generated_at": "2026-12-08T20:10:47Z",
   "generator": {
     "name": "chartbook",
     "version": "0.5.1"
@@ -12,8 +12,8 @@
       "version": "chartbook/v1",
       "id": "finm32800_factor_timings",
       "name": "FINM 32800 Final Project: Factor Timing",
-      "description": "Factor timing paper replication",
-      "maintainer": "Colin Yao",
+      "description": "Replication of Haddad, Kozak and Santosh (2020), Factor Timing, on the authors' portfolios and our own CRSP/Compustat build, updated to 2025 and extended to constrained portfolios",
+      "maintainer": "Colin Yao, Aaron Jay, Sverrir Hákonarson, Charlie Wu",
       "contributors": [
         "Colin Yao",
         "Aaron Jay",
@@ -99,7 +99,7 @@
       ],
       "docs": {
         "path": "./README.md",
-        "content_hash": "sha256:f10acf25da58b7a413a54fb528adcfd7185e117d542ef36f893283a3da10a50c"
+        "content_hash": "sha256:ee19e91c4f9c14297abe0ad1602af66d626091da1b81da343712677643bc17e5"
       },
       "site_dir": {
         "path": "docs_src/site"
@@ -111,7 +111,7 @@
         "project_overview/goals.md",
         "project_overview/methodology.md"
       ],
-      "code_changed_at": "2026-12-08T19:46:15Z"
+      "code_changed_at": "2026-12-08T20:09:45Z"
     },
     {
       "kind": "Dataframe",

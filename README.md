@@ -92,9 +92,6 @@ not updated: it is unchanged by construction, since its PCA uses only
 
 ## Extension
 
-*Draft for the team to edit. It records what we agreed with the instructor:
-the behavior of the "optimum" portfolio under constraints.*
-
 **The paper's claim.** Haddad, Kozak and Santosh (2020) show that the bm
 spreads of the market and of the first five principal components of 50
 anomalies predict their returns. A mean-variance portfolio that times them
@@ -178,7 +175,6 @@ chartbook run
 ```
 `chartbook run` runs `doit` (every task in `dodo.py` but the tests), whose final task renders
 the documentation site into `docs/`. Open it with `chartbook docs open`.
-And that's it!
 
 
 ### Other commands
@@ -249,71 +245,47 @@ ruff format . && ruff check --select I --fix . && ruff check --fix .
 - `ruff format` formats code similar to Black
 - `--select I` targets only import sorting rules (isort-compatible)
 
-### General Directory Structure
+### Directory Structure
 
- - The `assets` folder is used for things like hand-drawn figures or other
-   pictures that were not generated from code. These things cannot be easily
-   recreated if they are deleted.
+| Folder or file | What it holds | In Git |
+|---|---|---|
+| `src/` | Pull, cleaning, portfolio, analysis and report scripts, with their tests (`test_*.py`) | Yes |
+| `dodo.py` | The `doit` tasks: every step from the data pulls to the report and site | Yes |
+| `data_manual/` | Data that cannot be pulled: `anomaly_map.csv`, the 50 anomalies' definitions | Yes |
+| `_data/` | Raw and cleaned data. Every file is rebuilt by `doit` | No |
+| `_output/` | Tables, figures and captions. Every file is rebuilt by `doit` | No |
+| `reports/` | The LaTeX report (`report.tex`), its bibliography and style files | Yes (the PDF is rebuilt) |
+| `docs_src/` | The site's written pages (project overview, goals, data sources, methodology) | Yes |
+| `docs/` | The built ChartBook site, published by GitHub Pages | Yes |
+| `replication_TODO.md`, `replication_departures.md` | The replication plan, and every place we depart from the paper | Yes |
 
- - The `_output` folder, on the other hand, contains dataframes and figures that are
-   generated from code. The entire folder should be able to be deleted, because
-   the code can be run again, which would again generate all of the contents.
+Anything in `_data/` or `_output/` can be deleted and rebuilt by running
+`doit`.
 
- - The `data_manual` is for data that cannot be easily recreated. This data
-   should be version controlled. Anything in the `_data` folder or in
-   the `_output` folder should be able to be recreated by running the code
-   and can safely be deleted.
+### Settings and the `.env` file
 
- - I'm using the `doit` Python module as a task runner. It works like `make` and
-   the associated `Makefile`s. To rerun the code, install `doit`
-   (https://pydoit.org/) and execute the command `doit` in the project's
-   folder, where `dodo.py` is. Note that doit is very flexible and can be used to run code
-   commands from the command prompt, thus making it suitable for projects that
-   use scripts written in multiple different programming languages.
+`src/settings.py` is the one place that defines paths and dates. Every
+script reads them from it (`from settings import config`).
 
- - I'm using the `.env` file as a container for absolute paths that are private
-   to each collaborator in the project. You can also use it for private
-   credentials, if needed. It should not be tracked in Git. That is all it
-   holds: secrets and machine facts (API keys, `WRDS_USERNAME`, `DATA_DIR`).
-   Anything that changes what is computed lives in a committed file, so that
-   two people with different `.env` files who build the same commit get the
-   same bytes. The data window, `START_DATE` and `END_DATE`, is committed in
-   `src/settings.py`; `END_DATE` is the pipeline's cutoff, and moving it is a
-   commit.
-
-### Data and Output Storage
-
-I'll often use a separate folder for storing data. Any data in the data folder
-can be deleted and recreated by rerunning the PyDoit command (the pulls are in
-the dodo.py file). Any data that cannot be automatically recreated should be
-stored in the "data_manual" folder. Because of the risk of manually-created data
-getting changed or lost, I prefer to keep it under version control if I can.
-Thus, data in the "_data" folder is excluded from Git (see the .gitignore file),
-while the "data_manual" folder is tracked by Git.
-
-Output is stored in the "_output" directory. This includes dataframes, charts, and
-rendered notebooks. When the output is small enough, I'll keep this under
-version control. I like this because I can keep track of how dataframes change as my
-analysis progresses, for example.
-
-Of course, the _data directory and _output directory can be kept elsewhere on the
-machine. To make this easy, I always include the ability to customize these
-locations by defining the path to these directories in environment variables,
-which I intend to be defined in the `.env` file, though they can also simply be
-defined on the command line or elsewhere. The `settings.py` is responsible for
-loading these environment variables and doing some preprocessing on them.
-The `settings.py` file is the entry point for all other scripts to these
-definitions. That is, all code that references these variables and others are
-loaded by importing `config`.
+- **Committed in `src/settings.py`:** everything that changes what is
+  computed, so two people who build the same commit get the same results.
+  This includes the data window (`START_DATE`, and `END_DATE`, the
+  pipeline's cutoff) and the replication dates (`REPLICATION_START`,
+  `SPLIT_DATE`, `REPLICATION_END`, `UPDATE_END`).
+- **Kept in `.env`, which is not tracked:** secrets and machine-specific
+  settings, such as `WRDS_USERNAME`, or `DATA_DIR` and `OUTPUT_DIR` if you
+  keep data outside the repository.
 
 ### Naming Conventions
 
- - **`pull_` vs `load_`**: Files or functions that pull data from an external
- data source are prepended with "pull_", as in "pull_fred.py". Functions that
- load data that has been cached in the "_data" folder are prepended with "load_".
- For example, inside of the `pull_compustat.py` file there is both a
- `pull_annual` function and a `load_annual` function. The first pulls from
- the web, whereas the other loads cached data from the "_data" directory.
+- **`pull_` vs `load_`.** A `pull_` function or file downloads data from
+  its source (WRDS, FRED, Kozak's site); a `load_` function reads the copy
+  already saved in `_data/`. For example, `src/pull_compustat.py` has
+  `pull_annual`, which queries WRDS, and `load_annual`, which reads the
+  saved file.
+- **Separate steps.** Pull code, cleaning code and analysis code live in
+  separate files: `pull_*.py`, `clean_*.py`, then the portfolio builder and
+  the `table*.py` and `figure*.py` scripts.
 
 
 ### Dependencies and Virtual Environments

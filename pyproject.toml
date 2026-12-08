@@ -1,7 +1,7 @@
 [project]
 name = "factor_timing"
 version = "0.1.0"
-description = "Factor timing paper replication"
+description = "Replication of Haddad, Kozak and Santosh (2020), Factor Timing, on the authors' portfolios and our own CRSP/Compustat build, updated to 2025 and extended to constrained portfolios"
 authors = [
     { name = "Colin Yao", email = "colinyao@uchicago.edu" }
 ]
