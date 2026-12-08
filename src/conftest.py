@@ -154,7 +154,7 @@ REQUIRED_DATA = {
     ),
     "test_pull_macro.py::test_raw_macro_data": (MACRO_RAW, "doit pull:macro"),
     "test_macro.py::test_macro_monthly_data": ([MACRO_MONTHLY], "doit macro"),
-    # Table 8 and Figure 2 also need the monthly macro variables
+    # Table 8, Figure 2 and the replication summary also need the macro variables
     **{
         test: (
             [*REPLICATION_INPUTS, MACRO_MONTHLY],
@@ -164,6 +164,7 @@ REQUIRED_DATA = {
         for test in (
             "test_table8.py::test_table8_meets_targets_data",
             "test_figure2.py::test_figure2_meets_targets_data",
+            "test_replication_summary.py::test_every_failure_is_a_known_failure_data",
         )
     },
 }

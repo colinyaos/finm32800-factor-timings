@@ -530,6 +530,29 @@ def task_figure2():
     }
 
 
+def task_replication_summary():
+    """Every replication check, both sources, with the known failures"""
+    return {
+        "actions": ["python ./src/replication_summary.py"],
+        "targets": [
+            OUTPUT_DIR / "replication_summary.csv",
+            OUTPUT_DIR / "replication_summary.tex",
+        ],
+        "file_dep": [
+            *REPLICATION_FILE_DEP,
+            *MACRO_FILE_DEP,
+            "./src/table2.py",
+            "./src/figure1.py",
+            "./src/table3.py",
+            "./src/table6.py",
+            "./src/table7.py",
+            "./src/figure2.py",
+            "./src/replication_summary.py",
+        ],
+        "clean": True,
+    }
+
+
 def task_constrained_timing():
     """Extension: factor timing under leverage, risk and short-sale limits"""
     return {

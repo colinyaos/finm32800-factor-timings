@@ -76,25 +76,7 @@ SOURCE_LABELS = {"paper": "Paper", "kozak": "Kozak's deciles", "ours": "Our buil
 # Newey-West lags of the t-statistics: inferred from Kozak's deciles, not
 # stated (Table 2's 24 lags, ``predictive.NW_LAGS``, are the paper's own)
 NW_LAGS = 6
-# Checks of ``replication_targets.table8_checks`` that fail, with the reason
-# (found after the targets were fixed; the targets are not changed)
-KNOWN_FAILURES = {
-    ("kozak", "Table 8 market timing, mkt_vol coefficient sign"): (
-        "In the multivariate market forecast, monthly realized volatility "
-        "enters with a negative coefficient (holding the other six fixed), so "
-        "volatile months get lower market forecasts; the market timing SDF "
-        "variance rises with the forecast, so it relates to volatility "
-        "negatively (-0.08, |t| 1.17; paper +0.30). The paper's market timing "
-        "variance (SD 0.29) moves almost one for one with volatility; ours "
-        "(SD 0.77) does not. Same on our build (not checked at that level). "
-        "Figure 2's eighth predictor, CAPE E/P, does not change it: volatility's "
-        "slope in the forecast stays negative (-0.52% a month per SD against "
-        "-0.50%), the coefficient stays negative (-0.07), the market timing "
-        "coefficients as a whole move no closer to the paper's (mean gap 0.113 "
-        "against 0.111: six move slightly closer, CIV moves away, 0.26 against "
-        "the paper's -0.07) and the variance's SD rises to 0.84."
-    ),
-}
+
 CAPTION = (
     "SDF variance and macroeconomic variables, as in Table 8 of Haddad, Kozak and "
     "Santosh (2020): slopes and absolute Newey-West t-statistics (6 lags) of "
@@ -218,8 +200,9 @@ def main():
         print(table.round(2).to_string())
         print()
         print(pd.concat(checks, ignore_index=True).round(2).to_string(index=False))
-    for (source, name), reason in KNOWN_FAILURES.items():
-        print(f"\nKnown failure ({source}): {name}\n  {reason}")
+    for (source, name), (reason, where) in replication_targets.KNOWN_FAILURES.items():
+        if name.startswith("Table 8"):
+            print(f"\nKnown failure ({source}): {name}\n  {reason} ({where})")
 
 
 if __name__ == "__main__":

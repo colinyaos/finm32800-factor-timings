@@ -124,7 +124,7 @@ def test_table8_meets_targets_data(source):
     assert np.isfinite(table.to_numpy()).all()
     checks = rt.table8_checks(table, source)
     failed = set(checks.loc[~checks["passes"], "check"])
-    known = {name for (s, name) in table8.KNOWN_FAILURES if s == source}
+    known = rt.known_failures(checks, source)
     assert failed == known, f"\n{checks.to_string(index=False)}"
     # the factor timing series is Table 7's
     t7 = table7.sdf_table(inputs)
