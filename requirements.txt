@@ -67,6 +67,7 @@ cffi==2.1.1
     # via
     #   argon2-cffi-bindings
     #   brotlicffi
+    #   clarabel
     #   cryptography
     #   pynacl
     #   pyzmq
@@ -77,6 +78,8 @@ chartbook==0.5.1
     # via factor-timing
 choreographer==1.4.0
     # via kaleido
+clarabel==0.11.1
+    # via factor-timing
 click==8.5.0
     # via
     #   black
@@ -385,6 +388,7 @@ notebook-shim==0.2.4
     #   notebook
 numpy==1.26.4
     # via
+    #   clarabel
     #   contourpy
     #   exchange-calendars
     #   factor-timing
@@ -621,6 +625,7 @@ scikit-learn==1.5.2
     # via factor-timing
 scipy==1.12.0
     # via
+    #   clarabel
     #   factor-timing
     #   formulaic
     #   linearmodels
@@ -709,7 +714,9 @@ text-unidecode==1.3
 texttable==1.7.3
     # via py7zr
 threadpoolctl==3.7.0
-    # via scikit-learn
+    # via
+    #   factor-timing
+    #   scikit-learn
 tinycss2==1.5.1
     # via bleach
 tomli==2.5.0
