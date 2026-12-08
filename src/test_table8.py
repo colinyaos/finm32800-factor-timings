@@ -15,6 +15,7 @@ import replication_targets as rt
 import table7
 import table8
 import timing
+from settings import UPDATE_END
 
 
 def synthetic_factors(n=240, seed=0):
@@ -132,3 +133,41 @@ def test_table8_meets_targets_data(source):
     returns, predictors = inputs.factors(timing.N_FACTORS)
     v = table8.sdf_variances(returns, predictors, inputs.first_half, X)
     assert v["ft"].mean() == pytest.approx(t7.loc["mean_var", "factor_timing"])
+
+
+def test_combined_table_labels_the_update_with_its_end():
+    one = pd.DataFrame(1.0, index=table8.VARIABLES, columns=table8.COLUMNS)
+    table = table8.combined_table({"ours": one, "update": one}, pd.Timestamp("2019-12"))
+    sources = table.index.get_level_values("source").unique().tolist()
+    assert sources == ["Paper", "Our build", "Our build, to 2019-12"]
+
+
+def complete_macro():
+    months = pd.date_range("1973-12-01", UPDATE_END, freq="MS")
+    return pd.DataFrame(1.0, index=months, columns=macro.MACRO_COLUMNS)
+
+
+def test_macro_end_is_the_last_month_every_variable_covers():
+    df = complete_macro()
+    assert table8.macro_end(df) == pd.Timestamp(UPDATE_END).replace(day=1)
+    # cay's last value is 2019-11: known at the end of 2019-11, so it
+    # predicts 2019-12 and nothing after
+    df.loc["2019-12-01":, "cay"] = np.nan
+    assert table8.macro_end(df) == pd.Timestamp("2019-12-01")
+    # an earlier gap in a variable that is still reported later ends it too
+    df.loc["2000-05-01", "civ"] = np.nan
+    assert table8.macro_end(df) == pd.Timestamp("2000-05-01")
+    df.loc["1973-12-01", "dp"] = np.nan
+    with pytest.raises(ValueError, match="first month"):
+        table8.macro_end(df)
+
+
+def test_table8_update_data():
+    macro_df = macro.load_macro()
+    end = table8.macro_end(macro_df)
+    assert end < pd.Timestamp(UPDATE_END)
+    # the month after the end lacks cay, the variable that ends first
+    after = macro.predictors(macro_df, [end + pd.DateOffset(months=1)])
+    assert after["cay"].isna().all()
+    table = table8.table8(preprocessing.build_inputs("ours", end=end), macro_df)
+    assert np.isfinite(table.to_numpy()).all()

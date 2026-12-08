@@ -140,14 +140,23 @@ REQUIRED_DATA = {
             "test_table3.py::test_table3_meets_targets_data",
             "test_table6.py::test_table6_meets_targets_data",
             "test_table7.py::test_table7_meets_targets_data",
+            "test_table2.py::test_table2_update_data",
+            "test_table3.py::test_table3_update_data",
+            "test_figure1.py::test_figure1_update_data",
             "test_constrained_timing.py::test_unconstrained_runs_reproduce_table6_data",
         )
     },
-    "test_table5.py::test_table5_data": (
-        [*REPLICATION_INPUTS, DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
-        "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french"
-        " pull_sentiment",
-    ),
+    **{
+        test: (
+            [*REPLICATION_INPUTS, DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
+            "doit clean_crsp build_anomaly_portfolios pull_kozak pull:fama_french"
+            " pull_sentiment",
+        )
+        for test in (
+            "test_table5.py::test_table5_data",
+            "test_table5.py::test_table5_update_data",
+        )
+    },
     "test_pull_sentiment.py::test_sentiment_data": (
         [DATA_DIR / pull_sentiment.SENTIMENT_PARQUET],
         "doit pull_sentiment",
@@ -165,6 +174,8 @@ REQUIRED_DATA = {
             "test_table8.py::test_table8_meets_targets_data",
             "test_figure2.py::test_figure2_meets_targets_data",
             "test_replication_summary.py::test_every_failure_is_a_known_failure_data",
+            "test_table8.py::test_table8_update_data",
+            "test_figure2.py::test_figure2_update_data",
         )
     },
 }

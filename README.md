@@ -13,7 +13,11 @@ and split unchanged: in sample is 1974 to 2025, and out of sample is
 estimated on 1974-1995 and evaluated on 1996-2025. Kozak's portfolios end in
 2017, so the update is on our build only. Each exhibit states whether its
 result held, against our build through 2017, so the new data is not
-confused with the gap between our build and Kozak's.
+confused with the gap between our build and Kozak's. Where a replication
+check applies, it is run on the update at our build's level for
+information; the update is not held to the paper's tolerances. Table 1 is
+not updated: it is unchanged by construction, since its PCA uses only
+1974-1995.
 
 - **Table 6 (timing performance): held in sample, not out of sample.** In
   sample, factor timing still beats static factor investing: expected
@@ -28,6 +32,43 @@ confused with the gap between our build and Kozak's.
   against 1.40 and 1.39), but less than through 2017 (2.64), and its
   variation over time falls by a third (standard deviation 0.99 against
   1.48).
+- **Table 2 (own-bm predictability): held for the market's sign, not for
+  PC1.** PC1's slope on its own bm falls to 1.45 (Newey-West t 1.56)
+  from 3.41 (t 4.37) through 2017 (paper: 4.32, t 4.31), and its OOS R2
+  turns negative, -3.62% against 3.80% (paper: 4.82%). PC2 and PC4 stay
+  predictable (t 2.99 and 2.70; OOS R2 3.10% and 2.12%). The market's
+  slope keeps its sign (0.36 against 0.67, t 0.94). Checks, for
+  information: 2 of 3 hold; PC1's |t| > 2 fails.
+- **Table 3 (anomaly forecasts): held, barely.** The total OOS R2 of the
+  50 anomalies stays positive but falls to 0.12% from 1.14% through 2017
+  (paper: 0.93%), and the in-sample total to 0.51% from 0.99% (paper:
+  1.03%). The check (total OOS R2 above zero) holds.
+- **Table 5 (other forecasting methods): the main method no longer
+  stands out.** Its total OOS R2 (row 2) is 0.12% against 1.14% through
+  2017 (paper: 0.93%); pooled own bm (row 11) is 0.30% (through 2017:
+  0.87%), and the Lasso-OLS and 3PRF rows (5-7) turn negative. Sentiment
+  (rows 14-15, 0.24% and 0.39%) now does as well or better, as through
+  2017 (0.24% and 0.37%). Table 5 has no checks.
+- **Table 8 (SDF variance and the macroeconomy, to 2019-12): held.** It
+  runs only to 2019-12, the last month every macro variable covers (cay
+  ends 2019-11; CIV ends 2020-06), so it excludes 2020-21. Every
+  significant factor timing sign of the paper holds: inflation 0.55
+  (through 2017: 0.57; paper: 0.75), term premium -0.31 (-0.39; -0.53),
+  market volatility 0.15 (0.27; 0.44), CIV 0.17 (0.27; 0.49). Checks, for
+  information: 4 of 4 hold. Market timing's coefficient on market
+  volatility stays negative (-0.07; through 2017: -0.06), as in the
+  replication's known failure.
+- **Figure 2 (SDF variance over time): held, smaller.** Factor timing,
+  to 2025-12 (it needs no macro data), averages 2.59 in recessions and
+  2.02 in expansions (through 2017: 3.86 and 2.45; paper: 4.9 and 2.7).
+  It is low in the two NBER months of 2020 (1.8 and 1.9) and peaks after
+  them, at 6.72 in 2020-12, its highest since 1974. Market timing runs to
+  2019-12 only, as Table 8; its SD is 0.64 against 0.99 for factor timing
+  (over different spans). Checks, for information: 2 of 2 hold.
+- **Figure 1 (predictability across all 50 PCs): held, weaker.** PC1-PC5
+  still beat PC6-PC50: average IS R2 0.98% against 0.55% (through 2017:
+  1.49% against 0.49%), OOS R2 0.38% against -0.25% (1.84% against
+  -0.03%). Checks, for information: 2 of 2 hold.
 
 ## Extension
 

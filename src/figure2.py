@@ -21,6 +21,12 @@ while only being 2.7 during expansions", and the market timing SDF's is
 "much less volatile" (SD 0.29 against 2.17);
 ``replication_targets.figure2_checks`` tests both claims for each source.
 
+A third panel is the update (``update_table``): our build, same method,
+factor timing to ``UPDATE_END`` (it needs no macro data, so 2020-21 is
+covered) and market timing only to ``table8.macro_end``, the last month
+every macro variable covers (cay ends first), taken from Table 8's update
+run. Its checks are run at the "ours" level for information, not as targets.
+
 Outputs, in ``OUTPUT_DIR``:
 
 - ``figure2.csv``: the plotted numbers, one row per source and month
@@ -37,12 +43,16 @@ import preprocessing
 import replication_targets
 import table8
 import timing
-from settings import config
+from settings import UPDATE_END, config
 
 OUTPUT_DIR = config("OUTPUT_DIR")
 
 FIGURE2_NAME = "figure2"
-SOURCE_LABELS = {"kozak": "Kozak's deciles", "ours": "Our build"}
+SOURCE_LABELS = {
+    "kozak": "Kozak's deciles",
+    "ours": "Our build",
+    "update": "Our build, to 2025",
+}
 COLUMNS = ["ft", "mt", "recession"]
 # validate_data.figure's palette, as in figure1.py
 BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#1f1f1f", "#6b6b6b", "#e6e6e6"
@@ -50,14 +60,30 @@ RECESSION_SHADE = "#d9d9d9"
 MARGIN = 0.05  # headroom above the highest line, as a share of the range
 
 
+def recessions(macro_df, months):
+    recession = macro.recessions(macro_df, months)
+    if recession.isna().any():
+        raise ValueError("the recession indicator is missing in the sample")
+    return recession
+
+
 def figure2_table(inputs, macro_df):
     """The two SDF variance series and the recession indicator, one row a month."""
     X = table8.table8_variables(macro_df, inputs.dates)
     returns, predictors = inputs.factors(timing.N_FACTORS)
     variances = table8.sdf_variances(returns, predictors, inputs.first_half, X)
-    variances["recession"] = macro.recessions(macro_df, inputs.dates)
-    if variances["recession"].isna().any():
-        raise ValueError("the recession indicator is missing in the sample")
+    variances["recession"] = recessions(macro_df, inputs.dates)
+    return variances[COLUMNS].rename_axis("date")
+
+
+def update_table(inputs, mt_inputs, macro_df):
+    """The update's panel: factor timing over ``inputs`` (to ``UPDATE_END``; it
+    needs no macro data), market timing from Table 8's update run over
+    ``mt_inputs`` (to ``table8.macro_end``), blank after it ends."""
+    returns, predictors = inputs.factors(timing.N_FACTORS)
+    variances = table8.sdf_variances(returns, predictors, inputs.first_half)
+    variances["mt"] = figure2_table(mt_inputs, macro_df)["mt"]
+    variances["recession"] = recessions(macro_df, inputs.dates)
     return variances[COLUMNS].rename_axis("date")
 
 
@@ -130,8 +156,14 @@ def summary(df):
 
 
 def caption(tables, checks):
-    """The figure's takeaway, every number read from the results."""
+    """The figure's takeaway, every number read from the results.
+
+    The takeaway rests on the replication's checks; the update's (source
+    ``"update"``) are reported for information, not as targets.
+    """
     paper = replication_targets.PAPER_FIGURE2
+    is_update = checks["source"] == "update"
+    targets, update = checks[~is_update], checks[is_update]
     parts = []
     for source, df in tables.items():
         s = summary(df)
@@ -141,21 +173,21 @@ def caption(tables, checks):
             f"{s['ft_expansion_mean']:.2f} in expansions; SD {s['ft_sd']:.2f} "
             f"against {s['mt_sd']:.2f} for market timing"
         )
-    passed = checks["passes"].sum()
+    passed = targets["passes"].sum()
     claim = (
         "as in the paper, the SDF's variance is higher in recessions and timing the "
         "factors makes it far more volatile than timing the market"
-        if passed == len(checks)
+        if passed == len(targets)
         else "only part of the paper's reading holds: "
         + "; ".join(
             f"{row.check} ({row.source}) fails"
-            for row in checks[~checks["passes"]].itertuples()
+            for row in targets[~targets["passes"]].itertuples()
         )
     )
-    return (
+    text = (
         f"Takeaway: {claim}. {'; '.join(parts)} (paper: "
         f"{paper['ft_recession_mean']} and {paper['ft_expansion_mean']}; SD "
-        f"{paper['ft_sd']} against {paper['mt_sd']}; {passed} of {len(checks)} "
+        f"{paper['ft_sd']} against {paper['mt_sd']}; {passed} of {len(targets)} "
         "checks pass). "
         "Lines: the annualized conditional variance of the SDF, 12 w_t' Sigma w_t, "
         "each month from 1974-01 to 2017-12, in sample. Solid: factor timing (the "
@@ -165,6 +197,17 @@ def caption(tables, checks):
         "Shaded: NBER recession months. Panel A uses Kozak's deciles, panel B our "
         "CRSP/Compustat build."
     )
+    if "update" in tables:
+        df = tables["update"]
+        text += (
+            f" Panel C, the update: our build, same method, factor timing from "
+            f"1974-01 to {df.index[-1]:%Y-%m}; market timing only to "
+            f"{df['mt'].last_valid_index():%Y-%m}, the last month every macro "
+            f"variable covers (cay ends first), as in Table 8's update. Its "
+            f"checks, for information: {update['passes'].sum()} of {len(update)} "
+            "hold (the SDs compare different spans)."
+        )
+    return text
 
 
 def main():
@@ -175,6 +218,17 @@ def main():
         tables[source] = df
         result = replication_targets.figure2_checks(df, df["recession"], source)
         checks.append(result.assign(source=source))
+    # the update: factor timing to UPDATE_END, market timing to the end of the
+    # macro data (Table 8's update run); checked at the "ours" level for
+    # information, not as a target
+    df = update_table(
+        preprocessing.build_inputs("ours", end=UPDATE_END),
+        preprocessing.build_inputs("ours", end=table8.macro_end(macro_df)),
+        macro_df,
+    )
+    tables["update"] = df
+    result = replication_targets.figure2_checks(df, df["recession"], "ours")
+    checks.append(result.assign(source="update"))
     checks = pd.concat(checks, ignore_index=True)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
