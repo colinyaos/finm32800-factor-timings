@@ -33,8 +33,12 @@ bm (``preprocessing`` scales them to one; the paper's equal-variance scaling
 is to the market's, as in Kozak, Nagel and Santosh 2020). t-statistics,
 p-values and R2 do not depend on units.
 
-Outputs, in ``OUTPUT_DIR``: ``table2.csv`` (paper, Kozak's deciles and our
-build, one block of rows each) and ``table2.tex``.
+The update: our build again to ``UPDATE_END``, same method and split (in
+sample 1974-2025, out of sample 1996-2025), checked at the "ours" level for
+information, not as a target.
+
+Outputs, in ``OUTPUT_DIR``: ``table2.csv`` (paper, Kozak's deciles, our
+build and the update, one block of rows each) and ``table2.tex``.
 """
 
 import numpy as np
@@ -43,7 +47,7 @@ import pandas as pd
 import predictive
 import preprocessing
 import replication_targets
-from settings import config
+from settings import UPDATE_END, config
 
 OUTPUT_DIR = config("OUTPUT_DIR")
 
@@ -67,7 +71,12 @@ ROW_LABELS = {
     "p95": "OOS R2 95th",
     "p99": "OOS R2 99th",
 }
-SOURCE_LABELS = {"paper": "Paper", "kozak": "Kozak's deciles", "ours": "Our build"}
+SOURCE_LABELS = {
+    "paper": "Paper",
+    "kozak": "Kozak's deciles",
+    "ours": "Our build",
+    "update": "Our build, to 2025",
+}
 CAPTION = (
     "Predicting the market and the five largest anomaly PCs with their own "
     "book-to-market ratio, as in Table 2 of Haddad, Kozak and Santosh (2020), "
@@ -75,7 +84,9 @@ CAPTION = (
     "spreads scaled to the market's first-half volatility; Newey-West t with 24 "
     "lags; bias and p-value from 10,000 restricted VAR(1) bootstrap histories; "
     "R2 in percent; OOS R2 from coefficients fitted on 1974-1995 applied to "
-    "1996-2017; the last three rows are placebo critical values of the OOS R2."
+    "1996-2017; the last three rows are placebo critical values of the OOS R2. "
+    "The update (our build, to 2025) keeps the method and the split: in sample "
+    "1974-2025, out of sample evaluated on 1996-2025."
 )
 
 
@@ -241,6 +252,10 @@ def main():
         tables[source] = table2(preprocessing.build_inputs(source))
         result = replication_targets.table2_checks(tables[source], level=source)
         checks.append(result.assign(source=source))
+    # the update: our build to UPDATE_END, same method and split (checked at
+    # the "ours" level for information, not as a target)
+    tables["update"] = table2(preprocessing.build_inputs("ours", end=UPDATE_END))
+    update_checks = replication_targets.table2_checks(tables["update"], "ours")
     table = combined_table(tables)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -249,6 +264,9 @@ def main():
         print(table.round(2).to_string())
         print()
         print(pd.concat(checks, ignore_index=True).round(2).to_string(index=False))
+        print()
+        print("Update to 2025, for information (not a target):")
+        print(update_checks.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -17,6 +17,10 @@ The paper reads the figure as "only large PCs are strongly predictable",
 the reason it times only PC1-PC5; ``replication_targets.figure1_checks``
 tests that claim for each source.
 
+A third panel is the update: our build again to ``UPDATE_END``, same method
+and split (in sample 1974-2025, out of sample 1996-2025), checked at the
+"ours" level for information, not as a target.
+
 Outputs, in ``OUTPUT_DIR``:
 
 - ``figure1.csv``: the plotted numbers, one row per source and series
@@ -31,12 +35,16 @@ import pandas as pd
 import preprocessing
 import replication_targets
 import table2
-from settings import config
+from settings import UPDATE_END, config
 
 OUTPUT_DIR = config("OUTPUT_DIR")
 
 FIGURE1_NAME = "figure1"
-SOURCE_LABELS = {"kozak": "Kozak's deciles", "ours": "Our build"}
+SOURCE_LABELS = {
+    "kozak": "Kozak's deciles",
+    "ours": "Our build",
+    "update": "Our build, to 2025",
+}
 COLUMNS = ["r2", "oos_r2", "variance_share"]
 TOP = replication_targets.FIGURE1_TOP_PCS
 # validate_data.figure's palette
@@ -128,7 +136,13 @@ def top_and_rest_means(df):
 
 
 def caption(tables, checks):
-    """The figure's takeaway, every number read from the results."""
+    """The figure's takeaway, every number read from the results.
+
+    The takeaway rests on the replication's checks; the update's (source
+    ``"update"``) are reported for information, not as targets.
+    """
+    is_update = checks["source"] == "update"
+    targets, update = checks[~is_update], checks[is_update]
     parts = []
     for source, df in tables.items():
         top, rest = top_and_rest_means(df)
@@ -138,15 +152,15 @@ def caption(tables, checks):
             f"{top['oos_r2']:.2f}% OOS, PC{TOP + 1}-PC{n} {rest['r2']:.2f}% and "
             f"{rest['oos_r2']:.2f}%"
         )
-    passed = checks["passes"].sum()
+    passed = targets["passes"].sum()
     claim = (
         "as in the paper, predictability by own bm is concentrated in the largest PCs"
-        if passed == len(checks)
+        if passed == len(targets)
         else "unlike the paper, predictability by own bm is not concentrated in the "
         "largest PCs for every source"
     )
-    return (
-        f"Takeaway: {claim}. {'; '.join(parts)} ({passed} of {len(checks)} checks "
+    text = (
+        f"Takeaway: {claim}. {'; '.join(parts)} ({passed} of {len(targets)} checks "
         "pass). "
         "Bars: in-sample (blue) and out-of-sample (orange) monthly R2, in percent, "
         "of the excess market return on the log market bm and of each anomaly PC on "
@@ -155,6 +169,13 @@ def caption(tables, checks):
         "first-half variance of the 50 anomalies, in percent. Panel A uses Kozak's "
         "deciles, panel B our CRSP/Compustat build."
     )
+    if "update" in tables:
+        text += (
+            " Panel C, the update: our build, same method and split, 1974-01 to "
+            f"{UPDATE_END:%Y-%m}, OOS R2 on 1996-{UPDATE_END:%Y}. Its checks, for "
+            f"information: {update['passes'].sum()} of {len(update)} hold."
+        )
+    return text
 
 
 def main():
@@ -163,6 +184,11 @@ def main():
         tables[source] = figure1_table(preprocessing.build_inputs(source))
         result = replication_targets.figure1_checks(tables[source], level=source)
         checks.append(result.assign(source=source))
+    # the update: our build to UPDATE_END, same method and split (checked at
+    # the "ours" level for information, not as a target)
+    tables["update"] = figure1_table(preprocessing.build_inputs("ours", end=UPDATE_END))
+    result = replication_targets.figure1_checks(tables["update"], level="ours")
+    checks.append(result.assign(source="update"))
     checks = pd.concat(checks, ignore_index=True)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

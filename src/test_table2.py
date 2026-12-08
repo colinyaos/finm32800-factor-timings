@@ -12,6 +12,7 @@ import pytest
 import preprocessing
 import replication_targets
 import table2
+from settings import UPDATE_END
 
 T = 528
 
@@ -79,3 +80,19 @@ def test_table2_meets_targets_data(source):
     checks = replication_targets.table2_checks(table, source)
     failed = checks[~checks["passes"]]
     assert failed.empty, f"\n{failed.to_string(index=False)}"
+
+
+def test_combined_table_has_the_update_block():
+    one = pd.DataFrame(
+        1.0, index=table2.ROWS, columns=replication_targets.TABLE2_COLUMNS
+    )
+    table = table2.combined_table({"ours": one, "update": one})
+    sources = table.index.get_level_values("Source").unique().tolist()
+    assert sources == ["Paper", "Our build", "Our build, to 2025"]
+
+
+def test_table2_update_data():
+    inputs = preprocessing.build_inputs("ours", end=UPDATE_END)
+    assert inputs.dates[-1] == pd.Timestamp(UPDATE_END).replace(day=1)
+    table = table2.table2(inputs, 200, 100)
+    assert np.isfinite(table.to_numpy()).all()

@@ -9,9 +9,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import characteristics
 import preprocessing
 import replication_targets
 import table3
+from settings import UPDATE_END
 
 
 def test_implied_forecasts_rotate_back_through_the_loadings():
@@ -53,3 +55,20 @@ def test_table3_meets_targets_data(source):
     checks = replication_targets.table3_checks(total["oos"])
     failed = checks[~checks["passes"]]
     assert failed.empty, f"\n{failed.to_string(index=False)}"
+
+
+def test_combined_table_has_the_update_block():
+    names = characteristics.load_anomaly_map()["kozak_name"].tolist()
+    per = pd.DataFrame(1.0, index=names, columns=["is", "oos"])
+    one = table3.with_summary(per, {"is": 1.0, "oos": 1.0})
+    table = table3.combined_table({"ours": one, "update": one})
+    sources = table.columns.get_level_values("Source").unique().tolist()
+    assert sources == ["Paper", "Ours", "Ours, to 2025"]
+    assert table[("Ours, to 2025", "OOS")].iloc[:50].eq(1.0).all()
+
+
+def test_table3_update_data():
+    per, total = table3.anomaly_r2(preprocessing.build_inputs("ours", end=UPDATE_END))
+    assert per.shape == (50, 2)
+    assert np.isfinite(per.to_numpy()).all()
+    assert np.isfinite(list(total.values())).all()

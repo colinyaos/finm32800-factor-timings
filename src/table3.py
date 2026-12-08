@@ -12,9 +12,13 @@ The R2 is of the market-adjusted anomalies, the factors the PCs span;
 adding the market's forecast back to raw anomaly returns gives a total
 R2 0.2-0.3 points higher on Kozak's deciles.
 
+The update: our build again to ``UPDATE_END``, same method and split (IS
+1974-2025, OOS 1996-2025), checked at the "ours" level for information, not
+as a target.
+
 Outputs, in ``OUTPUT_DIR``: ``table3.csv`` (one row per anomaly then the
-summary rows; IS and OOS R2 for the paper, Kozak's deciles and our build)
-and ``table3.tex``.
+summary rows; IS and OOS R2 for the paper, Kozak's deciles, our build and
+the update) and ``table3.tex``.
 """
 
 import numpy as np
@@ -24,19 +28,25 @@ import characteristics
 import predictive
 import preprocessing
 import replication_targets
-from settings import config
+from settings import UPDATE_END, config
 
 OUTPUT_DIR = config("OUTPUT_DIR")
 
 TABLE3_NAME = "table3"
 SUMMARY_ROWS = ["Mean", "Median", "SD", "Total"]
-SOURCE_LABELS = {"paper": "Paper", "kozak": "Kozak", "ours": "Ours"}
+SOURCE_LABELS = {
+    "paper": "Paper",
+    "kozak": "Kozak",
+    "ours": "Ours",
+    "update": "Ours, to 2025",
+}
 CAPTION = (
     "Monthly predictive R2 (%) of individual anomaly returns, as in Table 3 of "
     "Haddad, Kozak and Santosh (2020): forecasts implied by the own-bm forecasts "
     "of PC1-PC5. IS: coefficients fitted on 1974-2017; OOS: fitted on 1974-1995, "
     "evaluated on 1996-2017. Total is the trace R2 of footnote 17 (the paper "
-    "reports it in the text: 1.03 IS, 0.93 OOS)."
+    "reports it in the text: 1.03 IS, 0.93 OOS). The update (ours, to 2025) "
+    "keeps the method and the split: IS 1974-2025, OOS evaluated on 1996-2025."
 )
 
 
@@ -159,6 +169,11 @@ def main():
         tables[source] = with_summary(per, total)
         result = replication_targets.table3_checks(total["oos"])
         checks.append(result.assign(source=source))
+    # the update: our build to UPDATE_END, same method and split (checked for
+    # information, not as a target)
+    per, total = anomaly_r2(preprocessing.build_inputs("ours", end=UPDATE_END))
+    tables["update"] = with_summary(per, total)
+    update_checks = replication_targets.table3_checks(total["oos"])
     table = combined_table(tables)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -169,6 +184,9 @@ def main():
         print(agreement(table).round(2).to_string(index=False))
         print()
         print(pd.concat(checks, ignore_index=True).round(2).to_string(index=False))
+        print()
+        print("Update to 2025, for information (not a target):")
+        print(update_checks.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -49,7 +49,8 @@ their owners to test (the paper's numbers are recorded beside them):
 
 Each ``*_checks`` function returns a table with one row per check:
 ``check | value | target | passes``. Percentages are in percent (4.8 is
-4.8%), as in the paper's tables.
+4.8%), as in the paper's tables. Checks that fail, and why, are listed in
+``KNOWN_FAILURES``; ``replication_summary.py`` collects every check.
 """
 
 import numpy as np
@@ -257,6 +258,21 @@ PAPER_FIGURE2 = {
     "mt_sd": 0.29,
 }
 
+# Checks that fail, found after the targets above were fixed (the targets are
+# not changed): (level, check name) -> (one-line reason, where it is explained)
+KNOWN_FAILURES = {
+    ("kozak", "Table 8 market timing, mkt_vol coefficient sign"): (
+        "volatility enters the multivariate market forecast negatively, so the "
+        "market timing SDF variance falls with it (-0.08 against the paper's 0.30)",
+        "replication_departures.md section 9 (Table 8 result)",
+    ),
+    ("ours", "Table 6 OOS Sharpe, factor timing"): (
+        "factor timing's OOS Sharpe ratio is below factor investing's on our "
+        "build, above it on Kozak's deciles: the gap is in our bm spreads",
+        "replication_departures.md section 10 (Table 6)",
+    ),
+}
+
 
 ########################################################################################
 ## Checks
@@ -266,6 +282,11 @@ PAPER_FIGURE2 = {
 def check(name, value, target, passes):
     """One row of a checks table."""
     return {"check": name, "value": value, "target": target, "passes": bool(passes)}
+
+
+def known_failures(checks, level):
+    """The checks of ``checks`` listed in ``KNOWN_FAILURES`` for ``level``."""
+    return {name for (s, name) in KNOWN_FAILURES if s == level} & set(checks["check"])
 
 
 def require_level(level):

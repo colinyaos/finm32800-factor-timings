@@ -11,8 +11,10 @@ import pytest
 
 import preprocessing
 import pull_sentiment
+import replication_targets
 import table3
 import table5
+from settings import UPDATE_END
 
 
 def test_factor_momentum_uses_only_the_previous_months():
@@ -74,3 +76,19 @@ def test_table5_data(source):
     # row 2 is the main method, Table 3's OOS column
     _, total = table3.anomaly_r2(inputs)
     assert table.loc[2, "total"] == pytest.approx(total["oos"])
+
+
+def test_combined_table_has_the_update_block():
+    paper = replication_targets.PAPER_TABLE5
+    one = pd.DataFrame(1.0, index=paper.index, columns=replication_targets.TABLE5_STATS)
+    table = table5.combined_table({"ours": one, "update": one})
+    assert ("Ours, to 2025", "OOS total R2") in table.columns
+    assert table[("Ours, to 2025", "Mean")].eq(1.0).all()
+
+
+def test_table5_update_data():
+    inputs = preprocessing.build_inputs("ours", end=UPDATE_END)
+    sentiment = pull_sentiment.load_sentiment()[table5.SENTIMENT_INDEX]
+    assert table5.unavailable_rows(inputs, sentiment) == set()
+    table = table5.table5(inputs, sentiment)
+    assert np.isfinite(table.to_numpy()).all()

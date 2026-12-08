@@ -15,7 +15,7 @@ import figure1
 import predictive
 import preprocessing
 import replication_targets
-from settings import REPLICATION_START
+from settings import REPLICATION_START, UPDATE_END
 
 N_ANOMALIES = 8
 T = 528
@@ -77,3 +77,23 @@ def test_figure1_meets_targets_data(source):
     checks = replication_targets.figure1_checks(table, source)
     failed = checks[~checks["passes"]]
     assert failed.empty, f"\n{failed.to_string(index=False)}"
+
+
+def test_figure_with_the_update_panel_is_written(inputs, tmp_path):
+    table = figure1.figure1_table(inputs)
+    tables = {"kozak": table, "ours": table, "update": table}
+    figure1.figure(tables, tmp_path / "fig")
+    assert (tmp_path / "fig.png").stat().st_size > 0
+    checks = pd.concat(
+        replication_targets.figure1_checks(table, "ours").assign(source=s)
+        for s in tables
+    )
+    text = figure1.caption(tables, checks)
+    assert "Panel C, the update" in text
+    assert "of 4 checks pass" in text  # the update's are not counted
+
+
+def test_figure1_update_data():
+    table = figure1.figure1_table(preprocessing.build_inputs("ours", end=UPDATE_END))
+    assert len(table) == 1 + 50
+    assert np.isfinite(table[["r2", "oos_r2"]].to_numpy()).all()

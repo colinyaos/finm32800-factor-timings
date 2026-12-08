@@ -526,7 +526,7 @@ get lower forecasts, and the market timing variance rises with the
 forecast. The paper's market timing variance (SD 0.29 in the text) must
 move almost one for one with volatility; ours has SD 0.77 and does not.
 Adding CAPE E/P (Figure 2's predictors) does not change this. Recorded in
-`table8.KNOWN_FAILURES`; the target was not changed.
+`replication_targets.KNOWN_FAILURES`; the target was not changed.
 
 ### Figure 2
 
@@ -546,3 +546,26 @@ Adding CAPE E/P (Figure 2's predictors) does not change this. Recorded in
   3.86 against 2.45; SD 1.48 against 0.75. Our market timing variance is
   far less volatile than factor timing's, as in the paper, but about 2.6
   times as volatile as the paper's 0.29 (the same gap as in Table 8).
+
+## 10. Tables 6 and 7 against the paper
+
+`doit table6 table7` writes both tables for the paper, Kozak's deciles and
+our build; `doit replication_summary` collects every check of every table
+(`_output/replication_summary.csv`).
+
+### Table 6
+
+`table6_checks`: factor timing's out-of-sample Sharpe ratio beats factor
+investing's (paper 0.87 against 0.76). It passes on Kozak's deciles (0.81
+against 0.76) and **fails on our build (0.56 against 0.72)**. The code is
+the same, so the gap is in the data: our log bm spreads match Kozak's for
+only 14 of 50 anomalies (section 7), and the bm ratios are what factor
+timing forecasts with. Recorded in `replication_targets.KNOWN_FAILURES`;
+the target was not changed.
+
+### Table 7
+
+`table7_checks`: the average conditional SDF variance is higher with factor
+timing than with market timing (paper 2.96 against 1.71). It passes on both
+sources: 2.93 against 1.67 on Kozak's deciles, 2.64 against 1.60 on our
+build.

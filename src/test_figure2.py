@@ -16,16 +16,18 @@ import figure2
 import macro
 import preprocessing
 import replication_targets as rt
+import table7
+import table8
 import timing
-from settings import REPLICATION_START
+from settings import REPLICATION_END, REPLICATION_START, UPDATE_END
 
 N_ANOMALIES = 8
 T = 528
 
 
-@pytest.fixture(scope="module")
-def inputs():
-    """Random anomalies and market over the sample and the month before it."""
+def synthetic_inputs(end=REPLICATION_END):
+    """Random anomalies and market over the sample and the month before it,
+    the same draws whatever ``end``."""
     rng = np.random.default_rng(0)
     months = pd.date_range(
         pd.Timestamp(REPLICATION_START) - pd.DateOffset(months=1),
@@ -40,7 +42,12 @@ def inputs():
     ret += 0.3 * bm.shift(1).fillna(0).to_numpy()  # some predictability
     mkt_ret = pd.Series(rng.normal(size=T + 1), months)
     mkt_bm = pd.Series(rng.normal(size=T + 1).cumsum() * 0.1, months)
-    return preprocessing.preprocess(ret, bm, mkt_ret, mkt_bm, source="ours")
+    return preprocessing.preprocess(ret, bm, mkt_ret, mkt_bm, source="ours", end=end)
+
+
+@pytest.fixture(scope="module")
+def inputs():
+    return synthetic_inputs()
 
 
 @pytest.fixture(scope="module")
@@ -146,3 +153,50 @@ def test_figure2_meets_targets_data(source):
     checks = rt.figure2_checks(table, table["recession"], source)
     failed = checks[~checks["passes"]]
     assert failed.empty, f"\n{failed.to_string(index=False)}"
+
+
+def test_update_table_ends_market_timing_with_its_run(inputs, macro_df):
+    short = synthetic_inputs(end="2010-12-01")
+    table = figure2.update_table(inputs, short, macro_df)
+    assert table.columns.tolist() == figure2.COLUMNS
+    assert table.index.equals(inputs.dates)
+    # factor timing over the whole sample, as the full run
+    full = figure2.figure2_table(inputs, macro_df)
+    assert table["ft"].equals(full["ft"])
+    # market timing is the shorter run's, blank after it ends
+    mt = figure2.figure2_table(short, macro_df)["mt"]
+    assert table["mt"].loc[short.dates].equals(mt)
+    assert table["mt"].loc["2011-01-01":].isna().all()
+    assert table["recession"].equals(full["recession"])
+
+
+def test_figure_with_the_update_panel_is_written(inputs, macro_df, tmp_path):
+    table = figure2.figure2_table(inputs, macro_df)
+    update = figure2.update_table(inputs, synthetic_inputs("2010-12-01"), macro_df)
+    tables = {"kozak": table, "ours": table, "update": update}
+    figure2.figure(tables, tmp_path / "fig")
+    assert (tmp_path / "fig.png").stat().st_size > 0
+    checks = pd.concat(
+        rt.figure2_checks(df, df["recession"], "ours").assign(source=s)
+        for s, df in tables.items()
+    )
+    text = figure2.caption(tables, checks)
+    assert "market timing only to 2010-12" in text
+    assert "of 4 checks pass" in text  # the update's are not counted
+
+
+def test_figure2_update_data():
+    macro_df = macro.load_macro()
+    update = preprocessing.build_inputs("ours", end=UPDATE_END)
+    end = table8.macro_end(macro_df)
+    table = figure2.update_table(
+        update, preprocessing.build_inputs("ours", end=end), macro_df
+    )
+    assert table.index[-1] == pd.Timestamp(UPDATE_END).replace(day=1)
+    assert table["mt"].last_valid_index() == end
+    assert table["mt"].loc[:end].notna().all()
+    # the factor timing line is Table 7's update, and covers the 2020 recession
+    t7 = table7.sdf_table(update)
+    assert table["ft"].mean() == pytest.approx(t7.loc["mean_var", "factor_timing"])
+    covid = table.loc["2020-01-01":"2021-12-01"]
+    assert covid["recession"].eq(1).any() and covid["ft"].notna().all()

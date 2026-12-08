@@ -37,8 +37,11 @@ with no further lag; the bm spreads get one more month
 alone. With that extra month, the total R2 of rows 14-15 falls by 0.03
 or less.
 
-Outputs, in ``OUTPUT_DIR``: ``table5.csv`` (paper, Kozak's deciles and our
-build, per row) and ``table5.tex``.
+The update: our build again to ``UPDATE_END``, same method and split
+(evaluated on 1996-2025). Table 5 has no checks.
+
+Outputs, in ``OUTPUT_DIR``: ``table5.csv`` (paper, Kozak's deciles, our
+build and the update, per row) and ``table5.tex``.
 """
 
 import numpy as np
@@ -49,7 +52,7 @@ import preprocessing
 import pull_sentiment
 import replication_targets
 import table3
-from settings import config
+from settings import UPDATE_END, config
 
 OUTPUT_DIR = config("OUTPUT_DIR")
 
@@ -62,7 +65,12 @@ NOT_AVAILABLE = {
     CHARACTERISTIC_ROW: "Kozak: his files hold ranks, not characteristics",
     **dict.fromkeys(SENTIMENT_ROWS, "needs the Baker-Wurgler sentiment index"),
 }
-SOURCE_LABELS = {"paper": "Paper", "kozak": "Kozak", "ours": "Ours"}
+SOURCE_LABELS = {
+    "paper": "Paper",
+    "kozak": "Kozak",
+    "ours": "Ours",
+    "update": "Ours, to 2025",
+}
 STAT_LABELS = {"total": "OOS total R2", "mean": "Mean", "median": "Median", "sd": "SD"}
 CAPTION = (
     "Monthly OOS R2 (%) of various forecasting methods, as in Table 5 of Haddad, "
@@ -70,7 +78,8 @@ CAPTION = (
     "mean, median and SD of their individual R2, fitted on 1974-1995 and "
     "evaluated on 1996-2017. Row 13 needs characteristic values; Kozak's "
     "files hold only their ranks. Rows 14-15 use the March 2026 vintage of the "
-    "Baker-Wurgler sentiment index."
+    "Baker-Wurgler sentiment index. The update (ours, to 2025) keeps the method "
+    "and the split: fitted on 1974-1995, evaluated on 1996-2025."
 )
 
 
@@ -225,6 +234,9 @@ def main():
     tables = {
         s: table5(preprocessing.build_inputs(s), sentiment) for s in ("kozak", "ours")
     }
+    # the update: our build to UPDATE_END, same method and split
+    update = preprocessing.build_inputs("ours", end=UPDATE_END)
+    tables["update"] = table5(update, sentiment)
     table = combined_table(tables)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
