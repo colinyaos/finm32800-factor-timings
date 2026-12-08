@@ -1,4 +1,7 @@
 [project]
+# The pipeline's ID, without the "colinyaos/" scope ChartBook would take from
+# the git remote, so pages read finm32800_factor_timings:<name>
+id = "finm32800_factor_timings"
 name = "FINM 32800 Final Project: Factor Timing"
 description = "Factor timing paper replication"
 maintainer = "Colin Yao"
